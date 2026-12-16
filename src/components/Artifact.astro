@@ -1,0 +1,18 @@
+---
+/** Dark UI card shell, matching SystemPanel on the homepage. Content is illustrative. */
+interface Props { title: string; tag?: string; context?: string; heading?: string }
+const { title, tag = 'Example', context, heading } = Astro.props;
+---
+<figure class="on-dark w-full min-w-0 overflow-hidden rounded-2xl bg-espresso text-linen lg:max-w-lg lg:justify-self-end">
+  <figcaption class="flex items-center justify-between gap-3 border-b border-linen/15 px-4 py-2.5">
+    <span class="meta">{title}</span>
+    <span class="meta shrink-0 text-ochre">{tag}</span>
+  </figcaption>
+  {heading && (
+    <div class="px-4 pt-3 pb-1">
+      {context && <p class="meta text-linen/60">{context}</p>}
+      <p class="mt-1 font-semibold">{heading}</p>
+    </div>
+  )}
+  <slot />
+</figure>

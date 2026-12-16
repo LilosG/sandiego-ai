@@ -1,0 +1,85 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Artifact from '../components/Artifact.astro';
+import Status from '../components/Status.astro';
+import Rates from '../components/Rates.astro';
+import Faq from '../components/Faq.astro';
+import CTASection from '../components/CTASection.astro';
+import { site } from '../config/site';
+const book = '/book?service=care';
+const rows = [
+  ['First deliverable', 'A strategy deck', 'A working fix or workflow'],
+  ['How it starts', 'Proposal and deposit', 'A free first visit'],
+  ['Cost to find out', 'Can run $15k or more', 'Hourly, paid after each session'],
+  ['Who builds it', 'Your team, later', 'Us, beside your team'],
+  ['Where it happens', 'Slides and calls', 'Your workplace or our office'],
+  ['When it breaks', 'A new statement of work', '30-day fix guarantee, then care if wanted'],
+];
+---
+<Layout title="AI Consulting San Diego | Hands-On Implementation" description="AI consulting in San Diego that ships working systems: a free first visit, hourly builds paid after, and an optional monthly AI operations plan." service="AI consulting and managed AI operations">
+  <PageHero eyebrow="Business & Care · AI consulting San Diego" title="AI consulting in San Diego, with the setup included." lede="Start with one working win. Build from there. Keep us on only if your business now depends on it." bookHref={book} bookLabel="Start with a free audit" detailsLabel="Compare approaches">
+    <Artifact title="Business progression" tag="3 stages">
+      <ul class="px-4 pb-1">
+        <Status src="01 · Working audit & quick win" what="Free first visit" state="Start" />
+        <Status src="02 · Production build & team rollout" what={`Hourly: $${site.offer.sideBySide} or $${site.offer.doneForYou}`} state="Build" />
+        <Status src="03 · Monthly fractional AI ops" what={`${site.care.price} · optional`} state="If needed" ok={false} />
+      </ul>
+      <p class="meta border-t border-linen/15 px-4 py-3 text-linen/60">No upfront retainer to get started</p>
+    </Artifact>
+  </PageHero>
+
+  <section id="details" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Two approaches</p>
+      <h2>Slide decks vs. working systems</h2>
+      <div class="mt-8 overflow-hidden rounded-xl border border-espresso">
+        <table class="w-full table-fixed border-collapse text-left text-sm sm:text-base">
+          <thead>
+            <tr class="align-bottom">
+              <th scope="col" class="bg-stone p-4 text-sm font-bold text-espresso sm:px-6">Traditional $15k Slide-Deck Consultants</th>
+              <th scope="col" class="bg-espresso p-4 text-sm font-bold text-ochre sm:px-6">San Diego AI Hands-On Execution</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([k, them, us]) => (
+              <tr class="align-top">
+                <td class="border-t border-espresso/12 bg-stone px-4 py-3 sm:px-6"><span class="meta block">{k}</span>{them}</td>
+                <td class="border-t border-linen/15 bg-espresso px-4 py-3 font-semibold text-linen sm:px-6"><span class="meta block text-linen/55">{k}</span>{us}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="mt-10"><Rates sideNote="Your people learn by building it with us." doneNote="We build and roll it out for your team." /></div>
+    </div>
+  </section>
+
+  <section id="care" class="on-dark section bg-espresso text-linen/85">
+    <div class="wrap">
+      <p class="eyebrow">Stage 03 · {site.care.price}</p>
+      <h2>{site.care.name}</h2>
+      <p class="lede">{site.care.summary}</p>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {site.care.includes.map((m) => (
+          <li class="rounded-xl border border-linen/15 bg-roast p-5">
+            <span class="meta text-ochre">{m.tag}</span>
+            <h3 class="mt-3 text-linen">{m.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{m.text}</p>
+          </li>
+        ))}
+        <li class="flex flex-col justify-between gap-4 rounded-xl border border-dashed border-ochre/60 p-5">
+          <p class="text-sm leading-relaxed">Scoped to what we built and how critical it is. Agreed once your systems are live.</p>
+          <a href={book} class="btn btn-primary">Talk about ongoing care</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={[
+    { q: 'Is there a retainer to get started?', a: 'No upfront retainer and no long-term lock-in just to get started. You can buy a single hour.' },
+    { q: 'How is the care plan priced?', a: 'It’s custom monthly, based on what we’ve built, how critical it is, and how much you want added.' },
+    { q: 'We’re a medical or legal office. Can you help?', a: 'Yes, with care. Your confidentiality and compliance duties decide which tools and data are in bounds, so raise them first. We don’t replace your compliance advisor or attorney.' },
+  ]} />
+  <CTASection title="Want to talk through a bottleneck?" href={book} />
+</Layout>

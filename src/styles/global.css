@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-linen: #F5F2EB;
+  --color-stone: #EAE3D5;
+  --color-card: #FCFBF7;
+  --color-line: #E4DDD0;
+  --color-espresso: #221714;
+  --color-roast: #30221D;
+  --color-ink: #524540;
+  --color-denim: #4A7494;
+  --color-denim-dark: #355673;
+  --color-ochre: #C98A2E;
+  --color-ochre-tint: #F8EED8;
+  --color-ochre-ink: #754C12;
+  --color-moss: #9DB07A;
+
+  --font-serif: "Newsreader", ui-serif, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+  }
+  body { @apply bg-linen font-sans text-ink antialiased; }
+  h1, h2 { @apply font-serif text-espresso; font-weight: 600; text-wrap: balance; letter-spacing: -0.015em; }
+  h1 { font-size: clamp(2.25rem, 3.6vw, 3.15rem); line-height: 1.08; }
+  h2 { font-size: clamp(1.65rem, 2.4vw, 2.15rem); line-height: 1.15; }
+  h3, h4 { @apply font-sans text-lg font-semibold text-espresso; line-height: 1.35; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-denim); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--color-ochre); }
+  .on-dark h2, .on-dark h3 { @apply text-linen; }
+}
+
+/* Monospace metadata */
+@utility meta {
+  @apply font-mono text-[0.7rem] font-medium uppercase tracking-[0.16em];
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+  .section { @apply py-14 md:py-20; }
+  .lede { @apply mt-4 max-w-xl text-base leading-relaxed sm:text-lg; }
+
+  .eyebrow { @apply meta mb-3 flex items-center gap-2.5 text-ochre-ink; }
+  .eyebrow::before { content: ""; @apply size-2 bg-ochre; }
+  .on-dark .eyebrow { @apply text-ochre; }
+  .pill { @apply meta inline-flex items-center gap-2 rounded-full border border-espresso/15 bg-card px-3.5 py-2 text-espresso; }
+
+  .card { @apply rounded-xl border border-espresso/12 bg-card p-5 sm:p-6; }
+
+  .btn {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border px-5 text-[0.95rem] font-bold;
+    transition: translate 150ms, box-shadow 150ms, background-color 150ms, color 150ms;
+  }
+  .btn:hover { translate: 0 -2px; }
+  .btn:active { translate: 0 1px; }
+  .btn-sm { @apply min-h-10 px-4 text-sm; }
+  .btn-primary {
+    @apply border-denim-dark bg-denim text-white;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 -2px 0 rgb(0 0 0 / 0.18), 0 8px 18px -10px rgb(34 23 20 / 0.6);
+  }
+  .btn-primary:hover { @apply bg-denim-dark; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 14px 24px -12px rgb(34 23 20 / 0.65); }
+  .btn-secondary { @apply border-espresso text-espresso; box-shadow: inset 0 0 0 1px var(--color-espresso); }
+  .btn-secondary:hover { @apply bg-espresso text-linen; }
+  .btn-on-dark { @apply border-linen/40 text-linen; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1); }
+  .btn-on-dark:hover { @apply bg-linen text-espresso; }
+
+  .field { @apply mt-2 w-full rounded-xl border border-espresso/45 bg-card px-4 py-3.5 font-sans text-base font-normal normal-case tracking-normal text-espresso; }
+}

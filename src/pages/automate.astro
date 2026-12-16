@@ -1,0 +1,125 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Artifact from '../components/Artifact.astro';
+import Rates from '../components/Rates.astro';
+import Icon from '../components/Icon.astro';
+import CTASection from '../components/CTASection.astro';
+import { site } from '../config/site';
+const book = '/book?service=automate';
+const trace = [
+  { at: '0:00', name: 'Missed call', what: 'Number and voicemail captured', state: 'Received', ok: true },
+  { at: '0:20', name: 'AI triage + SMS reply', what: '“Got it. Is the leak active now?”', state: 'Sent', ok: true },
+  { at: '2:10', name: 'CRM + QuickBooks', what: 'Lead logged, draft invoice created', state: 'Drafted', ok: true },
+  { at: 'Next', name: 'Owner approval', what: 'Nothing bills until you say so', state: 'Waiting', ok: false },
+];
+const blueprints = [
+  { who: 'Trades, field service & contractors', tools: ['Phone / SMS', 'QuickBooks', 'Calendar'],
+    flows: [['Missed call', 'Text back and capture the job'], ['Job notes', 'Draft a QuickBooks estimate'], ['Approved job', 'Propose a dispatch slot']],
+    guard: 'A person approves every estimate and schedule change.' },
+  { who: 'Professional offices & agencies', tools: ['Gmail / Outlook', 'CRM', 'Docs'],
+    flows: [['New email', 'Sort, summarize, draft a reply'], ['Intake form', 'Create the CRM record'], ['Tomorrow’s meeting', 'Prep a brief and proposal draft']],
+    guard: 'Client replies and proposals stay in drafts until reviewed.' },
+  { who: 'Commerce & operations', tools: ['Shopify', 'Email', 'Spreadsheets'],
+    flows: [['Order question', 'Route it with order details attached'], ['Vendor invoice', 'Extract the line items'], ['Low stock', 'Alert the person who reorders']],
+    guard: 'Refunds and payments always need a person.' },
+];
+const stack = [
+  ['Gmail & Microsoft 365', ['Inbox triage', 'Draft replies', 'File attachments']],
+  ['QuickBooks & invoicing', ['Draft estimates', 'Draft invoices', 'Overdue reminders']],
+  ['CRMs & pipelines', ['Create contacts', 'Log calls and notes', 'Set follow-ups']],
+  ['Phone, SMS & intake', ['Missed-call text back', 'Web form capture', 'Lead qualification']],
+  ['Calendars & dispatch', ['Offer open times', 'Send reminders', 'Assign jobs']],
+  ['Shopify & custom APIs', ['Order lookups', 'Webhooks', 'Connect in-house tools']],
+] as const;
+---
+<Layout title="AI Business Automation in San Diego | San Diego AI" description="Workflow automation for San Diego trades, offices, and commerce: missed-call capture, QuickBooks drafts, inbox triage, CRM and dispatch, with human approval." service="AI business automation">
+  <PageHero eyebrow="Automate · Workflows" title="Automate daily work with AI." lede="Stop losing hours to retyping and missed follow-ups. We wire your tools together and keep you in control of anything that matters." bookHref={book} bookLabel="Map my first workflow" detailsLabel="See blueprints">
+    <Artifact title="Automation trace" context="Example · plumbing company" heading="Missed call → draft invoice">
+      <ol class="mt-1 px-4 pb-1">
+        {trace.map((t) => (
+          <li class="flex items-center gap-3 border-t border-linen/10 py-3">
+            <span class="w-9 shrink-0 font-mono text-xs text-linen/60">{t.at}</span>
+            <span class="min-w-0">
+              <span class="block text-sm font-semibold leading-tight">{t.name}</span>
+              <span class="mt-0.5 block text-xs text-linen/65">{t.what}</span>
+            </span>
+            <span class:list={['meta ml-auto shrink-0 rounded-full border px-2 py-1', t.ok ? 'border-moss/40 text-moss' : 'border-ochre/50 text-ochre']}>{t.state}</span>
+          </li>
+        ))}
+      </ol>
+    </Artifact>
+  </PageHero>
+
+  <section id="details" class="section bg-stone">
+    <div class="wrap">
+      <p class="eyebrow">Blueprints</p>
+      <h2>Real workflows we build</h2>
+      <ul class="mt-8 grid gap-4 lg:grid-cols-3">
+        {blueprints.map((b) => (
+          <li class="card flex flex-col">
+            <h3>{b.who}</h3>
+            <ul class="mt-3 flex flex-wrap gap-1.5">{b.tools.map((t) => <li class="meta rounded-full border border-espresso/12 bg-linen px-2.5 py-1 text-espresso">{t}</li>)}</ul>
+            <ol class="mt-5 space-y-2">
+              {b.flows.map(([trigger, action]) => (
+                <li class="rounded-lg border border-espresso/12 bg-linen p-3">
+                  <span class="meta block">When · {trigger}</span>
+                  <span class="mt-1 flex items-start gap-2 text-sm font-semibold text-espresso"><Icon name="arrow" class="mt-0.5 size-4 shrink-0 text-denim-dark" />{action}</span>
+                </li>
+              ))}
+            </ol>
+            <p class="mt-auto pt-4 text-sm"><span class="meta block text-ochre-ink">Human approval</span>{b.guard}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Integration stack</p>
+      <h2>Tools we connect</h2>
+      <p class="lede">What’s possible depends on your plan and each vendor’s access. We check before building.</p>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {stack.map(([name, can]) => (
+          <li class="card">
+            <h3>{name}</h3>
+            <ul class="mt-3 text-sm">{can.map((c) => <li class="flex items-center gap-2 border-t border-espresso/12 py-2"><Icon name="check" class="size-4 shrink-0 text-denim-dark" />{c}</li>)}</ul>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10">
+        <p class="mb-4 font-semibold text-espresso">Builds are billed by the hour, with no project deposit.</p>
+        <Rates sideNote="We design and build it together, so you can adjust it later." doneNote="We build, test, and hand it over working." />
+      </div>
+    </div>
+  </section>
+
+  <section class="on-dark section bg-espresso text-linen/85">
+    <div class="wrap">
+      <p class="eyebrow">After launch</p>
+      <h2>APIs, tokens, and models drift</h2>
+      <p class="lede">A workflow that ran last month can stop quietly. Choose who notices first.</p>
+      <div class="mt-8 grid gap-4 lg:grid-cols-2">
+        <div class="rounded-xl border border-linen/15 p-6">
+          <p class="meta">One-time automation build</p>
+          <ul class="mt-4 text-sm">
+            {['Built and tested with you', 'Billed hourly, paid after each session', '30-day fix guarantee, then book repairs', 'New workflows when you ask'].map((t) => <li class="border-t border-linen/15 py-3">{t}</li>)}
+          </ul>
+        </div>
+        <div class="rounded-xl border border-ochre/60 bg-roast p-6">
+          <p class="meta text-ochre">{site.care.name} · {site.care.price}</p>
+          <ul class="mt-4 text-sm">
+            {site.care.includes.map((t) => <li class="flex gap-3 border-t border-linen/15 py-3 font-semibold text-linen"><Icon name="check" class="size-4 shrink-0 text-ochre" />{t.title}</li>)}
+          </ul>
+        </div>
+      </div>
+      <p class="meta mt-4 text-ochre">Optional · Zero upfront lock-in to get started</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={book} class="btn btn-primary">Start with a build</a>
+        <a href="/ai-consulting#care" class="btn btn-on-dark">How ongoing care works</a>
+      </div>
+    </div>
+  </section>
+  <CTASection title="Which task should we automate first?" href={book} />
+</Layout>

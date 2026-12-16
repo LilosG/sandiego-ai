@@ -1,0 +1,40 @@
+---
+import { site } from '../config/site';
+import Icon from './Icon.astro';
+const { offer, care, guarantee } = site;
+const bundle = `or ${offer.sideBySideBundle.hours} hours for $${offer.sideBySideBundle.price}`;
+const rates = [
+  { label: 'Side by side', price: offer.sideBySide, extra: bundle, line: 'You do the work with an expert beside you.', tags: ['Training', 'Setup', 'Repairs'] },
+  { label: 'Done for you', price: offer.doneForYou, extra: '', line: 'We set it up and build it for you.', tags: ['Integrations', 'Automations', 'Urgent breaks'] },
+];
+---
+<section id="pricing" class="on-dark section bg-espresso text-linen/85">
+  <div class="wrap">
+    <p class="eyebrow">Pricing</p>
+    <h2>Simple hourly pricing.</h2>
+    <p class="lede">{offer.firstVisit}. {offer.payTerms}.</p>
+    <div class="mt-8 grid gap-4 md:grid-cols-2">
+      {rates.map((r) => (
+        <article class="rounded-xl border border-linen/15 bg-roast p-5 sm:p-6">
+          <div class="flex flex-wrap items-baseline justify-between gap-3">
+            <h3>{r.label}</h3>
+            <p class="font-sans text-[2.5rem] font-semibold leading-none tabular-nums text-linen">${r.price}<span class="text-sm font-medium text-linen/60"> / hour</span></p>
+          </div>
+          {r.extra && <p class="mt-2 text-right text-sm font-semibold text-ochre">{r.extra}</p>}
+          <p class="mt-3">{r.line}</p>
+          <ul class="mt-4 flex flex-wrap gap-2">{r.tags.map((t) => <li class="meta rounded-full border border-linen/20 px-3 py-1">{t}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+    <p class="meta mt-3 text-linen/70">{offer.blockTerms} {offer.splitRule}</p>
+    <div class="mt-4 flex flex-col gap-4 rounded-xl border border-dashed border-ochre/60 p-5 sm:p-6 md:flex-row md:items-center md:justify-between">
+      <div>
+        <h3>Ongoing Business Care <span class="meta ml-2 text-ochre">Optional · {care.price}</span></h3>
+        <p class="mt-1 text-sm">After setup: monitoring, drift fixes, new workflows, and staff training.</p>
+      </div>
+      <a href="/ai-consulting#care" class="btn btn-on-dark shrink-0">How care works</a>
+    </div>
+    <p class="mt-6 max-w-2xl text-sm"><strong class="text-linen">{guarantee.name}.</strong> {guarantee.fix} {guarantee.scope} {guarantee.session}</p>
+    <a href={site.booking.href} class="btn btn-primary mt-6">Book your free first visit <Icon name="arrow" class="size-4" /></a>
+  </div>
+</section>

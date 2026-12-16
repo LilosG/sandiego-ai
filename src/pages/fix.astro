@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Artifact from '../components/Artifact.astro';
+import Status from '../components/Status.astro';
+import Rates from '../components/Rates.astro';
+import Faq from '../components/Faq.astro';
+import CTASection from '../components/CTASection.astro';
+import { site } from '../config/site';
+const book = '/book?service=fix';
+
+const failures = [
+  { tag: 'WORKFLOW_FAILED', title: 'Broken Zapier, Make, or n8n flows', broke: 'A renamed field or changed payload stops a step, or it runs green and delivers nothing.', fix: 'Replay a real record, repair the mapping, add a failure alert.' },
+  { tag: '401 · SCOPE', title: 'API, OAuth, and MCP connection errors', broke: 'The AI can’t see the tool, or sees it and every call is refused.', fix: 'Check keys, scopes, redirect settings, and server config.' },
+  { tag: 'SESSION_EXPIRED', title: 'Tools that sign out or fail auth', broke: 'A connector loops at login or quietly drops after a password change.', fix: 'Re-authorize with the right account and permissions.' },
+  { tag: 'BAD_OUTPUT', title: 'Unreliable or hallucinating prompts', broke: 'Invented details, ignored instructions, a different answer every run.', fix: 'Ground it in your documents, tighten rules, test on real cases.' },
+  { tag: 'ACCESS_DRIFT', title: 'Messy shared team accounts', broke: 'Company work sits in personal logins. Nobody knows who sees what.', fix: 'Sort ownership, seats, sharing, and offboarding.' },
+  { tag: 'AGENT_STALLED', title: 'Stalled local or custom agents', broke: 'It hangs, loops, or stops at a permission it never got.', fix: 'Read the logs with you, fix the step, set sensible limits.' },
+];
+const flow = [
+  ['Reproduce it on your machine', 'You show us the failure where it happens. We watch it break.'],
+  ['Fix the root cause beside you', 'We explain what went wrong in plain English while it gets fixed.'],
+  ['Test with live data', 'A real record goes through end to end, and you see the result.'],
+];
+---
+<Layout title="Fix Broken AI Tools in San Diego | San Diego AI" description="Broken Zapier, Make, or n8n flows, API and MCP errors, sign-in loops, and unreliable AI output, repaired in person in San Diego." service="AI setup and automation repair">
+  <PageHero eyebrow="Fix · Triage" title="Fix broken AI tools and automations." lede="Something stopped working and the day is backing up. Bring it as it is and we’ll trace it beside you." bookHref={book} bookLabel="Get it fixed" detailsLabel="See common failures">
+    <Artifact title="Diagnostic session trace" context="Example office · 3 issues" heading="Failure → resolution">
+      <ul class="mt-1 px-4">
+        <Status src="OAuth / MCP connector" what="Error: insufficient scope" state="Token scope fixed" />
+        <Status src="Make / n8n webhook" what="Error: missing field in payload" state="Payload repaired" />
+        <Status src="Claude / ChatGPT team workspace" what="Former staff still had access" state="Permissions cleaned" />
+      </ul>
+      <p class="meta border-t border-linen/15 px-4 py-3 text-linen/60">Verified with a live test record</p>
+    </Artifact>
+  </PageHero>
+
+  <section id="details" class="section bg-stone">
+    <div class="wrap">
+      <p class="eyebrow">What breaks</p>
+      <h2>Failures we fix in the room</h2>
+      <ul class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {failures.map((f) => (
+          <li class="card flex flex-col">
+            <span class="meta self-start rounded border border-ochre/40 bg-ochre-tint px-2 py-1 text-ochre-ink">{f.tag}</span>
+            <h3 class="mt-4">{f.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{f.broke}</p>
+            <p class="mt-auto pt-4 text-sm leading-relaxed text-espresso"><span class="meta block text-denim-dark">Live fix</span>{f.fix}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="on-dark section bg-espresso text-linen/85">
+    <div class="wrap">
+      <p class="eyebrow">{site.guarantee.name}</p>
+      <h2>Fixed, then backed for 30 days</h2>
+      <p class="lede">{site.guarantee.fix} {site.guarantee.scope} {site.guarantee.session}</p>
+      <ol class="mt-8 grid gap-4 md:grid-cols-3">
+        {flow.map(([t, d], i) => (
+          <li class="border-t-2 border-ochre pt-4">
+            <span class="meta text-ochre">Step 0{i + 1}</span>
+            <h3 class="mt-2 text-linen">{t}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{d}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="mt-10"><Rates dark sideNote="You make the fix with us guiding. Best if it may happen again." doneNote="We repair it while you get back to work. Best when it’s urgent." /></div>
+      <a href={book} class="btn btn-primary mt-8">Book a repair visit</a>
+    </div>
+  </section>
+
+  <Faq items={[
+    { q: 'What should I bring?', a: 'The computer where it breaks, your own logins, and the phone that gets your two-factor codes. A screenshot of the error helps.' },
+    { q: 'What if it can’t be fixed?', a: 'We tell you plainly and show you the closest option that works. If we agreed to tackle it and couldn’t, we make the billing fair, with a refund where appropriate.' },
+    { q: 'It’s urgent. Do I have to come in?', a: 'Not always. Sign-in and settings problems can often be handled virtually.' },
+    { q: 'Will it break again?', a: `${site.guarantee.fix} After that, book a repair, or let ongoing care watch critical workflows.` },
+  ]} />
+  <CTASection title="Need something fixed?" href={book} secondary={{ href: '/book?service=fix&location=virtual', label: 'Try a virtual quick-fix' }} />
+</Layout>

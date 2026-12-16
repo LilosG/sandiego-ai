@@ -1,0 +1,16 @@
+---
+import { site } from '../config/site';
+import Icon from './Icon.astro';
+interface Props { title?: string; href?: string; secondary?: { href: string; label: string } }
+const { title = 'Ready to get your AI working properly?', href = site.booking.href, secondary = { href: '/onsite', label: 'How visits work' } } = Astro.props;
+---
+<section class="section border-t border-espresso/12 bg-stone">
+  <div class="wrap text-center">
+    <p class="eyebrow justify-center">{site.offer.firstVisit} · {site.offer.payTerms} · {site.guarantee.name}</p>
+    <h2 class="mx-auto max-w-2xl">{title}</h2>
+    <div class="mt-6 flex flex-wrap justify-center gap-4">
+      <a href={href} class="btn btn-primary">Book a visit <Icon name="arrow" class="size-5" /></a>
+      <a href={secondary.href} class="btn btn-secondary">{secondary.label}</a>
+    </div>
+  </div>
+</section>

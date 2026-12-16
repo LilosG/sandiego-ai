@@ -1,16 +1,191 @@
 ---
----
+import Layout from '../layouts/Layout.astro';
+import Icon from '../components/Icon.astro';
+import SystemPanel from '../components/SystemPanel.astro';
+import PricingBand from '../components/PricingBand.astro';
+import Faq from '../components/Faq.astro';
+import CTASection from '../components/CTASection.astro';
+import { site } from '../config/site';
+const { offer } = site;
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+const pillars = [
+  { id: 'fix', name: 'Fix', title: 'Fix broken AI tools', text: 'Repair failed automations, sign-in loops, and connectors that stopped working.', link: 'What we fix', ui: [['Gmail connector', 'Reconnected'], ['Zapier workflow', 'Running']] },
+  { id: 'improve', name: 'Improve', title: 'Improve your current setup', text: 'Teach your AI your documents and rules, then train your team to use it.', link: 'How we improve it', ui: [['Company SOPs', 'Added'], ['Custom instructions', 'Saved']] },
+  { id: 'automate', name: 'Automate', title: 'Automate daily work', text: 'Connect email, books, calendar, and phones so you stop retyping things.', link: 'What we automate', ui: [['Missed call', 'Lead saved'], ['Job notes', 'Invoice draft']] },
+] as const;
+
+const steps = [
+  { tag: 'Start here', title: 'Free first visit or quick fix', text: 'Show us the problem on your own screen.' },
+  { tag: 'When ready', title: 'Custom workflow setup', text: 'We connect tools around how you already work.' },
+  { tag: 'Optional', title: 'Ongoing monthly care', text: 'We monitor, repair, and expand what we built.' },
+];
+
+const compare = [
+  ['Submit a ticket and wait', 'Talk to the person doing the work'],
+  ['Describe your screen in a text box', 'Point at your screen'],
+  ['Generic help articles', 'Your accounts, files, and workflow'],
+  ['Remote support only', 'Our office or your workplace'],
+  ['Subscribe before it works', 'Pay after the session'],
+];
+
+const industries = [
+  { id: 'trades', name: 'Trades & Contractors', line: 'Capture missed calls and draft invoices.', areas: ['Kearny Mesa', 'North County'] },
+  { id: 'agencies', name: 'Agencies', line: 'Shared AI instructions for the whole team.', areas: ['Little Italy', 'Downtown', 'Point Loma'] },
+  { id: 'medlegal', name: 'Medical & Legal', line: 'Set limits on what AI can access.', areas: ['La Jolla / UTC', 'Downtown', 'Mission Valley'] },
+  { id: 'founders', name: 'Founders', line: 'Automate routine work before hiring for it.', areas: ['Sorrento Valley', 'La Jolla / UTC'] },
+];
+
+const faqs = [
+  { q: 'Do I have to sign a monthly contract?', a: 'No. Start with a single session. Monthly care is only for businesses that want ongoing management once systems are built.' },
+  { q: 'What’s in the free first visit?', a: 'We look, listen, and handle a quick fix where we can. You leave knowing the next step.' },
+  { q: 'Is the work guaranteed?', a: `${site.guarantee.fix} ${site.guarantee.scope} ${site.guarantee.session}` },
+  { q: 'Which AI tools do you work with?', a: 'ChatGPT, Claude, Gemini, Copilot, and the business apps around them.' },
+  { q: 'What about passwords and private data?', a: 'You type your own passwords. Handling regulated data? Tell us first, so we set limits before touching anything.' },
+];
+---
+<Layout
+  title="San Diego AI | In-Person AI Setup, Repair & Automation"
+  description={`Hands-on AI help in San Diego County: fix, improve, and automate. First visit free, then $${offer.sideBySide}/hr side by side or $${offer.doneForYou}/hr done for you. Pay after. 30-day fix guarantee.`}
+  service="AI setup, repair, and business automation"
+>
+  <!-- Hero -->
+  <section class="border-b border-espresso/12">
+    <div class="wrap grid items-center gap-8 py-10 md:py-14 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
+      <div>
+        <p class="pill">
+          <span class="size-2 rounded-full bg-denim"></span>
+          San Diego • Office & Onsite
+        </p>
+        <h1 class="mt-4 max-w-2xl">In-person AI setup, fixes, and automation in San Diego.</h1>
+        <p class="lede">Meet at our office or have us come to your workplace. We sit beside you to fix broken tools, connect your software, and automate real daily work.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href={site.booking.href} class="btn btn-primary">Book free first visit <Icon name="arrow" class="size-4" /></a>
+          <a href="#pricing" class="btn btn-secondary">See pricing</a>
+        </div>
+        <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-espresso/12 pt-4 text-sm">
+          {[['Free', '1st visit'], [`$${offer.sideBySide}/hr`, 'side-by-side'], [`$${offer.sideBySideBundle.price}`, `for ${offer.sideBySideBundle.hours} hours side-by-side`], [`$${offer.doneForYou}/hr`, 'done-for-you']].map(([big, small]) => (
+            <li><strong class="font-bold tabular-nums text-espresso">{big}</strong> {small}</li>
+          ))}
+        </ul>
+        <p class="mt-2 text-xs">{offer.blockTerms} {offer.splitRule}</p>
+      </div>
+      <SystemPanel />
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>Fix it, sharpen it, or automate it.</h2>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        {pillars.map((p, i) => (
+          <a href={`/${p.id}`} class:list={['group flex flex-col overflow-hidden rounded-xl border bg-card transition-[translate,border-color] hover:-translate-y-1 hover:border-espresso', i === 0 ? 'border-espresso' : 'border-espresso/12']}>
+            <span class:list={['block border-b p-4', i === 0 ? 'border-espresso bg-espresso text-linen' : 'border-espresso/12 bg-stone text-espresso']}>
+              <span class="meta block">0{i + 1} {p.name}</span>
+              {p.ui.map(([what, state]) => (
+                <span class:list={['mt-2 flex items-center justify-between gap-2 rounded-md border px-3 py-1.5 text-xs', i === 0 ? 'border-linen/15 bg-roast' : 'border-espresso/12 bg-card']}>
+                  <span class="font-semibold">{what}</span>
+                  <span class="flex items-center gap-1.5"><span class="size-1.5 rounded-full bg-ochre"></span>{state}</span>
+                </span>
+              ))}
+            </span>
+            <span class="flex grow flex-col p-4">
+              <h3>{p.title}</h3>
+              <span class="mt-1.5 block text-sm leading-relaxed">{p.text}</span>
+              <span class="mt-auto flex items-center gap-2 pt-3 text-sm font-bold text-denim-dark">{p.link} <Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-1" /></span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="section border-y border-espresso/12 bg-stone">
+    <div class="wrap">
+      <p class="eyebrow">The process</p>
+      <h2>How working with us goes</h2>
+      <p class="lede">Start with one visit. Go further only if it helps.</p>
+      <ol class="mt-10 grid lg:grid-cols-3">
+        {steps.map((s, i) => (
+          <li class:list={['relative border-l pb-8 pl-7 last:pb-0 lg:border-l-0 lg:border-t lg:pb-0 lg:pl-0 lg:pr-8 lg:pt-7', i === 2 ? 'border-dashed border-espresso/50' : 'border-espresso']}>
+            <span class:list={['absolute -left-4 top-0 flex size-8 items-center justify-center rounded-full font-mono text-xs lg:-top-4 lg:left-0', i === 2 ? 'border border-dashed border-espresso bg-stone text-espresso' : 'bg-espresso text-ochre']}>0{i + 1}</span>
+            <p class="meta text-ochre-ink">{s.tag}</p>
+            <h3 class="mt-1.5">{s.title}</h3>
+            <p class="mt-1.5 text-sm">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Comparison -->
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Why in person</p>
+      <h2>In-person help vs. the usual way</h2>
+      <div class="mt-8 overflow-hidden rounded-xl border border-espresso">
+        <table class="w-full table-fixed border-collapse text-left text-sm sm:text-base">
+          <thead>
+            <tr class="align-bottom">
+              <th scope="col" class="bg-stone p-4 text-sm font-bold text-espresso sm:px-6">Typical AI Vendors & SaaS</th>
+              <th scope="col" class="bg-espresso p-4 text-sm font-bold text-ochre sm:px-6">Sitting Down With San Diego AI</th>
+            </tr>
+          </thead>
+          <tbody>
+            {compare.map(([them, us]) => (
+              <tr class="align-top">
+                <td class="border-t border-espresso/12 bg-stone px-4 py-3 text-ink sm:px-6">{them}</td>
+                <td class="border-t border-linen/15 bg-espresso px-4 py-3 font-semibold text-linen sm:px-6">{us}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <PricingBand />
+
+  <!-- Coverage -->
+  <section class="section bg-stone">
+    <div class="wrap">
+      <p class="eyebrow">Coverage</p>
+      <h2>Where we work and who we help</h2>
+      <div id="coverage" class="mt-8 overflow-hidden rounded-xl border border-espresso/12 bg-card">
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4">
+          {industries.map((ind) => (
+            <button type="button" aria-pressed="false" data-areas={ind.areas.join('|')}
+              class="group cursor-pointer border-b border-r border-espresso/12 p-4 text-left transition-colors hover:bg-ochre-tint aria-pressed:bg-espresso aria-pressed:text-linen">
+              <span class="block text-base font-semibold text-espresso group-aria-pressed:text-linen">{ind.name}</span>
+              <span class="mt-2 block text-sm">{ind.line}</span>
+            </button>
+          ))}
+        </div>
+        <div class="p-4 sm:p-5">
+          <p class="meta">Tap an industry to see where</p>
+          <ul class="mt-3 flex flex-wrap gap-2">
+            {site.areas.map((a) => (
+              <li data-area={a.name} class="rounded-full border border-espresso/25 px-4 py-1.5 text-sm font-semibold text-espresso transition-colors data-[on]:border-espresso data-[on]:bg-espresso data-[on]:text-linen">{a.name}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={faqs} />
+  <CTASection />
+</Layout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('#coverage button');
+  const chips = document.querySelectorAll<HTMLElement>('#coverage [data-area]');
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    const on = button.getAttribute('aria-pressed') !== 'true';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(on && b === button)));
+    const areas = on ? button.dataset.areas!.split('|') : [];
+    chips.forEach((chip) => chip.toggleAttribute('data-on', areas.includes(chip.dataset.area!)));
+  }));
+</script>

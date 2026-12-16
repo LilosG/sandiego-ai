@@ -1,0 +1,57 @@
+---
+import { site } from '../config/site';
+import Icon from './Icon.astro';
+const path = Astro.url.pathname.replace(/\.html$/, '');
+---
+<div class="on-dark bg-espresso text-linen">
+  <ul class="wrap meta flex flex-wrap justify-center gap-x-3 py-2 text-[0.56rem]! tracking-[0.08em]! sm:justify-between sm:text-[0.62rem]! sm:tracking-[0.16em]!">
+    {site.utilityStrip.map((item) => (
+      <li class="flex items-center gap-2"><span class="size-1.5 bg-ochre" aria-hidden="true"></span>{item}</li>
+    ))}
+  </ul>
+</div>
+<header class="sticky top-0 z-40 border-b border-espresso/12 bg-linen/95 backdrop-blur">
+  <div class="wrap flex h-16 items-center justify-between gap-3">
+    <a href="/" class="flex items-center gap-2.5 font-serif text-lg font-semibold tracking-tight text-espresso sm:text-xl">
+      <span class="hidden size-9 items-center justify-center rounded-lg bg-espresso text-sm font-semibold text-linen min-[400px]:flex" aria-hidden="true">Ai</span>
+      San Diego AI
+    </a>
+
+    <nav aria-label="Main" class="hidden items-center gap-1 lg:flex">
+      {site.nav.map((l) => (
+        <a href={l.href} aria-current={path === l.href ? 'page' : undefined}
+          class="relative rounded-md px-3 py-2 text-sm font-semibold text-ink transition-colors after:absolute after:inset-x-3 after:bottom-0.5 after:h-0.5 after:rounded-full hover:bg-espresso/5 hover:text-espresso aria-[current=page]:bg-espresso/5 aria-[current=page]:font-bold aria-[current=page]:text-espresso aria-[current=page]:after:bg-ochre">{l.label}</a>
+      ))}
+      <a href={site.booking.href} class="btn btn-sm btn-primary ml-4">Book a visit</a>
+    </nav>
+
+    <div class="flex items-center gap-2 lg:hidden">
+      <a href={site.booking.href} class="btn btn-sm btn-primary">Book</a>
+      <details id="mobile-menu">
+        <summary class="flex size-11 cursor-pointer list-none items-center justify-center rounded-lg border border-espresso/25 text-espresso [&::-webkit-details-marker]:hidden">
+          <Icon name="menu" /><span class="sr-only">Menu</span>
+        </summary>
+        <nav aria-label="Mobile" class="absolute inset-x-0 top-full border-b border-espresso/12 bg-card shadow-xl">
+          <ul class="wrap py-2">
+            {site.nav.map((l, i) => (
+              <li class="border-b border-espresso/12 last:border-0">
+                <a href={l.href} aria-current={path === l.href ? 'page' : undefined} class="flex items-baseline gap-4 py-3 text-base font-semibold text-espresso">
+                  <span class="meta text-ochre-ink">0{i + 1}</span>{l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+<script>
+  const menu = document.getElementById('mobile-menu') as HTMLDetailsElement | null;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); }
+  });
+  document.addEventListener('click', (e) => {
+    if (menu?.open && !menu.contains(e.target as Node)) menu.open = false;
+  });
+</script>

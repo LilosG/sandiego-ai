@@ -1,0 +1,60 @@
+# San Diego AI
+
+> Hands-on, in-person AI setup, repair, and business automation in San Diego County.
+
+## Rates
+
+- First visit: free
+- Side-by-side, hands-on help: $50/hour, or 2 hours for $90
+- Done-for-you setup and automation builds: $150/hour
+- Billed in one-hour blocks
+- Pay after the session
+- Exception: if you split a 2-hour block across two separate sessions instead of using both hours in one sitting, the 2-hour block must be pre-paid
+- No upfront retainers to start
+
+## 30-Day Fix Guarantee
+
+If something we set up or repaired stops working properly within 30 days, including from a brief vendor or model hiccup, we fix it at no extra charge. Ongoing monitoring, major new workflows, and extended maintenance are billed at standard hourly rates or covered by an Ongoing AI Care & Operations Plan. If we cannot resolve an issue we agreed to tackle, we make the billing fair, with a refund where appropriate.
+
+## Where we work
+
+- Our San Diego office: 1440 Columbia St, San Diego, CA 92101 (bring your laptop)
+- Onsite at your workplace, shop, or job office, on your team's machines
+- Virtual, when a quick fix makes sense
+
+## Services
+
+- Fix: broken API and MCP connectors, failed Zapier/Make/n8n workflows, authentication errors, messy team workspaces, unreliable outputs
+- Improve: custom instructions, SOP and document grounding, team training, prompt architecture
+- Automate: Gmail/Outlook, QuickBooks, CRMs, calendars, phone/SMS intake, Shopify and service dispatch
+
+## Ongoing AI Care & Operations Plan (optional, custom monthly, after setup)
+
+- Proactive monitoring of the automations we run for you
+- API, model, and auth drift fixes
+- Monthly workflow expansions
+- Staff Q&A and training
+- Priority onsite and remote support
+
+Anyone can book a one-off session without it.
+
+## Areas served
+
+Downtown San Diego, Little Italy, La Jolla/UTC, Sorrento Valley, Kearny Mesa, Mission Valley, North County, Point Loma, and the rest of San Diego County.
+
+## Pages
+
+- Home: https://sandiego-ai.com/
+- Fix: https://sandiego-ai.com/fix
+- Improve: https://sandiego-ai.com/improve
+- Automate: https://sandiego-ai.com/automate
+- Onsite: https://sandiego-ai.com/onsite
+- AI consulting and ongoing care: https://sandiego-ai.com/ai-consulting
+- Book: https://sandiego-ai.com/book
+
+## Contact
+
+- Office: 1440 Columbia St, San Diego, CA 92101
+- Phone (call or text): 858-356-2986
+- Email: hello@sandiego-ai.com
+- Hours: by appointment

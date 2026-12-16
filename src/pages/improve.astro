@@ -1,0 +1,95 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Artifact from '../components/Artifact.astro';
+import Rates from '../components/Rates.astro';
+import CTASection from '../components/CTASection.astro';
+const book = '/book?service=improve';
+const shifts = [
+  { name: 'Playbooks', before: ['Scattered prompting', 'Everyone types their own version and keeps it to themselves.'], after: ['Shared team playbooks', 'One tested template for each recurring task, where staff can find it.'] },
+  { name: 'Grounding', before: ['Generic AI guesses', 'Plausible answers that ignore your prices, terms, and process.'], after: ['Grounded in your documents', 'Drafts pull from your PDFs, estimates, and SOPs.'] },
+  { name: 'Adoption', before: ['One power user', 'Work stalls when that person is out.'], after: ['Whole staff confident', 'Each seat practices on the tasks they actually do.'] },
+  { name: 'Voice', before: ['Rewriting every draft', 'Too wordy, too stiff, not how you talk to clients.'], after: ['Calibrated to your tone', 'Voice rules and real samples, so edits get small.'] },
+];
+const deliverables = [
+  { title: 'Custom instructions and memory', text: 'Standing rules your AI follows without being reminded.', own: ['Company voice guide', 'Do and don’t rules', 'Memory cleanup'] },
+  { title: 'SOP and document grounding', text: 'The files worth trusting, organized and connected.', own: ['Curated source folder', 'Pricing and policy references', 'How to keep it current'] },
+  { title: 'Reusable workflow templates', text: 'Your weekly tasks turned into repeatable starting points.', own: ['Estimate or proposal draft', 'Client follow-up email', 'Meeting notes to action list'] },
+  { title: 'Seat-by-seat team training', text: 'Hands on keyboards, at your office or ours.', own: ['A role-specific cheat sheet', 'Practice on live examples', 'What never to paste in'] },
+];
+---
+<Layout title="Improve Your AI Setup & Train Your Team | San Diego AI" description="Turn scattered AI use into company systems: custom instructions, SOP grounding, reusable templates, and hands-on team training in San Diego." service="AI workflow improvement and team training">
+  <PageHero eyebrow="Improve · Capability" title="Get more out of the AI you already use." lede="We turn one person’s good prompts into a system your whole team can run, built on your own documents." bookHref={book} detailsLabel="See what changes">
+    <Artifact title="Prompt calibration">
+      <div class="border-b border-linen/10 px-4 py-3">
+        <p class="meta text-linen/60">Generic prompt</p>
+        <p class="mt-1.5 font-mono text-xs text-linen/70">“Write an estimate follow-up email.”</p>
+        <p class="mt-2 text-sm text-linen/60">“Dear Valued Customer, I hope this email finds you well…”</p>
+      </div>
+      <div class="bg-roast px-4 py-3">
+        <p class="meta text-ochre">Calibrated company system</p>
+        <ul class="mt-2 flex flex-wrap gap-1.5">
+          {['SOP: estimates.pdf', 'Voice rules', 'Price sheet'].map((t) => <li class="meta rounded-full border border-linen/20 px-2.5 py-1">{t}</li>)}
+        </ul>
+        <p class="mt-3 text-sm leading-relaxed">“Hi Dana, your water heater estimate is ready. It includes haul-away, and we can install Thursday. Want that slot?”</p>
+      </div>
+      <p class="meta flex items-center gap-2 border-t border-linen/15 px-4 py-3 text-moss"><span class="size-2 rounded-full bg-moss"></span>Saved as a team template</p>
+    </Artifact>
+  </PageHero>
+
+  <section id="details" class="section">
+    <div class="wrap">
+      <p class="eyebrow">Before and after</p>
+      <h2>What changes for your team</h2>
+      <ul class="mt-8 grid gap-4 lg:grid-cols-2">
+        {shifts.map((s) => (
+          <li class="grid overflow-hidden rounded-xl border border-espresso/12 sm:grid-cols-2">
+            <div class="bg-stone p-5">
+              <p class="meta">Before · {s.name}</p>
+              <h3 class="mt-3 text-ink">{s.before[0]}</h3>
+              <p class="mt-2 text-sm leading-relaxed">{s.before[1]}</p>
+            </div>
+            <div class="border-t-2 border-ochre bg-card p-5">
+              <p class="meta text-ochre-ink">After</p>
+              <h3 class="mt-3">{s.after[0]}</h3>
+              <p class="mt-2 text-sm leading-relaxed">{s.after[1]}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-stone">
+    <div class="wrap">
+      <p class="eyebrow">Deliverables</p>
+      <h2>What you walk away owning</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {deliverables.map((d, i) => (
+          <li class="card flex flex-col">
+            <span class="meta text-ochre-ink">0{i + 1}</span>
+            <h3 class="mt-3">{d.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{d.text}</p>
+            <ul class="mt-auto pt-4 text-sm">
+              {d.own.map((o) => <li class="border-t border-espresso/12 py-2 font-semibold text-espresso">{o}</li>)}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Session and pricing</p>
+      <h2>Start with one task, then the team</h2>
+      <p class="lede">The free visit picks the task worth fixing first. Team sessions work best onsite, at your own desks.</p>
+      <div class="mt-8"><Rates sideNote="Your staff build the templates with coaching. Best for training." doneNote="We write and organize the system, then walk you through it." /></div>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={book} class="btn btn-primary">Book an improvement visit</a>
+        <a href="/book?service=improve&location=onsite" class="btn btn-secondary">Train our team onsite</a>
+      </div>
+    </div>
+  </section>
+  <CTASection title="Ready to improve your setup?" href={book} />
+</Layout>

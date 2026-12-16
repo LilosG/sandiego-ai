@@ -1,0 +1,19 @@
+---
+interface Props { title?: string; items: { q: string; a: string }[] }
+const { title = 'Common questions', items } = Astro.props;
+---
+<section class="section border-t border-espresso/12">
+  <div class="wrap grid gap-8 lg:grid-cols-[1fr_1.7fr]">
+    <div class="self-start lg:sticky lg:top-28"><p class="eyebrow">FAQ</p><h2>{title}</h2></div>
+    <div class="border-t border-espresso">
+      {items.map(({ q, a }) => (
+        <details class="group border-b border-espresso/12">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-semibold text-espresso [&::-webkit-details-marker]:hidden">
+            {q}<span class="flex size-7 shrink-0 items-center justify-center rounded-full border border-espresso/25 text-lg transition-transform group-open:rotate-45 group-open:bg-espresso group-open:text-linen" aria-hidden="true">+</span>
+          </summary>
+          <p class="max-w-xl pb-4 leading-relaxed">{a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

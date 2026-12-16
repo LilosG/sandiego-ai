@@ -1,0 +1,45 @@
+---
+/**
+ * Hero visual: an illustrative session, labelled as an example (not live client data).
+ * To use a real workspace photo, put it in public/ and set `photo` to its path.
+ */
+import { site } from '../config/site';
+interface Props { photo?: string; photoAlt?: string }
+const { photo = '', photoAlt = 'Working session at San Diego AI' } = Astro.props;
+const rows = [
+  { src: 'QuickBooks', what: 'Invoice drafts', state: 'Connected', ok: true },
+  { src: 'Gmail', what: 'Sign-in loop', state: 'Fixed', ok: true },
+  { src: 'SMS intake', what: 'Missed calls → leads', state: 'Testing', ok: false },
+];
+---
+<figure class="on-dark w-full overflow-hidden rounded-2xl bg-espresso text-linen lg:max-w-md lg:justify-self-end" aria-label="Example of a working session">
+  <div class="flex items-center justify-between gap-3 border-b border-linen/15 px-4 py-2.5">
+    <span class="meta">System diagnostic</span>
+    <span class="meta text-ochre">Example session</span>
+  </div>
+  {photo && <img src={photo} alt={photoAlt} class="h-28 w-full object-cover" />}
+  <div class="px-4 pt-3">
+    <p class="meta text-linen/60">Trade shop · Kearny Mesa</p>
+    <p class="mt-1 font-semibold">QuickBooks + Gmail + SMS intake</p>
+  </div>
+  <ul class="mt-2 px-4">
+    {rows.map((r) => (
+      <li class="flex items-center gap-3 border-t border-linen/10 py-2.5">
+        <span class:list={['size-2 shrink-0 rounded-full', r.ok ? 'bg-moss' : 'bg-ochre motion-safe:animate-pulse']}></span>
+        <span class="min-w-0">
+          <span class="block text-sm font-semibold leading-tight">{r.src}</span>
+          <span class="block text-xs text-linen/60">{r.what}</span>
+        </span>
+        <span class:list={['meta ml-auto', r.ok ? 'text-moss' : 'text-ochre']}>{r.state}</span>
+      </li>
+    ))}
+  </ul>
+  <dl class="grid grid-cols-2 border-t border-linen/15 font-mono text-sm tabular-nums">
+    <div class="flex items-baseline justify-between gap-2 border-r border-linen/15 px-4 py-3">
+      <dt class="meta text-linen/60">Session</dt><dd>00:42:10</dd>
+    </div>
+    <div class="flex items-baseline justify-between gap-2 px-4 py-3">
+      <dt class="meta text-linen/60">Rate</dt><dd>${site.offer.doneForYou}/hr</dd>
+    </div>
+  </dl>
+</figure>

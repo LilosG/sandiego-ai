@@ -1,0 +1,120 @@
+---
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Artifact from '../components/Artifact.astro';
+import Status from '../components/Status.astro';
+import Faq from '../components/Faq.astro';
+import CTASection from '../components/CTASection.astro';
+import { site } from '../config/site';
+const { offer } = site;
+const book = '/book?location=onsite';
+const billing = `$${offer.sideBySide}/hr side-by-side (${offer.sideBySideBundle.hours} hours for $${offer.sideBySideBundle.price}) or $${offer.doneForYou}/hr done-for-you, in one-hour blocks. Paid after, except a split 2-hour block, which is pre-paid. First visit free.`;
+const formats = [
+  { key: 'office', name: 'San Diego Office', fit: 'Individuals, owners, and small teams with a laptop.', covers: ['Setup on your own computer', 'Focused one-on-one repairs', 'Personal training'] },
+  { key: 'onsite', name: 'Onsite across San Diego', fit: 'Shops, front desks, dispatch, and whole teams.', covers: ['Team machines and shared computers', 'Phones, printers, and real workflows', 'Seat-by-seat staff training'] },
+  { key: 'virtual', name: 'Virtual Quick-Fix', fit: 'One stubborn step that doesn’t need a drive.', covers: ['Sign-in and permission errors', 'A setting or a single broken step', 'Deciding if a visit is needed'] },
+];
+const visit = [
+  ['Book and describe it', 'Tell us the problem, how many people, and which tools.'],
+  ['We confirm the visit', 'We agree on a time and who needs to be there.'],
+  ['We work on your machines', 'We start with the most painful task, with your staff watching.'],
+  ['Test, explain, settle up', 'We test it with you and leave a plain summary. You pay after.'],
+];
+const privacy = [
+  ['You type your own passwords', 'Never email, text, or read them out to us.'],
+  ['Your real machines', 'We configure the computers you work on, with you present.'],
+  ['You approve every connection', 'We say what a tool can see before you click allow.'],
+  ['Regulated data comes first', 'Tell us about patient or client data before we touch anything.'],
+];
+---
+<Layout title="Onsite AI Help in San Diego | San Diego AI" description="Onsite AI setup at your San Diego workplace, sessions at our office, or a virtual quick fix. You type your own passwords and pay after." service="Onsite AI setup and support">
+  <PageHero eyebrow="Onsite · In person" title="In-person AI help in San Diego." lede="We set things up where the work happens, on the computers your team already uses." bookHref={book} bookLabel="Book an onsite visit" detailsLabel="Compare formats">
+    <Artifact title="Session formats & security" tag="Checklist">
+      <ul class="px-4">
+        <Status src="San Diego Office" what="Bring your laptop" state="In person" />
+        <Status src="Onsite at Your Workplace" what="Your team’s machines" state="In person" />
+        <Status src="Virtual Quick-Fix" what="Screen share" state="Remote" ok={false} />
+      </ul>
+      <ul class="border-t border-linen/15 bg-roast px-4 py-2">
+        {['You type your own passwords', 'Configured on your real machines', 'Pay after the session'].map((t) => (
+          <li class="flex items-center gap-3 py-1.5 text-sm"><span class="font-mono text-moss" aria-hidden="true">✓</span>{t}</li>
+        ))}
+      </ul>
+    </Artifact>
+  </PageHero>
+
+  <section id="details" class="section bg-stone">
+    <div class="wrap">
+      <p class="eyebrow">Formats</p>
+      <h2>Choose where we meet</h2>
+      <ul class="mt-8 grid gap-4 lg:grid-cols-3">
+        {formats.map((f) => (
+          <li class:list={['card flex flex-col', f.key === 'onsite' && 'border-espresso!']}>
+            <h3>{f.name}</h3>
+            {f.key === 'office' && <p class="mt-1 text-sm">{site.contact.streetAddress}, {site.contact.locality} {site.contact.postalCode}</p>}
+            <dl class="mt-4 space-y-4 text-sm">
+              <div><dt class="meta text-ochre-ink">Best for</dt><dd class="mt-1 font-semibold text-espresso">{f.fit}</dd></div>
+              <div><dt class="meta text-ochre-ink">Billing</dt><dd class="mt-1">{billing}</dd></div>
+              <div><dt class="meta text-ochre-ink">What we cover</dt>
+                <dd class="mt-1"><ul>{f.covers.map((c) => <li class="border-t border-espresso/12 py-2">{c}</li>)}</ul></dd></div>
+            </dl>
+            <a href={`/book?location=${f.key}`} class:list={['btn mt-auto', f.key === 'onsite' ? 'btn-primary' : 'btn-secondary']}>Book {f.key === 'office' ? 'the office' : f.key === 'onsite' ? 'onsite' : 'a quick fix'}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">The visit</p>
+      <h2>How an onsite visit works</h2>
+      <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {visit.map(([t, d], i) => (
+          <li class="border-t-2 border-espresso pt-4">
+            <span class="meta text-ochre-ink">Step 0{i + 1}</span>
+            <h3 class="mt-2">{t}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{d}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="on-dark section bg-espresso text-linen/85">
+    <div class="wrap">
+      <p class="eyebrow">Privacy commitments</p>
+      <h2>Your hardware, your credentials</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        {privacy.map(([t, d]) => (
+          <li class="rounded-xl border border-linen/15 bg-roast p-5">
+            <h3 class="text-linen">{t}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{d}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-stone">
+    <div class="wrap grid gap-8 lg:grid-cols-[1fr_1.7fr]">
+      <div><p class="eyebrow">Service area</p><h2>Where we go</h2><p class="mt-4">Elsewhere in San Diego County? Just ask.</p></div>
+      <ul class="grid gap-3 sm:grid-cols-2">
+        {site.areas.map((a) => (
+          <li class="rounded-xl border border-espresso/12 bg-card p-4">
+            <h3 class="text-base">{a.name}</h3>
+            <p class="mt-1 text-sm">{a.note}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <Faq items={[
+    { q: 'Where is the office?', a: `${site.contact.streetAddress}, ${site.contact.locality}, ${site.contact.region} ${site.contact.postalCode}. Visits are ${site.hours.toLowerCase()}.` },
+    { q: 'Can you train several people at once?', a: 'Yes. Onsite is usually the best fit. Tell us roughly how many when you book.' },
+    { q: 'Is onsite work guaranteed?', a: `${site.guarantee.fix} ${site.guarantee.scope} ${site.guarantee.session}` },
+    { q: 'Do you need admin rights on our computers?', a: 'Sometimes, to install an app or approve a connection. Have whoever manages your computers reachable.' },
+  ]} />
+  <CTASection title="Ready to book a visit?" href={book} secondary={{ href: '/book?location=office', label: 'Come to the office' }} />
+</Layout>

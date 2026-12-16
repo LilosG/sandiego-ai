@@ -1,0 +1,13 @@
+---
+/** One trace row inside an Artifact. */
+interface Props { src: string; what: string; state: string; ok?: boolean }
+const { src, what, state, ok = true } = Astro.props;
+---
+<li class="flex items-center gap-3 border-t border-linen/10 py-3">
+  <span class:list={['size-2 shrink-0 rounded-full', ok ? 'bg-moss' : 'bg-ochre']}></span>
+  <span class="min-w-0">
+    <span class="block text-sm font-semibold leading-tight">{src}</span>
+    <span class="mt-0.5 block text-xs text-linen/65">{what}</span>
+  </span>
+  <span class:list={['meta ml-auto shrink-0 text-right', ok ? 'text-moss' : 'text-ochre']}>{state}</span>
+</li>

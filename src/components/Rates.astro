@@ -1,0 +1,25 @@
+---
+/** Rate anchor with risk reversal. Sits on light or dark surfaces. */
+import { site } from '../config/site';
+interface Props { dark?: boolean; sideNote: string; doneNote: string }
+const { dark = false, sideNote, doneNote } = Astro.props;
+const { offer, guarantee } = site;
+const bundle = `or ${offer.sideBySideBundle.hours} hours for $${offer.sideBySideBundle.price}`;
+const rates = [['Side by side', offer.sideBySide, sideNote, bundle], ['Done for you', offer.doneForYou, doneNote, '']] as const;
+---
+<div>
+  <div class="grid gap-4 md:grid-cols-2">
+    {rates.map(([label, price, note, extra]) => (
+      <div class:list={['rounded-xl border p-5 sm:p-6', dark ? 'border-linen/15 bg-roast' : 'border-espresso/12 bg-card']}>
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 class:list={[dark && 'text-linen!']}>{label}</h3>
+          <p class:list={['text-[2rem] font-semibold leading-none tabular-nums', dark ? 'text-linen' : 'text-espresso']}>${price}<span class="text-sm font-medium"> / hr</span></p>
+        </div>
+        {extra && <p class={`mt-1 text-right text-sm font-semibold ${dark ? 'text-ochre' : 'text-ochre-ink'}`}>{extra}</p>}
+        <p class="mt-2 text-sm leading-relaxed">{note}</p>
+      </div>
+    ))}
+  </div>
+  <p class:list={['meta mt-4', dark ? 'text-ochre' : 'text-ochre-ink']}>{offer.firstVisit} · {offer.payTerms} · {guarantee.name}</p>
+  <p class="mt-2 text-sm">{offer.blockTerms} {offer.splitRule}</p>
+</div>
