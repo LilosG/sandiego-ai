@@ -68,14 +68,14 @@ const radio = 'absolute inset-0 cursor-pointer appearance-none rounded-full focu
           <div>
             <p id="error" class="mb-3 rounded-lg border border-ochre bg-ochre-tint px-4 py-3 text-sm font-semibold text-espresso" role="alert" tabindex="-1" hidden></p>
             <button type="submit" class="btn btn-primary w-full" disabled>Hold my visit</button>
-            <p class="mt-3 text-center text-sm">Prefer to talk? Call or text <a class="link" href={`tel:${tel}`}>{contact.phone}</a>.</p>
+            <p class="mt-3 text-center text-sm">Prefer to talk? <a class="link" href={`tel:${tel}`}>Call {contact.phone}</a> or <a class="link" href={`sms:${tel}`}>text us</a>.</p>
           </div>
         </form>
 
         <div id="sent" class="card border-denim-dark!" role="status" tabindex="-1" hidden>
           <h2>Check your email to confirm</h2>
           <p class="mt-3 text-base">We’re holding <strong data-when class="text-espresso"></strong>. We sent a link to <strong data-to class="break-all text-espresso"></strong>.</p>
-          <p class="mt-3 text-base">Open it within {booking.holdMinutes} minutes to keep the time. If you don’t see it, check your spam folder or call or text <a class="link" href={`tel:${tel}`}>{contact.phone}</a>.</p>
+          <p class="mt-3 text-base">Open it within {booking.holdMinutes} minutes to keep the time. If you don’t see it, check your spam folder, <a class="link" href={`tel:${tel}`}>call {contact.phone}</a>, or <a class="link" href={`sms:${tel}`}>text us</a>.</p>
         </div>
         <noscript><p class="mt-4 text-sm">Online booking needs JavaScript. You can also call or text {contact.phone}, or email {contact.email}.</p></noscript>
       </div>
@@ -101,12 +101,20 @@ const radio = 'absolute inset-0 cursor-pointer appearance-none rounded-full focu
           <p class="mt-2 text-sm">{guarantee.fix} {guarantee.scope} {guarantee.session}</p>
         </div>
         <p class="meta mt-4 text-ochre">{offer.payTerms}</p>
+        <div class="mt-4 border-t border-linen/15 pt-4 text-sm">
+          <p class="font-semibold text-linen">Good to know</p>
+          <ul class="mt-2 list-disc space-y-1.5 pl-5">
+            <li>No payment to book. You pay after the session.</li>
+            <li>Need to move or cancel? Use the link in your confirmation email, or call or text us.</li>
+            <li>You will meet Mike Prickett, at our office, your workplace, or by screen share.</li>
+          </ul>
+        </div>
         <address class="mt-4 border-t border-linen/15 pt-4 text-sm not-italic">
           <span class="block font-semibold text-linen">Office</span>
           <span class="block">{site.openHours}</span>
           {contact.streetAddress}, {contact.locality}, {contact.region} {contact.postalCode}
         </address>
-        {contact.phone && <p class="mt-3 text-sm">Call or text <a class="font-semibold text-linen underline underline-offset-4" href={`tel:${tel}`}>{contact.phone}</a></p>}
+        {contact.phone && <p class="mt-3 text-sm"><a class="font-semibold text-linen underline underline-offset-4" href={`tel:${tel}`}>Call {contact.phone}</a> or <a class="font-semibold text-linen underline underline-offset-4" href={`sms:${tel}`}>text us</a></p>}
         {contact.email && <p class="mt-2 text-sm">Prefer email? <a class="break-all font-semibold text-linen underline underline-offset-4" href={`mailto:${contact.email}`}>{contact.email}</a></p>}
       </aside>
     </div>

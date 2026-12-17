@@ -62,4 +62,4 @@ OpenAI Academy runs in-person ChatGPT workshops for small businesses with local 
 
 ## Where free training stops
 
-A class can teach you what a connector is. It can't sign in to your accounts, sort your shared drive, or find out why your automation failed on Tuesday. When you reach that point, the next step is [private AI lessons](/ai-lessons) for yourself or [AI training in San Diego](/ai-training) for your team, on your own computers. The first visit with us is free too.
+A class can teach you what a connector is. It can't sign in to your accounts, sort your shared drive, or find out why your automation failed on Tuesday. When you reach that point, the next step is [private AI lessons](/ai-lessons) for yourself or [AI training in San Diego](/ai-training) for your team, on your own computers. With us, you pay after the session.

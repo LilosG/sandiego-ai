@@ -9,7 +9,8 @@ import LinkCards from '../components/LinkCards.astro';
 import { landingByGroup } from '../data/landing';
 import { cardsFor } from '../lib/cards';
 import { site } from '../config/site';
-const { offer } = site;
+const { offer, contact } = site;
+const tel = contact.phone.replace(/[^\d+]/g, '');
 const groups = [
   { title: 'AI services', pages: landingByGroup('service') },
   { title: 'Help by AI tool', pages: landingByGroup('tool') },
@@ -70,10 +71,11 @@ const faqs = [
           San Diego • Office & Onsite
         </p>
         <h1 class="mt-4 max-w-2xl">In-person AI services in San Diego: setup, fixes, and automation.</h1>
-        <p class="lede">Meet at our office or have us come to your workplace. We sit beside you to fix broken tools, connect your software, and automate real daily work.</p>
+        <p class="lede">Meet Mike Prickett at our office or have him come to your workplace. He sits beside you to fix broken tools, connect your software, and automate real daily work.</p>
         <div class="mt-6 flex flex-wrap gap-3">
           <a href={site.booking.href} class="btn btn-primary">Book a visit <Icon name="arrow" class="size-4" /></a>
-          <a href="#pricing" class="btn btn-secondary">See pricing</a>
+          <a href={`tel:${tel}`} class="btn btn-secondary">Call or text {contact.phone}</a>
+          <a href="#pricing" class="inline-flex min-h-12 items-center px-2 font-bold text-denim-dark underline underline-offset-4">See pricing</a>
         </div>
         <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-espresso/12 pt-4 text-sm">
           {[['Pay after', 'the session'], [`$${offer.sideBySide}/hr`, 'side-by-side'], [`$${offer.sideBySideBundle.price}`, `for ${offer.sideBySideBundle.hours} hours side-by-side`], [`$${offer.doneForYou}/hr`, 'done-for-you']].map(([big, small]) => (

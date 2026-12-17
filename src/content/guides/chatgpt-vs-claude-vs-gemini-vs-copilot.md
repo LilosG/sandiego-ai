@@ -57,4 +57,4 @@ Ignore which draft sounds most impressive. The winner is the one you'd be comfor
 - **Company accounts.** If someone leaves, their chats and files should stay.
 - **A review habit.** A person checks names, numbers, and promises every time.
 
-A well set up second choice will beat a badly set up first choice. That setup is what we do when we [improve an AI setup](/improve). If you'd like to run the test with someone beside you, that's a good use of a [free first visit](/book).
+A well set up second choice will beat a badly set up first choice. That setup is what we do when we [improve an AI setup](/improve). If you'd like to run the test with someone beside you, that's a good use of a [first visit](/book), paid after the session.

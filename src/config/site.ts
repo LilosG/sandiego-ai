@@ -87,6 +87,7 @@ export const site = {
     { label: 'Improve', href: '/improve' },
     { label: 'Automate', href: '/automate' },
     { label: 'Training', href: '/ai-training' },
+    { label: 'Lessons', href: '/ai-lessons' },
     { label: 'Onsite', href: '/onsite' },
     { label: 'Consulting', href: '/ai-consulting' },
     { label: 'Guides', href: '/guides' },

@@ -30,6 +30,8 @@ const canonical = new URL(path, site.url).href;
 const image = new URL('/og.png', site.url).href;
 const trail = crumbs && [{ label: 'Home', href: '/' }, ...crumbs];
 const jsonLd = pageGraph({ title, description, canonical, image, service, faqs, crumbs: trail, article, about });
+const tel = site.contact.phone.replace(/[^\d+]/g, '');
+const showContactBar = !['/book', '/booking'].includes(path);
 ---
 <!doctype html>
 <html lang="en">
@@ -66,5 +68,15 @@ const jsonLd = pageGraph({ title, description, canonical, image, service, faqs, 
     <Header />
     <main id="main">{trail && <Breadcrumbs items={trail} />}<slot /></main>
     <Footer />
+    {showContactBar && (
+      <>
+        <div class="h-[4.5rem] lg:hidden" aria-hidden="true"></div>
+        <nav aria-label="Contact" class="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 gap-2 border-t border-espresso/15 bg-card/95 p-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
+          <a href={`tel:${tel}`} class="btn btn-sm btn-secondary min-h-12">Call</a>
+          <a href={`sms:${tel}`} class="btn btn-sm btn-secondary min-h-12">Text</a>
+          <a href={site.booking.href} class="btn btn-sm btn-primary min-h-12">Book</a>
+        </nav>
+      </>
+    )}
   </body>
 </html>

@@ -3,6 +3,7 @@ import { site } from '../config/site';
 import Icon from './Icon.astro';
 const path = Astro.url.pathname.replace(/\.html$/, '');
 const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`);
+const tel = site.contact.phone.replace(/[^\d+]/g, '');
 ---
 <div class="on-dark bg-espresso text-linen">
   <ul class="wrap meta flex flex-wrap justify-center gap-x-3 py-2 text-[0.56rem]! tracking-[0.08em]! sm:justify-between sm:text-[0.62rem]! sm:tracking-[0.16em]!">
@@ -11,7 +12,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
     ))}
   </ul>
 </div>
-<header class="sticky top-0 z-40 border-b border-espresso/12 bg-linen/95 backdrop-blur">
+<header class="sticky top-0 z-40 border-b border-espresso/12 bg-linen">
   <div class="wrap flex h-16 items-center justify-between gap-3">
     <a href="/" class="flex items-center gap-2.5 font-serif text-lg font-semibold tracking-tight text-espresso sm:text-xl">
       <span class="hidden size-9 items-center justify-center rounded-lg bg-espresso text-sm font-semibold text-linen min-[400px]:flex" aria-hidden="true">Ai</span>
@@ -23,6 +24,7 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
         <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}
           class="relative rounded-md px-2.5 py-2 text-sm font-semibold text-ink transition-colors after:absolute after:inset-x-2.5 after:bottom-0.5 after:h-0.5 after:rounded-full hover:bg-espresso/5 hover:text-espresso aria-[current=page]:bg-espresso/5 aria-[current=page]:font-bold aria-[current=page]:text-espresso aria-[current=page]:after:bg-ochre">{l.label}</a>
       ))}
+      <a href={`tel:${tel}`} class="ml-3 hidden whitespace-nowrap text-sm font-bold text-espresso hover:underline xl:block">{site.contact.phone}</a>
       <a href={site.booking.href} class="btn btn-sm btn-primary ml-4">Book a visit</a>
     </nav>
 
@@ -41,6 +43,10 @@ const isCurrent = (href: string) => path === href || path.startsWith(`${href}/`)
                 </a>
               </li>
             ))}
+              <li class="flex gap-3 py-3">
+                <a href={`tel:${tel}`} class="btn btn-sm btn-secondary flex-1">Call {site.contact.phone}</a>
+                <a href={`sms:${tel}`} class="btn btn-sm btn-secondary flex-1">Text us</a>
+              </li>
           </ul>
         </nav>
       </details>

@@ -3,7 +3,8 @@ import { site } from '../config/site';
 import Icon from './Icon.astro';
 interface Props { eyebrow: string; title: string; lede: string; bookHref: string; bookLabel?: string; detailsLabel: string }
 const { eyebrow, title, lede, bookHref, bookLabel = 'Book a visit', detailsLabel } = Astro.props;
-const { offer } = site;
+const { offer, contact } = site;
+const tel = contact.phone.replace(/[^\d+]/g, '');
 ---
 <section class="border-b border-espresso/12">
   <div class="wrap grid items-center gap-8 py-10 md:py-14 lg:grid-cols-[1.1fr_1fr] lg:gap-10">
@@ -13,7 +14,8 @@ const { offer } = site;
       <p class="lede">{lede}</p>
       <div class="mt-6 flex flex-wrap gap-3">
         <a href={bookHref} class="btn btn-primary">{bookLabel} <Icon name="arrow" class="size-4" /></a>
-        <a href="#details" class="btn btn-secondary">{detailsLabel}</a>
+        <a href={`tel:${tel}`} class="btn btn-secondary">Call or text {contact.phone}</a>
+        <a href="#details" class="inline-flex min-h-12 items-center px-2 font-bold text-denim-dark underline underline-offset-4">{detailsLabel}</a>
       </div>
       <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-espresso/12 pt-4 text-sm">
         {[['Pay after', 'the session'], [`$${offer.sideBySide}/hr`, 'side-by-side'], [`$${offer.sideBySideBundle.price}`, `for ${offer.sideBySideBundle.hours} hours side-by-side`], [`$${offer.doneForYou}/hr`, 'done-for-you']].map(([big, small]) => (

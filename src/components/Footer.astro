@@ -35,7 +35,7 @@ const columns = [
       <div>
         <p class="meta text-ochre">Contact</p>
         <ul class="mt-3 space-y-1.5">
-          {contact.phone && <li><a class="hover:underline" href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>{contact.phone}</a></li>}
+          {contact.phone && <li><a class="hover:underline" href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>Call {contact.phone}</a> · <a class="hover:underline" href={`sms:${contact.phone.replace(/[^\d+]/g, '')}`}>Text us</a></li>}
           {contact.email && <li><a class="break-all font-semibold text-linen hover:underline" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
           {contact.streetAddress && <li>{contact.streetAddress}</li>}
           <li>{contact.locality}, {contact.region} {contact.postalCode}</li>

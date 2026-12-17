@@ -3,6 +3,7 @@ import { site } from '../config/site';
 import Icon from './Icon.astro';
 interface Props { title?: string; href?: string; secondary?: { href: string; label: string } }
 const { title = 'Ready to get your AI working properly?', href = site.booking.href, secondary = { href: '/onsite', label: 'Onsite AI help in San Diego' } } = Astro.props;
+const tel = site.contact.phone.replace(/[^\d+]/g, '');
 ---
 <section class="section border-t border-espresso/12 bg-stone">
   <div class="wrap text-center">
@@ -10,7 +11,8 @@ const { title = 'Ready to get your AI working properly?', href = site.booking.hr
     <h2 class="mx-auto max-w-2xl">{title}</h2>
     <div class="mt-6 flex flex-wrap justify-center gap-4">
       <a href={href} class="btn btn-primary">Book a visit <Icon name="arrow" class="size-5" /></a>
-      <a href={secondary.href} class="btn btn-secondary">{secondary.label}</a>
+      <a href={`tel:${tel}`} class="btn btn-secondary">Call or text {site.contact.phone}</a>
+      <a href={secondary.href} class="inline-flex min-h-12 items-center px-2 font-bold text-denim-dark underline underline-offset-4">{secondary.label}</a>
     </div>
   </div>
 </section>
