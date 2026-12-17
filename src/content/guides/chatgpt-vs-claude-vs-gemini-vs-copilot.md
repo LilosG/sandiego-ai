@@ -12,7 +12,7 @@ faqs:
     a: "Yes, and many do. Start with one for everybody, then add a second for the few people whose work needs it. Two tools for everyone usually means neither gets learned."
   - q: Is my data used to train the AI?
     a: "Business plans and personal plans differ. Anthropic says Claude Team isn't used for training by default, and personal ChatGPT and Claude plans offer an opt-out. Read the current terms for the exact plan you buy."
-related: [chatgpt-help, claude-help, gemini-help, copilot-help]
+related: [improve, ai-training, guides/what-to-automate-first-small-business]
 ---
 
 ## Quick comparison
@@ -34,11 +34,11 @@ Try Copilot first. It works inside the apps your staff have open, so there's les
 
 ### Your office runs on Google Workspace
 
-Look at what your plan already includes. Gemini can summarize threads, draft replies, and work with Docs and Sheets. If that covers your needs, you may not need another subscription.
+Look at what your plan already includes, or have us check it with [Gemini help](/gemini-help). Gemini can summarize threads, draft replies, and work with Docs and Sheets. If that covers your needs, you may not need another subscription.
 
 ### You use a bit of everything
 
-Think Gmail, QuickBooks, a CRM, and a folder of PDFs. ChatGPT and Claude both stand on their own and connect to other apps. The differences show up in your work, not in a feature list, so test both.
+Think Gmail, QuickBooks, a CRM, and a folder of PDFs. [ChatGPT](/chatgpt-help) and [Claude](/claude-help) both stand on their own and connect to other apps. The differences show up in your work, not in a feature list, so test both.
 
 ## The 30-minute test
 
@@ -57,4 +57,4 @@ Ignore which draft sounds most impressive. The winner is the one you'd be comfor
 - **Company accounts.** If someone leaves, their chats and files should stay.
 - **A review habit.** A person checks names, numbers, and promises every time.
 
-A well set up second choice will beat a badly set up first choice. If you'd like to run the test with someone beside you, that's a good use of a [free first visit](/book).
+A well set up second choice will beat a badly set up first choice. That setup is what we do when we [improve an AI setup](/improve). If you'd like to run the test with someone beside you, that's a good use of a [free first visit](/book).

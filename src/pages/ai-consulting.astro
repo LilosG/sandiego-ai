@@ -6,6 +6,7 @@ import Status from '../components/Status.astro';
 import Rates from '../components/Rates.astro';
 import Faq from '../components/Faq.astro';
 import CTASection from '../components/CTASection.astro';
+import RelatedHelp from '../components/RelatedHelp.astro';
 import { site } from '../config/site';
 const book = '/book?service=care';
 const rows = [
@@ -16,14 +17,27 @@ const rows = [
   ['Where it happens', 'Slides and calls', 'Your workplace or our office'],
   ['When it breaks', 'A new statement of work', '30-day fix guarantee, then care if wanted'],
 ];
+const jobs = [
+  { title: 'Choose the right first project', text: 'We go through your week, score the options, and pick one with a clear payoff.', href: '/guides/what-to-automate-first-small-business', link: 'How to choose a first AI project' },
+  { title: 'Pick tools and plans', text: 'Which assistant fits, who needs a paid seat, and what you already own.', href: '/guides/chatgpt-vs-claude-vs-gemini-vs-copilot', link: 'Compare the main AI tools' },
+  { title: 'Build and connect', text: 'Workflows between email, QuickBooks, CRM, and phones, with approval steps.', href: '/automate', link: 'AI automation in San Diego' },
+  { title: 'Set rules for data', text: 'What staff can paste, which accounts to use, and who approves new connections.', href: '/improve', link: 'Improve your AI setup' },
+  { title: 'Train your people', text: 'Short, role-based practice, so the work doesn’t depend on one person.', href: '/ai-training', link: 'AI training for teams' },
+  { title: 'Repair what’s there', text: 'If a past project stalled, we find out why before suggesting anything new.', href: '/fix', link: 'AI repair' },
+];
 const faqs = [
+  { q: 'What does an AI consultant do for a small business?', a: 'Finds where AI would save real time, picks suitable tools, sets them up, and trains the people who’ll use them. We do all four, usually beginning with one task.' },
+  { q: 'How much does an AI consultant charge per hour in San Diego?', a: 'We charge $50 an hour when you do the work beside us and $150 an hour when we do it for you. See [published San Diego prices](/guides/ai-consulting-cost-san-diego) for comparison.' },
+  { q: 'Do you work with very small businesses?', a: 'Yes, including solo owners. You can buy a single hour.' },
+  { q: 'Are you near me?', a: 'Our office is at 1440 Columbia St in San Diego, and we travel anywhere in the county, from Coronado and Chula Vista to Carlsbad and Escondido. See [onsite AI help](/onsite).' },
+  { q: 'How do I compare AI consultants?', a: 'Ask who does the work, what you’ll own, and what happens when it breaks. Our list of [AI companies in San Diego](/guides/ai-companies-san-diego) compares several by the same facts.' },
   { q: 'Is there a retainer to get started?', a: 'No upfront retainer and no long-term lock-in just to get started. You can buy a single hour.' },
   { q: 'How is the care plan priced?', a: 'It’s custom monthly, based on what we’ve built, how critical it is, and how much you want added.' },
-  { q: 'We’re a medical or legal office. Can you help?', a: 'Yes, with care. Your confidentiality and compliance duties decide which tools and data are in bounds, so raise them first. We don’t replace your compliance advisor or attorney.' },
+  { q: 'We’re a medical or legal office. Can you help?', a: 'Yes, with care. See our pages for [medical and dental offices](/ai-for-medical-dental-offices) and [law firms](/ai-for-law-firms). Your confidentiality and compliance duties decide which tools and data are in bounds, so raise them first. We don’t replace your compliance advisor or attorney.' },
 ];
 ---
-<Layout title="AI Consulting San Diego | Hands-On Implementation" faqs={faqs} crumbs={[{ label: 'AI consulting', href: '/ai-consulting' }]} description="AI consulting in San Diego for small businesses that want working systems: free first visit, hourly builds paid after, and optional monthly care." service="AI consulting and managed AI operations">
-  <PageHero eyebrow="Business & Care · AI consulting San Diego" title="AI consulting in San Diego, with the setup included." lede="Start with one working win. Build from there. Keep us on only if your business now depends on it." bookHref={book} bookLabel="Start with a free audit" detailsLabel="Compare approaches">
+<Layout title="AI Consultant San Diego for Small Business | San Diego AI" faqs={faqs} crumbs={[{ label: 'AI consulting', href: '/ai-consulting' }]} description="San Diego AI consultant for small businesses. We find the right first project, then build it with you. Free first visit, hourly after, no retainer." service="AI consulting and managed AI operations">
+  <PageHero eyebrow="Business & Care · AI consulting San Diego" title="AI consulting in San Diego for small businesses, with the setup included." lede="Start with one working win. Build from there. Keep us on only if your business now depends on it." bookHref={book} bookLabel="Start with a free audit" detailsLabel="Compare approaches">
     <Artifact title="Business progression" tag="3 stages">
       <ul class="px-4 pb-1">
         <Status src="01 · Working audit & quick win" what="Free first visit" state="Start" />
@@ -56,8 +70,24 @@ const faqs = [
           </tbody>
         </table>
       </div>
-      <p class="mt-6">See what local firms publish in our guide to <a class="font-semibold text-denim-dark underline underline-offset-4" href="/guides/ai-consulting-cost-san-diego">AI consulting costs in San Diego</a>.</p>
+      <p class="mt-6">See what local firms publish in our guide to <a class="link" href="/guides/ai-consulting-cost-san-diego">AI consulting costs in San Diego</a>.</p>
       <div class="mt-10"><Rates sideNote="Your people learn by building it with us." doneNote="We build and roll it out for your team." /></div>
+    </div>
+  </section>
+
+  <section class="section border-t border-espresso/12 bg-stone">
+    <div class="wrap">
+      <p class="eyebrow">What we do</p>
+      <h2>What an AI consultant can do for your business</h2>
+      <ul class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {jobs.map((j) => (
+          <li class="card flex flex-col">
+            <h3>{j.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{j.text}</p>
+            <p class="mt-auto pt-4 text-sm"><a class="link" href={j.href}>{j.link}</a></p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -83,5 +113,6 @@ const faqs = [
   </section>
 
   <Faq title="AI consulting questions" items={faqs} />
+  <RelatedHelp title="AI consulting by industry" refs={['ai-for-contractors', 'ai-for-law-firms', 'ai-for-medical-dental-offices', 'ai-for-accountants', 'ai-for-real-estate', 'ai-for-property-managers']} />
   <CTASection title="Talk to an AI consultant in San Diego" href={book} />
 </Layout>

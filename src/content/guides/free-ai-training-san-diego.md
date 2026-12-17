@@ -1,6 +1,6 @@
 ---
-title: "Free AI training in San Diego: 6 places to learn"
-metaTitle: "Free AI Training in San Diego: 6 Places to Learn"
+title: "Free AI classes in San Diego: 6 places to learn"
+metaTitle: "Free AI Classes in San Diego: 6 Places to Learn"
 description: Free AI classes, workshops, and mentoring for San Diego small businesses, from SCORE, the SBDC, SDSU, USD, and OpenAI Academy, with links.
 published: 2026-12-17
 updated: 2026-12-17
@@ -12,7 +12,7 @@ faqs:
     a: "SCORE San Diego offers free business mentoring, and the SBDC offers no-cost consulting. Both are about your business in general, so ask for someone comfortable with AI."
   - q: When does paid AI training make sense?
     a: "When the basics are clear and the problem is your own setup: accounts, connected apps, templates, and getting a whole team to work the same way."
-related: [ai-training, chatgpt-help, ai-for-contractors]
+related: [ai-lessons, ai-training, guides/chatgpt-vs-claude-vs-gemini-vs-copilot]
 ---
 
 You don't need to pay anyone to learn the basics. These are the options we'd send a friend to. We aren't affiliated with any of them, and schedules change, so check each link.
@@ -62,4 +62,4 @@ OpenAI Academy runs in-person ChatGPT workshops for small businesses with local 
 
 ## Where free training stops
 
-A class can teach you what a connector is. It can't sign in to your accounts, sort your shared drive, or find out why your automation failed on Tuesday. When you reach that point, a session of [hands-on AI training in San Diego](/ai-training) on your own computer is the next step. The first visit with us is free too.
+A class can teach you what a connector is. It can't sign in to your accounts, sort your shared drive, or find out why your automation failed on Tuesday. When you reach that point, the next step is [private AI lessons](/ai-lessons) for yourself or [AI training in San Diego](/ai-training) for your team, on your own computers. The first visit with us is free too.

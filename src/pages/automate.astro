@@ -5,6 +5,8 @@ import Artifact from '../components/Artifact.astro';
 import Rates from '../components/Rates.astro';
 import Icon from '../components/Icon.astro';
 import CTASection from '../components/CTASection.astro';
+import RelatedHelp from '../components/RelatedHelp.astro';
+import Faq from '../components/Faq.astro';
 import { site } from '../config/site';
 const book = '/book?service=automate';
 const trace = [
@@ -32,8 +34,15 @@ const stack = [
   ['Calendars & dispatch', ['Offer open times', 'Send reminders', 'Assign jobs']],
   ['Shopify & custom APIs', ['Order lookups', 'Webhooks', 'Connect in-house tools']],
 ] as const;
+const faqs = [
+  { q: 'What does AI automation cost for a small business in San Diego?', a: 'We bill builds by the hour: $50 side by side or $150 done for you, after a free first visit. Our [AI consulting cost guide](/guides/ai-consulting-cost-san-diego) lists what other San Diego firms publish.' },
+  { q: 'What should we automate first?', a: 'Something weekly, repetitive, and easy to check. Use the scorecard in [what to automate first](/guides/what-to-automate-first-small-business), or let us go through your list with you.' },
+  { q: 'Are you an AI automation agency?', a: 'We do the same kind of building, but we sit with you while it happens and bill by the hour. You keep the accounts, the workflows, and the know-how.' },
+  { q: 'Which tools do you build with?', a: 'Zapier, Make, n8n, and the AI tools you already pay for. We pick the simplest one that does the job. See [Zapier, Make, and n8n help](/zapier-make-n8n-help).' },
+  { q: 'Will automation send things without us knowing?', a: 'No. Estimates, invoices, and client replies wait as drafts until a person approves them, unless you choose to change that.' },
+];
 ---
-<Layout title="AI Business Automation in San Diego | San Diego AI" crumbs={[{ label: 'AI automation', href: '/automate' }]} description="Workflow automation for San Diego trades, offices, and commerce: missed-call capture, QuickBooks drafts, inbox triage, CRM and dispatch, with human approval." service="AI business automation">
+<Layout title="AI Automation San Diego for Small Business | San Diego AI" faqs={faqs} crumbs={[{ label: 'AI automation', href: '/automate' }]} description="AI automation for San Diego small businesses: missed-call text back, QuickBooks drafts, inbox triage, and CRM updates, always with your approval." service="AI business automation">
   <PageHero eyebrow="Automate · Workflows" title="AI automation for San Diego businesses." lede="Stop losing hours to retyping and missed follow-ups. We wire your tools together and keep you in control of anything that matters." bookHref={book} bookLabel="Map my first workflow" detailsLabel="See blueprints">
     <Artifact title="Automation trace" context="Example · plumbing company" heading="Missed call → draft invoice">
       <ol class="mt-1 px-4 pb-1">
@@ -79,7 +88,7 @@ const stack = [
     <div class="wrap">
       <p class="eyebrow">Integration stack</p>
       <h2>Business tools we connect to AI</h2>
-      <p class="lede">What’s possible depends on your plan and each vendor’s access. We check before building. Need something that makes decisions along the way? See <a class="font-semibold text-denim-dark underline underline-offset-4" href="/ai-agents">AI agent setup</a>. Run a trade business? See <a class="font-semibold text-denim-dark underline underline-offset-4" href="/ai-for-contractors">AI for contractors</a>.</p>
+      <p class="lede">What’s possible depends on your plan and each vendor’s access. We check before building. Need something that makes decisions along the way? See <a class="link" href="/ai-agents">AI agent setup</a>. Run a trade business? See <a class="link" href="/ai-for-contractors">AI for contractors</a>.</p>
       <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {stack.map(([name, can]) => (
           <li class="card">
@@ -121,5 +130,7 @@ const stack = [
       </div>
     </div>
   </section>
+  <Faq title="AI automation questions" items={faqs} />
+  <RelatedHelp title="Popular AI automation projects" refs={['missed-call-text-back', 'quickbooks-automation', 'zapier-make-n8n-help', 'ai-agents', 'ai-for-contractors', 'ai-for-property-managers']} />
   <CTASection title="Which task should we automate first?" href={book} />
 </Layout>

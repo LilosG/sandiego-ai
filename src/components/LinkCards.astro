@@ -1,17 +1,17 @@
 ---
+/** The link text is the title only. The whole card stays clickable through the stretched ::after. */
+import type { Card } from '../lib/cards';
 import Icon from './Icon.astro';
-interface Props { items: { href: string; title: string; text: string; meta?: string }[] }
+interface Props { items: Card[] }
 const { items } = Astro.props;
 ---
 <ul class:list={['grid gap-4 sm:grid-cols-2', items.length !== 4 && 'lg:grid-cols-3']}>
   {items.map((i) => (
-    <li>
-      <a href={i.href} class="group card flex h-full flex-col transition-colors hover:border-espresso">
-        {i.meta && <span class="meta mb-2 text-ochre-ink">{i.meta}</span>}
-        <h3>{i.title}</h3>
-        <span class="mt-2 block text-sm leading-relaxed">{i.text}</span>
-        <span class="mt-auto pt-4 text-denim-dark"><Icon name="arrow" class="size-5 transition-transform group-hover:translate-x-1" /></span>
-      </a>
+    <li class="group card relative flex flex-col transition-colors focus-within:border-espresso hover:border-espresso">
+      {i.meta && <span class="meta mb-2 text-ochre-ink">{i.meta}</span>}
+      <h3><a href={i.href} class="after:absolute after:inset-0 after:rounded-xl">{i.title}</a></h3>
+      <p class="mt-2 text-sm leading-relaxed">{i.text}</p>
+      <span class="mt-auto pt-4 text-denim-dark"><Icon name="arrow" class="size-5 transition-transform group-hover:translate-x-1" /></span>
     </li>
   ))}
 </ul>

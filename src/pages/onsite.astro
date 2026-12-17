@@ -5,6 +5,7 @@ import Artifact from '../components/Artifact.astro';
 import Status from '../components/Status.astro';
 import Faq from '../components/Faq.astro';
 import CTASection from '../components/CTASection.astro';
+import RelatedHelp from '../components/RelatedHelp.astro';
 import { site } from '../config/site';
 const { offer } = site;
 const book = '/book?location=onsite';
@@ -28,7 +29,9 @@ const privacy = [
 ];
 const faqs = [
   { q: 'Where is the office?', a: `${site.contact.streetAddress}, ${site.contact.locality}, ${site.contact.region} ${site.contact.postalCode}. Visits are ${site.hours.toLowerCase()}.` },
-  { q: 'Can you train several people at once?', a: 'Yes. Onsite is usually the best fit. Tell us roughly how many when you book.' },
+  { q: 'Do you come to Coronado, Chula Vista, Carlsbad, or Escondido?', a: 'Yes. We visit workplaces anywhere in San Diego County. Give us the address when you book so we can plan the time.' },
+  { q: 'Can you train several people at once?', a: 'Yes. Onsite is usually the best fit for [AI training](/ai-training). Tell us roughly how many when you book.' },
+  { q: 'Can I get AI help at home?', a: 'Our onsite visits are for workplaces, including home offices. For personal help, [one-on-one AI lessons](/ai-lessons) at our office or online work well.' },
   { q: 'Is onsite work guaranteed?', a: `${site.guarantee.fix} ${site.guarantee.scope} ${site.guarantee.session}` },
   { q: 'Do you need admin rights on our computers?', a: 'Sometimes, to install an app or approve a connection. Have whoever manages your computers reachable.' },
 ];
@@ -104,7 +107,7 @@ const faqs = [
 
   <section class="section bg-stone">
     <div class="wrap grid gap-8 lg:grid-cols-[1fr_1.7fr]">
-      <div><p class="eyebrow">Service area</p><h2>San Diego areas we visit</h2><p class="mt-4">Elsewhere in San Diego County? Just ask.</p></div>
+      <div><p class="eyebrow">Service area</p><h2>San Diego areas we visit</h2><p class="mt-4">We also visit the rest of San Diego County. See how an onsite visit works for <a class="link" href="/ai-for-contractors">contractors</a>, <a class="link" href="/ai-for-law-firms">law firms</a>, <a class="link" href="/ai-for-medical-dental-offices">medical and dental offices</a>, and <a class="link" href="/ai-for-property-managers">property managers</a>.</p></div>
       <ul class="grid gap-3 sm:grid-cols-2">
         {site.areas.map((a) => (
           <li class="rounded-xl border border-espresso/12 bg-card p-4">
@@ -117,5 +120,6 @@ const faqs = [
   </section>
 
   <Faq title="Onsite AI help questions" items={faqs} />
+  <RelatedHelp title="What we do on an onsite visit" refs={['fix', 'ai-training', 'copilot-help']} />
   <CTASection title="Ready for onsite AI help?" href={book} secondary={{ href: '/book?location=office', label: 'Come to the office' }} />
 </Layout>

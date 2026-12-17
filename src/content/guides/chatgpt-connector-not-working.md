@@ -1,21 +1,21 @@
 ---
-title: Why your AI connector or automation stopped working, and how to fix it
-metaTitle: "AI Connector Not Working? 7 Causes and Fixes"
-description: ChatGPT, Claude, Zapier, or Make connection stopped working? Check these seven causes in order, from expired sign-ins to renamed fields, and fix it.
+title: "ChatGPT connector not working? 7 causes and how to fix each one"
+metaTitle: "ChatGPT Connector Not Working? 7 Causes and Fixes"
+description: ChatGPT won't connect to Gmail, Outlook, Drive, or Notion? Check these seven causes in order, from expired sign-ins to admin blocks, and fix the link.
 published: 2026-12-17
 updated: 2026-12-17
-answer: "Most broken AI connections come down to sign-in or permissions. Disconnect the app, reconnect it with the right account, and approve every permission it asks for. If that fails, look for a renamed field, a changed file location, a usage limit, or an admin block."
+answer: "Most broken ChatGPT connections come down to sign-in or permissions. Disconnect the app, reconnect it with the right account, and approve every permission it asks for. If that fails, look for an admin block, a moved file, a usage limit, or an outage."
 faqs:
-  - q: Why does my AI connector keep disconnecting?
+  - q: Why does my ChatGPT connector keep disconnecting?
     a: "Common reasons are a password change, a company rule that expires sign-ins, or two accounts with the same app. If it fails on a regular schedule, ask your admin about session or token limits."
-  - q: Why does my automation say success but nothing happens?
-    a: "The steps ran, but on empty or wrong data. A filter may have skipped the record, or a renamed field sent a blank. Open one run and read what each step received."
+  - q: Why can't ChatGPT find my Gmail or Outlook messages?
+    a: "Check that it's connected to the right mailbox first. Then ask for one message by sender and subject. If that works, the connection is fine and the search was too vague."
   - q: Is it safe to reconnect an app?
     a: "Usually, if you start from the app's own settings page and read the permissions before approving. Don't reconnect from a link in an unexpected email."
-related: [chatgpt-help, claude-help, ai-agents]
+related: [fix, chatgpt-help, guides/claude-connector-not-working]
 ---
 
-Work through these in order. The first three solve a large share of problems and take a few minutes.
+This applies to apps connected to ChatGPT, such as Gmail, Outlook, Google Drive, Notion, or Canva. Work through the causes in order, because the first three are the quickest to check. Using something else? See the guides for [Claude connectors](/guides/claude-connector-not-working) and [Zapier](/guides/zapier-not-working).
 
 ## Before you change anything
 
@@ -39,7 +39,7 @@ On company accounts, an administrator may need to approve the app. The message m
 
 ## 5. Something was renamed or moved
 
-Automations look for exact names. If someone renames a spreadsheet column, moves a folder, or edits a form question, the next step gets a blank. Compare a run that worked with one that failed and look for the first difference.
+ChatGPT can only open what your login can see today. If a folder was moved, a channel made private, or a page archived, it seems to vanish. Open the item in your browser with the same account to check.
 
 ## 6. You hit a limit
 
@@ -47,22 +47,13 @@ Plans cap tasks, messages, and file sizes. Failures that begin late in the month
 
 ## 7. The vendor changed or went down
 
-Check the vendor's status page before you rebuild anything. If a model or feature was retired, the step needs a new setting, not a new automation.
-
-## If it's an MCP server
-
-Check these four things in order:
-
-1. Does the server start by itself, outside the AI app?
-2. Is the path or web address in the config exactly right?
-3. Are the keys present, current, and for the right account?
-4. Did you fully quit and reopen the AI app after editing the config?
+Check the vendor's status page before you rebuild anything. Features also move or get renamed, so a saved instruction may point to something that's gone.
 
 ## Stop it happening again
 
 - Use a shared company login for connections, not one employee's.
 - Send failure alerts to a person who will read them.
 - Keep a short list of what is connected to what.
-- Run one real record through every month.
+- Test each connection once a month.
 
-Still stuck? We [fix broken AI tools and automations in San Diego](/fix), in person or by screen share. Bring the error message and the logins for both apps.
+Still stuck? We offer [AI repair in San Diego](/fix), in person or by screen share, and broader [ChatGPT help](/chatgpt-help). Bring the error message and the logins for both apps.

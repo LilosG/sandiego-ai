@@ -6,6 +6,7 @@ import Status from '../components/Status.astro';
 import Rates from '../components/Rates.astro';
 import Faq from '../components/Faq.astro';
 import CTASection from '../components/CTASection.astro';
+import RelatedHelp from '../components/RelatedHelp.astro';
 import { site } from '../config/site';
 const book = '/book?service=fix';
 
@@ -25,11 +26,13 @@ const flow = [
 const faqs = [
   { q: 'What should I bring?', a: 'The computer where it breaks, your own logins, and the phone that gets your two-factor codes. A screenshot of the error helps.' },
   { q: 'What if it can’t be fixed?', a: 'We tell you plainly and show you the closest option that works. If we agreed to tackle it and couldn’t, we make the billing fair, with a refund where appropriate.' },
-  { q: 'It’s urgent. Do I have to come in?', a: 'Not always. Sign-in and settings problems can often be handled virtually.' },
+  { q: 'It’s urgent. Do I have to come in?', a: 'Not always. Sign-in and settings problems can often be handled virtually. For anything on shared computers, [onsite AI help](/onsite) is quicker.' },
+  { q: 'How much does AI repair cost?', a: 'The first visit is free and may include a quick fix. After that it’s $50 an hour side by side or $150 an hour done for you, paid after the session.' },
+  { q: 'Can you fix something another consultant built?', a: 'Yes, as long as you have access to the accounts. If the setup can’t sensibly be repaired, we’ll say so and price a rebuild as [AI automation work](/automate).' },
   { q: 'Will it break again?', a: `${site.guarantee.fix} After that, book a repair, or let ongoing care watch critical workflows.` },
 ];
 ---
-<Layout title="Fix Broken AI Tools in San Diego | San Diego AI" faqs={faqs} crumbs={[{ label: 'Fix broken AI', href: '/fix' }]} description="AI repair in San Diego: broken Zapier, Make, or n8n flows, API and MCP errors, sign-in loops, and unreliable output, fixed in person. First visit free." service="AI setup and automation repair">
+<Layout title="AI Repair San Diego: Fix Broken AI Tools | San Diego AI" faqs={faqs} crumbs={[{ label: 'Fix broken AI', href: '/fix' }]} description="AI repair in San Diego: broken Zapier, Make, or n8n flows, API and MCP errors, sign-in loops, and unreliable output, fixed in person. First visit free." service="AI setup and automation repair">
   <PageHero eyebrow="Fix · Triage" title="AI repair in San Diego: fix broken tools and automations." lede="Something stopped working and the day is backing up. Bring it as it is and we’ll trace it beside you." bookHref={book} bookLabel="Get it fixed" detailsLabel="See common failures">
     <Artifact title="Diagnostic session trace" context="Example office · 3 issues" heading="Failure → resolution">
       <ul class="mt-1 px-4">
@@ -45,7 +48,7 @@ const faqs = [
     <div class="wrap">
       <p class="eyebrow">What breaks</p>
       <h2>AI and automation failures we repair</h2>
-      <p class="lede">Want to try first? Our guide covers <a class="font-semibold text-denim-dark underline underline-offset-4" href="/guides/ai-connector-not-working">seven reasons an AI connector stops working</a>.</p>
+      <p class="lede">Want to try first? Use our guides for <a class="link" href="/guides/chatgpt-connector-not-working">ChatGPT connectors</a>, <a class="link" href="/guides/claude-connector-not-working">Claude connectors</a>, and <a class="link" href="/guides/zapier-not-working">Zaps that won’t trigger</a>.</p>
       <ul class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {failures.map((f) => (
           <li class="card flex flex-col">
@@ -79,5 +82,6 @@ const faqs = [
   </section>
 
   <Faq title="AI repair questions" items={faqs} />
+  <RelatedHelp title="AI repair by tool" refs={['zapier-make-n8n-help', 'mcp-connector-help', 'claude-help', 'chatgpt-help', 'quickbooks-automation', 'ai-agents']} />
   <CTASection title="Need your AI fixed in San Diego?" href={book} secondary={{ href: '/book?service=fix&location=virtual', label: 'Try a virtual quick-fix' }} />
 </Layout>

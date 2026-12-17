@@ -4,6 +4,8 @@ import PageHero from '../components/PageHero.astro';
 import Artifact from '../components/Artifact.astro';
 import Rates from '../components/Rates.astro';
 import CTASection from '../components/CTASection.astro';
+import RelatedHelp from '../components/RelatedHelp.astro';
+import Faq from '../components/Faq.astro';
 const book = '/book?service=improve';
 const shifts = [
   { name: 'Playbooks', before: ['Scattered prompting', 'Everyone types their own version and keeps it to themselves.'], after: ['Shared team playbooks', 'One tested template for each recurring task, where staff can find it.'] },
@@ -17,8 +19,15 @@ const deliverables = [
   { title: 'Reusable workflow templates', text: 'Your weekly tasks turned into repeatable starting points.', own: ['Estimate or proposal draft', 'Client follow-up email', 'Meeting notes to action list'] },
   { title: 'Seat-by-seat team training', text: 'Hands on keyboards, at your office or ours.', own: ['A role-specific cheat sheet', 'Practice on live examples', 'What never to paste in'] },
 ];
+const faqs = [
+  { q: 'Why does AI give me generic answers?', a: 'It only knows what you tell it. Without your prices, policies, and writing samples, it falls back on averages. Adding those is most of what we do here.' },
+  { q: 'Can AI learn from our company documents?', a: 'Yes. The main assistants can work from files you add to a project or connect from a shared drive. The quality depends on giving it current documents and leaving out old versions.' },
+  { q: 'How do we get everyone using AI the same way?', a: 'Shared templates, one company account, and short practice on real tasks. Our [AI training for teams](/ai-training) covers the practice part.' },
+  { q: 'Do we need to switch AI tools?', a: 'Usually not. We improve the one you have first. If it truly doesn’t fit, our [comparison guide](/guides/chatgpt-vs-claude-vs-gemini-vs-copilot) explains the options.' },
+  { q: 'How long does it take to see a difference?', a: 'You can compare a before and after on one task in a single visit. Rolling it out to a team takes longer, and you book it an hour at a time.' },
+];
 ---
-<Layout title="Improve Your AI Setup in San Diego | San Diego AI" crumbs={[{ label: 'Improve your AI', href: '/improve' }]} description="Turn scattered AI use into a company system in San Diego: custom instructions, answers based on your documents, reusable templates, and staff training." service="AI setup improvement">
+<Layout title="Improve Your AI Setup in San Diego | San Diego AI" faqs={faqs} crumbs={[{ label: 'Improve your AI', href: '/improve' }]} description="Turn scattered AI use into a company system in San Diego: custom instructions, answers based on your documents, reusable templates, and staff training." service="AI setup improvement">
   <PageHero eyebrow="Improve · Capability" title="Improve the AI setup your San Diego team already uses." lede="We turn one person’s good prompts into a system your whole team can run, built on your own documents." bookHref={book} detailsLabel="See what changes">
     <Artifact title="Prompt calibration">
       <div class="border-b border-linen/10 px-4 py-3">
@@ -83,7 +92,7 @@ const deliverables = [
     <div class="wrap">
       <p class="eyebrow">Session and pricing</p>
       <h2>AI improvement sessions and pricing</h2>
-      <p class="lede">The free visit picks the task worth fixing first. Team sessions work best onsite, at your own desks. See <a class="font-semibold text-denim-dark underline underline-offset-4" href="/ai-training">AI training for San Diego teams</a>, or help for <a class="font-semibold text-denim-dark underline underline-offset-4" href="/chatgpt-help">ChatGPT</a>, <a class="font-semibold text-denim-dark underline underline-offset-4" href="/claude-help">Claude</a>, <a class="font-semibold text-denim-dark underline underline-offset-4" href="/gemini-help">Gemini</a>, and <a class="font-semibold text-denim-dark underline underline-offset-4" href="/copilot-help">Copilot</a>.</p>
+      <p class="lede">The free visit picks the task worth fixing first. Team sessions work best onsite, at your own desks. See <a class="link" href="/ai-training">AI training for San Diego teams</a>, or help for <a class="link" href="/chatgpt-help">ChatGPT</a>, <a class="link" href="/claude-help">Claude</a>, <a class="link" href="/gemini-help">Gemini</a>, and <a class="link" href="/copilot-help">Copilot</a>.</p>
       <div class="mt-8"><Rates sideNote="Your staff build the templates with coaching. Best for training." doneNote="We write and organize the system, then walk you through it." /></div>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href={book} class="btn btn-primary">Book an improvement visit</a>
@@ -91,5 +100,7 @@ const deliverables = [
       </div>
     </div>
   </section>
+  <Faq title="AI setup questions" items={faqs} />
+  <RelatedHelp title="Improve the AI tool you use" refs={['chatgpt-help', 'claude-help', 'gemini-help', 'copilot-help', 'ai-lessons', 'ai-consulting']} />
   <CTASection title="Ready to improve your AI setup?" href={book} />
 </Layout>

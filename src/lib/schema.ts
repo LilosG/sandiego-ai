@@ -1,5 +1,6 @@
 /** Structured data. One business entity; every page references it by @id. */
 import { site } from '../config/site';
+import { toPlain } from './richtext';
 import type { Crumb } from '../components/Breadcrumbs.astro';
 
 export interface FaqItem { q: string; a: string }
@@ -118,7 +119,7 @@ export function pageGraph(page: PageInput): string {
     graph.push({
       '@type': 'FAQPage',
       '@id': `${canonical}#faq`,
-      mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      mainEntity: faqs.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: toPlain(a) } })),
     });
   }
   return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');

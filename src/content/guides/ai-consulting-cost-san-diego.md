@@ -1,18 +1,18 @@
 ---
-title: How much does AI consulting cost in San Diego?
+title: How much does an AI consultant charge in San Diego?
 metaTitle: AI Consulting Cost in San Diego (2026 Prices)
 description: What AI consulting costs in San Diego, from $50 an hour to five-figure builds, with published local prices and the questions to ask before you pay.
 published: 2026-12-17
 updated: 2026-12-17
-answer: "Published San Diego prices run from $50 an hour for side-by-side help to $12,000 for a custom agent system. Small fixes and training are usually cheapest by the hour. Larger builds are often quoted as a project."
+answer: "Published San Diego rates run from $50 to $200 an hour, and projects from about $500 for an audit or strategy session to $12,000 for a custom agent system. Small fixes and training are usually cheapest by the hour. Larger builds are often quoted as a project."
 faqs:
   - q: How much does an AI consultant charge per hour in San Diego?
-    a: "Many consultants don't publish an hourly rate. San Diego AI charges $50 an hour when you do the work with us beside you, and $150 an hour when we do it for you. The first visit is free."
+    a: "Few publish an hourly rate. San Diego AI charges $50 an hour when you do the work with us beside you, and $150 when we do it for you. AI Upside Group lists training from $200 an hour."
   - q: Is a fixed price better than an hourly rate?
     a: "A fixed price suits a well-defined build. Hourly suits repairs, training, and anything where you don't yet know the size of the problem, because you can stop once it's solved."
   - q: What costs continue after the project?
     a: "Expect AI subscriptions per user, possible usage fees for automations, and occasional repairs when a vendor changes something. Ask for all three in writing."
-related: [ai-training, ai-agents, ai-for-contractors]
+related: [ai-consulting, ai-training, guides/ai-companies-san-diego]
 ---
 
 ## Published AI consulting prices in San Diego
@@ -23,12 +23,16 @@ Many local firms ask you to book a call before they mention money. These are pri
 | --- | --- | --- |
 | San Diego AI (us) | Side-by-side help, in person | $50 an hour, or $90 for 2 hours |
 | San Diego AI (us) | Done-for-you setup and automation | $150 an hour |
+| [AI Upside Group](https://aiupsidegroup.com/) | Training, one-on-one or team | From $200 an hour |
+| [AI Upside Group](https://aiupsidegroup.com/) | AI readiness audit with written report | From $500 |
 | [Applied Intelligence](https://appliedintelligencesystems.com/) | 90-minute strategy session | $500 |
 | [Applied Intelligence](https://appliedintelligencesystems.com/) | One or two automations | $1,500 to $5,000 |
 | [Applied Intelligence](https://appliedintelligencesystems.com/) | Custom AI agent system | $5,000 to $12,000 |
 | [SafeLab](https://safelab.dev/solutions/ai-training) | Onsite 4-hour team training | From $1,120 for 10 people |
 
 These are different services, so the table shows the range rather than a ranking. SafeLab is based in Irvine and trains onsite in San Diego County.
+
+For more about who does what, see our list of [AI companies in San Diego](/guides/ai-companies-san-diego).
 
 ## What you are really paying for
 

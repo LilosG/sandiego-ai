@@ -1,29 +1,21 @@
 ---
 import type { GetStaticPaths } from 'astro';
-import { getEntry } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 import PageHero from '../components/PageHero.astro';
 import Artifact from '../components/Artifact.astro';
 import Status from '../components/Status.astro';
 import Rates from '../components/Rates.astro';
 import Faq from '../components/Faq.astro';
-import LinkCards from '../components/LinkCards.astro';
+import RelatedHelp from '../components/RelatedHelp.astro';
 import CTASection from '../components/CTASection.astro';
-import { landingPages, landingBySlug, type LandingPage } from '../data/landing';
+import { landingPages, type LandingPage } from '../data/landing';
+import { toHtml } from '../lib/richtext';
 
 export const getStaticPaths = (() =>
   landingPages.map((page) => ({ params: { slug: page.slug }, props: { page } }))) satisfies GetStaticPaths;
 
 interface Props { page: LandingPage }
 const { page } = Astro.props;
-const related = page.related.map((slug) => {
-  const match = landingBySlug(slug);
-  if (!match) throw new Error(`Unknown related page "${slug}" on /${page.slug}`);
-  return { href: `/${match.slug}`, title: match.label, text: match.blurb };
-});
-const guide = await getEntry('guides', page.guide);
-if (!guide) throw new Error(`Unknown guide "${page.guide}" on /${page.slug}`);
-const cards = [...related, { href: `/guides/${guide.id}`, title: guide.data.title, text: guide.data.description, meta: 'Guide' }];
 ---
 <Layout title={page.title} description={page.description} service={page.service} faqs={page.faqs} crumbs={[{ label: page.label, href: `/${page.slug}` }]}>
   <PageHero eyebrow={page.eyebrow} title={page.h1} lede={page.lede} bookHref={page.bookHref} bookLabel={page.bookLabel} detailsLabel="See what we help with">
@@ -56,6 +48,7 @@ const cards = [...related, { href: `/guides/${guide.id}`, title: guide.data.titl
           </li>
         ))}
       </ol>
+      <p class="mt-10 max-w-3xl leading-relaxed" set:html={toHtml(page.fit)} />
     </div>
   </section>
 
@@ -83,8 +76,6 @@ const cards = [...related, { href: `/guides/${guide.id}`, title: guide.data.titl
   </section>
 
   <Faq title={page.faqHeading} items={page.faqs} />
-  <section class="section border-t border-espresso/12">
-    <div class="wrap"><h2>Related AI help in San Diego</h2><div class="mt-8"><LinkCards items={cards} /></div></div>
-  </section>
+  <RelatedHelp refs={page.related} />
   <CTASection title={page.cta} href={page.bookHref} />
 </Layout>

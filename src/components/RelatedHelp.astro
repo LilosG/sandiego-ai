@@ -1,0 +1,10 @@
+---
+import LinkCards from './LinkCards.astro';
+import { cardsFor } from '../lib/cards';
+interface Props { refs: readonly string[]; title?: string }
+const { refs, title = 'Related AI help in San Diego' } = Astro.props;
+const items = await cardsFor(refs);
+---
+<section class="section border-t border-espresso/12">
+  <div class="wrap"><h2>{title}</h2><div class="mt-8"><LinkCards items={items} /></div></div>
+</section>

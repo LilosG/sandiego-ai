@@ -1,5 +1,6 @@
 ---
-interface Props { title?: string; items: { q: string; a: string }[] }
+import { toHtml } from '../lib/richtext';
+interface Props { title?: string; /** Answers support [label](/path) links. */ items: readonly { q: string; a: string }[] }
 const { title = 'Common questions', items } = Astro.props;
 ---
 <section class="section border-t border-espresso/12">
@@ -11,7 +12,7 @@ const { title = 'Common questions', items } = Astro.props;
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-semibold text-espresso [&::-webkit-details-marker]:hidden">
             {q}<span class="flex size-7 shrink-0 items-center justify-center rounded-full border border-espresso/25 text-lg transition-transform group-open:rotate-45 group-open:bg-espresso group-open:text-linen" aria-hidden="true">+</span>
           </summary>
-          <p class="max-w-xl pb-4 leading-relaxed">{a}</p>
+          <p class="max-w-xl pb-4 leading-relaxed" set:html={toHtml(a)} />
         </details>
       ))}
     </div>

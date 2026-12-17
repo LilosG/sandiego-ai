@@ -8,14 +8,14 @@ const guides = defineCollection({
   schema: z.object({
     /** Page heading. */
     title: z.string(),
-    metaTitle: z.string().max(65),
+    metaTitle: z.string().max(60),
     description: z.string().max(160),
     published: z.coerce.date(),
     updated: z.coerce.date(),
     /** The direct answer, shown first. */
     answer: z.string(),
     faqs: z.array(z.object({ q: z.string(), a: z.string() })).default([]),
-    /** Slugs from src/data/landing.ts. */
+    /** References for cardFor() in src/lib/cards.ts, such as "ai-agents", "fix", or "guides/file-name". */
     related: z.array(z.string()).default([]),
   }),
 });

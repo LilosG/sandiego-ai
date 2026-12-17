@@ -6,17 +6,21 @@ import PricingBand from '../components/PricingBand.astro';
 import Faq from '../components/Faq.astro';
 import CTASection from '../components/CTASection.astro';
 import LinkCards from '../components/LinkCards.astro';
-import { getCollection } from 'astro:content';
-import { landingPages } from '../data/landing';
+import { landingByGroup } from '../data/landing';
+import { cardsFor } from '../lib/cards';
 import { site } from '../config/site';
 const { offer } = site;
-const help = landingPages.map((p) => ({ href: `/${p.slug}`, title: p.label, text: p.blurb }));
-const guides = (await getCollection('guides')).map((g) => ({ href: `/guides/${g.id}`, title: g.data.title, text: g.data.description }));
+const groups = [
+  { title: 'AI services', pages: landingByGroup('service') },
+  { title: 'Help by AI tool', pages: landingByGroup('tool') },
+  { title: 'AI by industry', pages: landingByGroup('industry') },
+];
+const guides = await cardsFor(['guides/ai-consulting-cost-san-diego', 'guides/ai-companies-san-diego', 'guides/what-to-automate-first-small-business', 'guides/chatgpt-vs-claude-vs-gemini-vs-copilot', 'guides/free-ai-training-san-diego', 'guides/ai-estimating-for-contractors']);
 
 const pillars = [
-  { id: 'fix', name: 'Fix', title: 'Fix broken AI tools', text: 'Repair failed automations, sign-in loops, and connectors that stopped working.', link: 'What we fix', ui: [['Gmail connector', 'Reconnected'], ['Zapier workflow', 'Running']] },
+  { id: 'fix', name: 'Fix', title: 'AI repair for broken tools', text: 'We repair failed automations, sign-in loops, and connectors that stopped working.', link: 'What we fix', ui: [['Gmail connector', 'Reconnected'], ['Zapier workflow', 'Running']] },
   { id: 'improve', name: 'Improve', title: 'Improve your current setup', text: 'Teach your AI your documents and rules, then train your team to use it.', link: 'How we improve it', ui: [['Company SOPs', 'Added'], ['Custom instructions', 'Saved']] },
-  { id: 'automate', name: 'Automate', title: 'Automate daily work', text: 'Connect email, books, calendar, and phones so you stop retyping things.', link: 'What we automate', ui: [['Missed call', 'Lead saved'], ['Job notes', 'Invoice draft']] },
+  { id: 'automate', name: 'Automate', title: 'AI automation for daily work', text: 'Connect email, books, calendar, and phones so you stop retyping things.', link: 'What we automate', ui: [['Missed call', 'Lead saved'], ['Job notes', 'Invoice draft']] },
 ] as const;
 
 const steps = [
@@ -43,8 +47,10 @@ const industries = [
 const faqs = [
   { q: 'Do I have to sign a monthly contract?', a: 'No. Start with a single session. Monthly care is only for businesses that want ongoing management once systems are built.' },
   { q: 'What’s in the free first visit?', a: 'We look, listen, and handle a quick fix where we can. You leave knowing the next step.' },
+  { q: 'Do you come to us, or do we come to you?', a: 'Either. Visit our office at 1440 Columbia St, or book [onsite AI help](/onsite) anywhere in San Diego County.' },
+  { q: 'How much does AI help cost in San Diego?', a: 'The first visit is free. After that it’s $50 an hour side by side or $150 an hour done for you. Our [cost guide](/guides/ai-consulting-cost-san-diego) shows what other local firms publish.' },
   { q: 'Is the work guaranteed?', a: `${site.guarantee.fix} ${site.guarantee.scope} ${site.guarantee.session}` },
-  { q: 'Which AI tools do you work with?', a: 'ChatGPT, Claude, Gemini, Copilot, and the business apps around them.' },
+  { q: 'Which AI tools do you work with?', a: '[ChatGPT](/chatgpt-help), [Claude](/claude-help), [Gemini](/gemini-help), [Copilot](/copilot-help), and the business apps around them.' },
   { q: 'What about passwords and private data?', a: 'You type your own passwords. Handling regulated data? Tell us first, so we set limits before touching anything.' },
 ];
 ---
@@ -84,9 +90,10 @@ const faqs = [
     <div class="wrap">
       <p class="eyebrow">What we do</p>
       <h2>AI services for San Diego businesses</h2>
+      <p class="lede">Not sure where to begin? Talk it through with an <a class="link" href="/ai-consulting">AI consultant in San Diego</a>. The first visit is free.</p>
       <div class="mt-8 grid gap-4 md:grid-cols-3">
         {pillars.map((p, i) => (
-          <a href={`/${p.id}`} class:list={['group flex flex-col overflow-hidden rounded-xl border bg-card transition-[translate,border-color] hover:-translate-y-1 hover:border-espresso', i === 0 ? 'border-espresso' : 'border-espresso/12']}>
+          <article class:list={['group relative flex flex-col overflow-hidden rounded-xl border bg-card transition-[translate,border-color] hover:-translate-y-1 hover:border-espresso', i === 0 ? 'border-espresso' : 'border-espresso/12']}>
             <span class:list={['block border-b p-4', i === 0 ? 'border-espresso bg-espresso text-linen' : 'border-espresso/12 bg-stone text-espresso']}>
               <span class="meta block">0{i + 1} {p.name}</span>
               {p.ui.map(([what, state]) => (
@@ -97,11 +104,11 @@ const faqs = [
               ))}
             </span>
             <span class="flex grow flex-col p-4">
-              <h3>{p.title}</h3>
+              <h3><a href={`/${p.id}`} class="after:absolute after:inset-0">{p.title}</a></h3>
               <span class="mt-1.5 block text-sm leading-relaxed">{p.text}</span>
               <span class="mt-auto flex items-center gap-2 pt-3 text-sm font-bold text-denim-dark">{p.link} <Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-1" /></span>
             </span>
-          </a>
+          </article>
         ))}
       </div>
     </div>
@@ -185,7 +192,18 @@ const faqs = [
     <div class="wrap">
       <p class="eyebrow">By tool and industry</p>
       <h2>Find AI help for your tools and your trade</h2>
-      <div class="mt-8"><LinkCards items={help} /></div>
+      <div class="mt-8 grid gap-4 lg:grid-cols-3">
+        {groups.map((group) => (
+          <div class="card">
+            <h3>{group.title}</h3>
+            <ul class="mt-3">
+              {group.pages.map((p) => (
+                <li class="border-t border-espresso/12 py-3"><a class="link" href={`/${p.slug}`}>{p.label}</a><p class="mt-1 text-sm">{p.blurb}</p></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -194,6 +212,7 @@ const faqs = [
       <p class="eyebrow">Guides</p>
       <h2>AI guides for San Diego businesses</h2>
       <div class="mt-8"><LinkCards items={guides} /></div>
+      <p class="mt-6"><a class="link" href="/guides">See all AI guides</a></p>
     </div>
   </section>
 
