@@ -48,7 +48,7 @@ const principles = [
           {site.name}<br />{contact.streetAddress}<br />{contact.locality}, {contact.region} {contact.postalCode}<br />
           <a class="link" href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>{contact.phone}</a>
         </address>
-        <p class="mt-4 leading-relaxed">{site.hours}. We also offer <a class="link" href="/onsite">onsite AI help</a> anywhere in San Diego County.</p>
+        <p class="mt-4 leading-relaxed">{site.openHours}, {site.hours.toLowerCase()}. We also offer <a class="link" href="/onsite">onsite AI help</a> anywhere in San Diego County.</p>
       </div>
     </div>
   </section>

@@ -1,4 +1,5 @@
 /** Structured data. One business entity; every page references it by @id. */
+import { booking } from '../config/booking';
 import { site } from '../config/site';
 import { toPlain } from './richtext';
 import type { Crumb } from '../components/Breadcrumbs.astro';
@@ -39,6 +40,12 @@ const business = (image: string) => ({
     addressRegion: contact.region,
     ...(contact.postalCode && { postalCode: contact.postalCode }),
     addressCountry: 'US',
+  },
+  openingHoursSpecification: {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: booking.days.map((d) => ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d]),
+    opens: `${String(booking.openHour).padStart(2, '0')}:00`,
+    closes: `${String(booking.closeHour).padStart(2, '0')}:00`,
   },
   areaServed: [
     { '@type': 'AdministrativeArea', name: 'San Diego County, California' },

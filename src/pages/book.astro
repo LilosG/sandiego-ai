@@ -1,78 +1,86 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import SlotPicker from '../components/SlotPicker.astro';
 import { site } from '../config/site';
+import { booking } from '../config/booking';
 const { offer, contact, guarantee } = site;
 const tel = contact.phone.replace(/[^\d+]/g, '');
-// data-key matches the ?service= and ?location= links used across the site.
+// Keys match the ?service= and ?location= links used across the site.
+const lengths = booking.durations.map((minutes) => ({
+  key: String(minutes),
+  label: minutes === 60 ? `1 hour · $${offer.sideBySide}` : `${minutes / 60} hours · $${offer.sideBySideBundle.price}`,
+}));
 const groups = [
-  { legend: 'What do you need?', name: 'need', options: [['fix', 'Fix Something Broken'], ['improve', 'Improve Current Setup'], ['automate', 'Automate Business Workflows'], ['care', 'Ongoing Business AI Support']] },
-  { legend: 'Where should we meet?', name: 'where', options: [['office', 'San Diego Office'], ['onsite', 'Onsite at Our Workplace'], ['virtual', 'Virtual Quick-Fix']] },
+  { legend: 'Where should we meet?', name: 'place', options: booking.locations, first: true },
+  { legend: 'How long do you need?', name: 'minutes', options: lengths, first: true, note: `Side-by-side rates. Done-for-you work is $${offer.doneForYou} an hour.` },
 ];
 const next = [
-  ['You send the request', 'It takes about a minute. No payment details.'],
-  ['We reply to set a time', 'We confirm where to meet and what to bring.'],
-  ['First visit is free', 'We look at the real problem and tell you the next step.'],
+  ['Pick a time', 'These are live openings on our calendar. No payment now.'],
+  ['Confirm by email', `We hold your time for ${booking.holdMinutes} minutes and send you a link to confirm it.`],
+  ['We meet', 'We look at the real problem and tell you the next step.'],
   ['Pay after any paid session', 'No retainer to start. A split 2-hour block is the one pre-paid item.'],
 ];
+const pill = 'relative flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-espresso/30 px-4 py-2 text-sm font-semibold text-espresso transition-colors hover:border-espresso has-checked:border-espresso has-checked:bg-espresso has-checked:text-linen has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-denim';
+const radio = 'absolute inset-0 cursor-pointer appearance-none rounded-full focus-visible:outline-none';
 ---
 <Layout title="Book In-Person AI Help in San Diego | San Diego AI" crumbs={[{ label: 'Book a visit', href: '/book' }]} description="Book a free first visit with San Diego AI: at our office, onsite at your workplace, or a virtual quick fix. No payment up front.">
   <div class="wrap py-14 md:py-20">
     <p class="eyebrow">{offer.firstVisit}</p>
     <h1>Book AI help in San Diego</h1>
-    <p class="lede">Three quick steps. No payment now.</p>
+    <p class="lede">Choose a time, then confirm it from your inbox. No payment now.</p>
 
     <div class="mt-8 grid items-start gap-6 lg:grid-cols-12">
       <div class="min-w-0 lg:col-span-7">
-        <form id="booking" class="card space-y-7" method="post" action={site.booking.endpoint || undefined} data-email={contact.email}>
-          {groups.map((g, i) => (
+        <form id="booking" class="card space-y-7" method="post" action="/api/book" novalidate>
+          {groups.map((g) => (
             <fieldset>
-              <legend class="text-base font-semibold text-espresso"><span class="meta mr-3 text-ochre-ink">0{i + 1}</span>{g.legend}</legend>
+              <legend class="text-base font-semibold text-espresso">{g.legend}</legend>
               <div class="mt-3 flex flex-wrap gap-2">
-                {g.options.map(([value, label]) => (
-                  <label class="relative flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-espresso/30 px-4 py-2 text-sm font-semibold text-espresso transition-colors hover:border-espresso has-checked:border-espresso has-checked:bg-espresso has-checked:text-linen has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-denim">
-                    <input type="radio" name={g.name} value={label} data-key={value} required class="peer absolute inset-0 cursor-pointer appearance-none rounded-full focus-visible:outline-none" />
-                    <span class="hidden text-ochre peer-checked:inline" aria-hidden="true">✓</span>{label}
-                  </label>
+                {g.options.map((o, i) => (
+                  <label class={pill}><input type="radio" name={g.name} value={o.key} checked={g.first && i === 0} class={radio} />{o.label}</label>
                 ))}
               </div>
+              {g.note && <p class="mt-2 text-sm">{g.note}</p>}
             </fieldset>
           ))}
 
+          <div><h2 class="mb-3 font-sans text-base! font-semibold tracking-normal!">Your time</h2><SlotPicker /></div>
+
           <fieldset>
-            <legend class="text-base font-semibold text-espresso"><span class="meta mr-3 text-ochre-ink">03</span>How do we reach you?</legend>
+            <legend class="text-base font-semibold text-espresso">What do you need?</legend>
+            <div class="mt-3 flex flex-wrap gap-2">
+              {booking.needs.map((o) => <label class={pill}><input type="radio" name="need" value={o.key} class={radio} />{o.label}</label>)}
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="text-base font-semibold text-espresso">Your details</legend>
             <div class="mt-3 grid gap-4 text-sm font-bold text-espresso sm:grid-cols-2">
               <label>Name<input class="field" name="name" autocomplete="name" required maxlength="120" /></label>
               <label>Email<input class="field" type="email" name="email" autocomplete="email" required maxlength="160" /></label>
-              <label>Phone <span class="font-normal">(optional)</span><input class="field" type="tel" name="phone" autocomplete="tel" maxlength="40" /></label>
-              <label>Business or neighborhood <span class="font-normal">(optional)</span><input class="field" name="business" autocomplete="organization" maxlength="160" /></label>
-              <label class="sm:col-span-2">What’s going on, and when works? <span class="font-normal">(optional, no passwords)</span><textarea class="field" name="notes" rows="4" maxlength="2000"></textarea></label>
+              <label class="sm:col-span-2" data-address hidden>Address we should come to<input class="field" name="address" autocomplete="street-address" maxlength="240" /></label>
+              <label class="sm:col-span-2">Phone <span class="font-normal">(optional)</span><input class="field" type="tel" name="phone" autocomplete="tel" maxlength="40" /></label>
+              <label class="sm:col-span-2">What’s going on? <span class="font-normal">(optional, no passwords)</span><textarea class="field" name="notes" rows="4" maxlength="2000"></textarea></label>
             </div>
             <div class="hidden" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
           </fieldset>
 
           <div>
-            <p id="summary" class="meta mb-3 text-ochre-ink" aria-live="polite">Pick a service and a place</p>
-            <button type="submit" class="btn btn-primary w-full">Request my visit</button>
+            <p id="error" class="mb-3 rounded-lg border border-ochre bg-ochre-tint px-4 py-3 text-sm font-semibold text-espresso" role="alert" tabindex="-1" hidden></p>
+            <button type="submit" class="btn btn-primary w-full" disabled>Hold my visit</button>
+            <p class="mt-3 text-center text-sm">Prefer to talk? Call or text <a class="link" href={`tel:${tel}`}>{contact.phone}</a>.</p>
           </div>
         </form>
 
         <div id="sent" class="card border-denim-dark!" role="status" tabindex="-1" hidden>
-          <h2>Request received.</h2>
-          <p class="mt-3 text-base">Thanks, <span data-name></span>. We’ll reply to <strong data-to class="break-all"></strong> to confirm a time.</p>
-          <p class="mt-2" data-summary></p>
-          <a href="/" class="btn btn-secondary mt-6">Back to home</a>
+          <h2>Check your email to confirm</h2>
+          <p class="mt-3 text-base">We’re holding <strong data-when class="text-espresso"></strong>. We sent a link to <strong data-to class="break-all text-espresso"></strong>.</p>
+          <p class="mt-3 text-base">Open it within {booking.holdMinutes} minutes to keep the time. If you don’t see it, check your spam folder or call or text <a class="link" href={`tel:${tel}`}>{contact.phone}</a>.</p>
         </div>
-
-        <div id="fallback" class="card mt-4 border-ochre! bg-ochre-tint!" role="alert" tabindex="-1" hidden>
-          <h2>That didn’t send.</h2>
-          <p class="mt-2">Your answers are still here. The button below fills in an email for you, then you press send.</p>
-          <a class="btn btn-primary mt-5" data-mailto href={`mailto:${contact.email}`}>Email my request</a>
-          <p class="mt-3 break-words text-sm">Or write to {contact.email}, or call or text <a class="link" href={`tel:${tel}`}>{contact.phone}</a>.</p>
-        </div>
-        <noscript><p class="mt-4 text-sm">You can also call or text {contact.phone}, or email {contact.email}.</p></noscript>
+        <noscript><p class="mt-4 text-sm">Online booking needs JavaScript. You can also call or text {contact.phone}, or email {contact.email}.</p></noscript>
       </div>
 
-      <aside class="on-dark rounded-xl bg-espresso p-5 text-linen/85 sm:p-6 lg:sticky lg:top-24 lg:col-span-5 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">
+      <aside class="on-dark rounded-xl bg-espresso p-5 text-linen/85 sm:p-6 lg:col-span-5">
         <h2>What happens next</h2>
         <ol class="mt-5">
           {next.map(([t, d], i) => (
@@ -95,6 +103,7 @@ const next = [
         <p class="meta mt-4 text-ochre">{offer.payTerms}</p>
         <address class="mt-4 border-t border-linen/15 pt-4 text-sm not-italic">
           <span class="block font-semibold text-linen">Office</span>
+          <span class="block">{site.openHours}</span>
           {contact.streetAddress}, {contact.locality}, {contact.region} {contact.postalCode}
         </address>
         {contact.phone && <p class="mt-3 text-sm">Call or text <a class="font-semibold text-linen underline underline-offset-4" href={`tel:${tel}`}>{contact.phone}</a></p>}
@@ -105,64 +114,77 @@ const next = [
 </Layout>
 
 <script>
+  import { dayText, lengthText, post, slotPicker, timeText } from '../scripts/slots';
+  import { site } from '../config/site';
+
   const form = document.getElementById('booking') as HTMLFormElement;
   const sent = document.getElementById('sent')!;
-  const fallback = document.getElementById('fallback')!;
-  const button = form.querySelector('button')!;
+  const error = document.getElementById('error')!;
+  const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+  const address = form.querySelector<HTMLElement>('[data-address]')!;
+  const offline = `Online booking isn’t available right now. Please call or text ${site.contact.phone}, or email ${site.contact.email}, and we’ll set a time.`;
+  const picked = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
+  const placeText = () => picked('place')!.parentElement!.textContent!.trim();
+
+  const picker = slotPicker(form.querySelector('[data-picker]')!, (minutes) => `${lengthText(minutes)} · ${placeText()}`);
+  picker.setEmptyText(`Nothing is open for that length in the next two weeks. Try 1 hour, or call or text ${site.contact.phone}.`);
 
   // Preselect from links such as /book?service=fix&location=onsite
   const params = new URLSearchParams(location.search);
-  for (const [name, param] of [['need', 'service'], ['where', 'location']]) {
-    const key = params.get(param);
+  for (const [name, param] of [['need', 'service'], ['place', 'location']]) {
     form.querySelectorAll<HTMLInputElement>(`input[name="${name}"]`).forEach((input) => {
-      if (input.dataset.key === key) input.checked = true;
+      if (input.value === params.get(param)) input.checked = true;
     });
   }
 
-  const summary = document.getElementById('summary')!;
-  const describe = () => {
-    const picked = [...form.querySelectorAll<HTMLInputElement>('input:checked')].map((i) => i.value);
-    summary.textContent = picked.length ? picked.join(' · ') : 'Pick a service and a place';
-  };
-  form.addEventListener('change', describe);
-  describe();
+  function update() {
+    const onsite = picked('place')!.value === 'onsite';
+    address.hidden = !onsite;
+    address.querySelector('input')!.required = onsite;
+    picker.setMinutes(Number(picked('minutes')!.value));
+    button.disabled = picker.value === null;
+  }
+  form.addEventListener('change', update);
+
+  async function load() {
+    try {
+      const response = await fetch('/api/availability', { signal: AbortSignal.timeout(20000) });
+      const data = await response.json();
+      if (!data.ok) throw new Error(data.message);
+      picker.setSlots(data.slots);
+    } catch {
+      picker.unavailable(offline);
+    }
+    update();
+  }
+  const show = (message: string) => { error.textContent = message; error.hidden = false; error.focus(); };
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
+    error.hidden = true;
+    if (!picked('need')) return show('Please choose what you need.');
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (picker.value === null) return show('Please choose a time.');
     const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
-    fallback.hidden = true;
+    const start = picker.value;
     button.disabled = true;
-    button.textContent = 'Sending…';
-    try {
-      const endpoint = form.getAttribute('action');
-      if (!endpoint) throw new Error('No endpoint');
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(form),
-        signal: AbortSignal.timeout(10000),
-      });
-      // Require the function's own reply, so a stray 200 page never counts as sent.
-      const result = await response.json();
-      if (!response.ok || result.ok !== true) throw new Error('Not delivered');
-      sent.querySelector('[data-name]')!.textContent = data.name;
+    button.textContent = 'Holding your time…';
+    const result = await post('/api/book', { ...data, minutes: picker.minutes, start });
+    button.textContent = 'Hold my visit';
+    button.disabled = false;
+    if (result.ok) {
+      window.gtag?.('event', 'generate_lead', { service_requested: data.need, visit_location: data.place, visit_minutes: picker.minutes });
+      sent.querySelector('[data-when]')!.textContent = `${dayText(start)} at ${timeText(start)}`;
       sent.querySelector('[data-to]')!.textContent = data.email;
-      sent.querySelector('[data-summary]')!.textContent = `${data.need} · ${data.where}`;
-      const picked = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.dataset.key;
-      window.gtag?.('event', 'generate_lead', { service_requested: picked('need'), visit_location: picked('where') });
       form.hidden = true;
       sent.hidden = false;
       sent.focus();
-    } catch {
-      const body = ['need', 'where', 'name', 'email', 'phone', 'business', 'notes']
-        .map((k) => `${k}: ${data[k] ?? ''}`).join('\n');
-      fallback.querySelector<HTMLAnchorElement>('[data-mailto]')!.href =
-        `mailto:${form.dataset.email}?subject=${encodeURIComponent('Visit request')}&body=${encodeURIComponent(body)}`;
-      fallback.hidden = false;
-      fallback.focus();
-    } finally {
-      button.disabled = false;
-      button.textContent = 'Request my visit';
+      return;
     }
+    if (result.code === 'taken') { await load(); picker.reveal(); }
+    show(result.message ?? offline);
   });
+
+  update();
+  load();
 </script>

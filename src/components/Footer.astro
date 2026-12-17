@@ -39,7 +39,7 @@ const columns = [
           {contact.email && <li><a class="break-all font-semibold text-linen hover:underline" href={`mailto:${contact.email}`}>{contact.email}</a></li>}
           {contact.streetAddress && <li>{contact.streetAddress}</li>}
           <li>{contact.locality}, {contact.region} {contact.postalCode}</li>
-          <li>{site.hours}</li>
+          <li>{site.openHours}, {site.hours.toLowerCase()}</li>
         </ul>
       </div>
     </div>

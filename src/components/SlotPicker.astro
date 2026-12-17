@@ -1,0 +1,21 @@
+---
+/** Suggests the next open time and reveals the rest on request. Driven by src/scripts/slots.ts. */
+---
+<div data-picker>
+  <p data-loading class="rounded-xl border border-espresso/12 bg-stone px-5 py-8 text-center text-sm">Checking open times…</p>
+  <div data-ready hidden>
+    <div class="on-dark rounded-xl bg-espresso px-5 py-6 text-center text-linen" aria-live="polite">
+      <p data-day class="font-serif text-2xl font-semibold sm:text-[1.75rem]"></p>
+      <p data-time class="mt-1 text-[2.5rem] font-bold leading-none tabular-nums text-ochre"></p>
+      <p data-detail class="mt-3 text-sm text-linen/75"></p>
+    </div>
+    <button type="button" data-toggle aria-expanded="false" class="link mt-4 min-h-11 cursor-pointer text-sm">Need a different time?</button>
+    <div data-more class="mt-2" hidden>
+      <p class="text-sm font-semibold text-espresso">Pick a day</p>
+      <div data-days class="mt-2 flex flex-wrap gap-2"></div>
+      <p class="mt-5 text-sm font-semibold text-espresso">Pick a start time <span class="font-normal">(Pacific)</span></p>
+      <div data-times class="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-4"></div>
+    </div>
+  </div>
+  <p data-none class="rounded-xl border border-ochre/60 bg-ochre-tint px-5 py-6 text-sm text-espresso" hidden></p>
+</div>

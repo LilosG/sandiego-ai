@@ -47,7 +47,7 @@ ${site.areas.map((a) => a.name).join(', ')}, and the rest of San Diego County.
 
 ## Contact
 
-- Office: ${contact.streetAddress}, ${contact.locality}, ${contact.region} ${contact.postalCode} (${site.hours.toLowerCase()})
+- Office: ${contact.streetAddress}, ${contact.locality}, ${contact.region} ${contact.postalCode} (${site.openHours}, ${site.hours.toLowerCase()})
 - Phone: ${contact.phone}
 - Email: ${contact.email}
 `;

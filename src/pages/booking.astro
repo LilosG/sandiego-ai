@@ -1,0 +1,130 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SlotPicker from '../components/SlotPicker.astro';
+import { site } from '../config/site';
+const { contact } = site;
+const tel = contact.phone.replace(/[^\d+]/g, '');
+---
+<Layout title="Your visit | San Diego AI" description="Confirm, move, or cancel your visit with San Diego AI." noindex tracking={false}>
+  <div class="wrap py-14 md:py-20">
+    <div id="visit" class="mx-auto max-w-2xl">
+      <h1 data-title tabindex="-1" class="outline-none">Your visit</h1>
+      <p data-text class="lede" role="status">Looking up your visit…</p>
+      <dl data-card class="on-dark mt-8 rounded-xl bg-espresso px-5 py-6 text-center text-linen" hidden>
+        <dt class="sr-only">When</dt>
+        <dd data-day class="font-serif text-2xl font-semibold sm:text-[1.75rem]"></dd>
+        <dd data-time class="mt-1 text-[2.5rem] font-bold leading-none tabular-nums text-ochre"></dd>
+        <dt class="sr-only">Where</dt>
+        <dd data-place class="mt-3 break-words text-sm text-linen/75"></dd>
+      </dl>
+      <p data-error class="mt-5 rounded-lg border border-ochre bg-ochre-tint px-4 py-3 text-sm font-semibold text-espresso" role="alert" hidden></p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button type="button" data-confirm class="btn btn-primary" hidden>Confirm my visit</button>
+        <button type="button" data-move class="btn btn-secondary" hidden>Move it</button>
+        <button type="button" data-cancel class="btn btn-secondary" hidden>Cancel visit</button>
+        <a href="/book" data-again class="btn btn-primary" hidden>Book a new time</a>
+      </div>
+      <div data-mover class="card mt-6" hidden>
+        <h2 class="mb-4">Pick a new time</h2>
+        <SlotPicker />
+        <button type="button" data-save class="btn btn-primary mt-5 w-full">Save new time</button>
+      </div>
+      <p class="mt-8 text-sm">Questions? Call or text <a class="link" href={`tel:${tel}`}>{contact.phone}</a>.</p>
+      <noscript><p class="mt-4 text-sm">This page needs JavaScript. Please call or text us to confirm or change your visit.</p></noscript>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { dayText, lengthText, post, slotPicker, timeText } from '../scripts/slots';
+  import { site } from '../config/site';
+
+  type Visit = { status: 'held' | 'expired' | 'confirmed' | 'cancelled'; start: number; minutes: number; where: string; place: string };
+  const root = document.getElementById('visit')!;
+  const $ = (name: string) => root.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const token = location.hash.slice(1);
+  const offline = `We couldn’t reach the calendar. Please try again, or call or text ${site.contact.phone}.`;
+  let visit: Visit | null = null;
+  let cancelling = false;
+  const picker = slotPicker(root.querySelector('[data-picker]')!, () => (visit ? `${lengthText(visit.minutes)} · ${visit.where}` : ''));
+  picker.setEmptyText(`Nothing else is open in the next two weeks. Call or text ${site.contact.phone}.`);
+
+  const words = {
+    held: ['Confirm your visit', 'One click and you’re on the calendar.'],
+    expired: ['Still want this time?', 'The hold ran out. If the time is still open, you can confirm it now.'],
+    confirmed: ['You’re on the calendar', 'We’ve emailed you the details. Use this page if you need to change anything.'],
+    cancelled: ['This visit is cancelled', 'The time has been released.'],
+  } as const;
+
+  function draw(next: Visit, text?: string) {
+    visit = next;
+    const past = next.start <= Date.now();
+    const open = next.status === 'held' || next.status === 'expired';
+    $('title').textContent = words[next.status][0];
+    $('text').textContent = text ?? words[next.status][1];
+    $('card').hidden = next.status === 'cancelled';
+    $('day').textContent = dayText(next.start);
+    $('time').textContent = timeText(next.start);
+    $('place').textContent = `${lengthText(next.minutes)} · ${next.where} · ${next.place}`;
+    $('confirm').hidden = !open || past;
+    $('move').hidden = next.status !== 'confirmed' || past;
+    $('cancel').hidden = !(next.status === 'confirmed' || next.status === 'held') || past;
+    $('again').hidden = !(next.status === 'cancelled' || (open && past));
+    $('mover').hidden = true;
+    cancelling = false;
+    $('cancel').textContent = 'Cancel visit';
+  }
+
+  async function act(action: string, extra = {}) {
+    $('error').hidden = true;
+    root.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    const result = await post('/api/visit', { token, action, ...extra });
+    root.querySelectorAll('button').forEach((b) => { b.disabled = false; });
+    if (!result.ok) {
+      $('error').textContent = result.message ?? offline;
+      $('error').hidden = false;
+      if (result.code === 'taken' && action === 'confirm') { $('confirm').hidden = true; $('again').hidden = false; }
+    }
+    return result;
+  }
+  async function times() {
+    const result = await act('times');
+    if (!result.ok) return false;
+    picker.setSlots(result.slots);
+    return true;
+  }
+
+  $('confirm').addEventListener('click', async () => {
+    const result = await act('confirm');
+    if (result.ok) { draw(result.visit); $('title').focus(); }
+  });
+  $('move').addEventListener('click', async () => {
+    picker.setMinutes(visit!.minutes);
+    if (await times()) { $('mover').hidden = false; picker.reveal(); $('mover').scrollIntoView({ block: 'nearest' }); }
+  });
+  $('save').addEventListener('click', async () => {
+    if (picker.value === null) return;
+    const result = await act('move', { start: picker.value });
+    if (result.ok) { draw(result.visit, 'Your new time is saved. We’ve emailed you the details.'); $('title').focus(); }
+    else if (result.code === 'taken') {
+      const message = result.message;
+      await times();
+      $('error').textContent = message;
+      $('error').hidden = false;
+    }
+  });
+  $('cancel').addEventListener('click', async () => {
+    // Two presses, so a stray tap never cancels a visit.
+    if (!cancelling) { cancelling = true; $('cancel').textContent = 'Yes, cancel it'; return; }
+    const result = await act('cancel');
+    if (result.ok) { draw(result.visit); $('title').focus(); }
+  });
+
+  (async () => {
+    const result = token ? await act('view') : { ok: false };
+    if (result.ok) return draw(result.visit);
+    $('title').textContent = 'We can’t open that visit';
+    $('text').textContent = token ? 'See the note below, or book a new time.' : 'Please use the link in your confirmation email.';
+    $('again').hidden = false;
+  })();
+</script>

@@ -21,8 +21,10 @@ interface Props {
   /** Marks the About page in schema. */
   about?: boolean;
   noindex?: boolean;
+  /** Set false on pages whose link is private to one person. */
+  tracking?: boolean;
 }
-const { title, description, service, faqs, crumbs, article, about, noindex = false } = Astro.props;
+const { title, description, service, faqs, crumbs, article, about, noindex = false, tracking = true } = Astro.props;
 const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/';
 const canonical = new URL(path, site.url).href;
 const image = new URL('/og.png', site.url).href;
@@ -33,7 +35,8 @@ const jsonLd = pageGraph({ title, description, canonical, image, service, faqs, 
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <Analytics />
+    {tracking && <Analytics />}
+    {!tracking && <meta name="referrer" content="no-referrer" />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />

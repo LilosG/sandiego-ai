@@ -23,6 +23,8 @@ export const site = {
   },
 
   hours: 'By appointment',
+  /** Shown next to the booking times. The rules themselves live in config/booking.ts. */
+  openHours: 'Monday to Saturday, 9 AM to 5 PM',
 
   /** The person behind the business. Blank fields are hidden. */
   owner: {
@@ -93,7 +95,5 @@ export const site = {
 
   booking: {
     href: '/book',
-    /** Handled by worker/index.js using functions/api/book.js. Set '' to use email only. */
-    endpoint: '/api/book',
   },
 } as const;

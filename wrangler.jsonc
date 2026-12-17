@@ -3,6 +3,9 @@
   "name": "sandiego-ai",
   "compatibility_date": "2026-12-16",
   "main": "./worker/index.js",
+  // Holds bookings. Google sign-in secrets are set by scripts/google-setup.mjs.
+  "durable_objects": { "bindings": [{ "name": "SCHEDULER", "class_name": "Scheduler" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Scheduler"] }],
   // sandiego-ai.com is the only public address, so no duplicate copy on workers.dev.
   "workers_dev": false,
   // Keep variables set in the Cloudflare dashboard when deploying.
