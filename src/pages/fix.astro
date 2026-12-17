@@ -22,9 +22,15 @@ const flow = [
   ['Fix the root cause beside you', 'We explain what went wrong in plain English while it gets fixed.'],
   ['Test with live data', 'A real record goes through end to end, and you see the result.'],
 ];
+const faqs = [
+  { q: 'What should I bring?', a: 'The computer where it breaks, your own logins, and the phone that gets your two-factor codes. A screenshot of the error helps.' },
+  { q: 'What if it can’t be fixed?', a: 'We tell you plainly and show you the closest option that works. If we agreed to tackle it and couldn’t, we make the billing fair, with a refund where appropriate.' },
+  { q: 'It’s urgent. Do I have to come in?', a: 'Not always. Sign-in and settings problems can often be handled virtually.' },
+  { q: 'Will it break again?', a: `${site.guarantee.fix} After that, book a repair, or let ongoing care watch critical workflows.` },
+];
 ---
-<Layout title="Fix Broken AI Tools in San Diego | San Diego AI" description="Broken Zapier, Make, or n8n flows, API and MCP errors, sign-in loops, and unreliable AI output, repaired in person in San Diego." service="AI setup and automation repair">
-  <PageHero eyebrow="Fix · Triage" title="Fix broken AI tools and automations." lede="Something stopped working and the day is backing up. Bring it as it is and we’ll trace it beside you." bookHref={book} bookLabel="Get it fixed" detailsLabel="See common failures">
+<Layout title="Fix Broken AI Tools in San Diego | San Diego AI" faqs={faqs} crumbs={[{ label: 'Fix broken AI', href: '/fix' }]} description="AI repair in San Diego: broken Zapier, Make, or n8n flows, API and MCP errors, sign-in loops, and unreliable output, fixed in person. First visit free." service="AI setup and automation repair">
+  <PageHero eyebrow="Fix · Triage" title="AI repair in San Diego: fix broken tools and automations." lede="Something stopped working and the day is backing up. Bring it as it is and we’ll trace it beside you." bookHref={book} bookLabel="Get it fixed" detailsLabel="See common failures">
     <Artifact title="Diagnostic session trace" context="Example office · 3 issues" heading="Failure → resolution">
       <ul class="mt-1 px-4">
         <Status src="OAuth / MCP connector" what="Error: insufficient scope" state="Token scope fixed" />
@@ -38,7 +44,8 @@ const flow = [
   <section id="details" class="section bg-stone">
     <div class="wrap">
       <p class="eyebrow">What breaks</p>
-      <h2>Failures we fix in the room</h2>
+      <h2>AI and automation failures we repair</h2>
+      <p class="lede">Want to try first? Our guide covers <a class="font-semibold text-denim-dark underline underline-offset-4" href="/guides/ai-connector-not-working">seven reasons an AI connector stops working</a>.</p>
       <ul class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {failures.map((f) => (
           <li class="card flex flex-col">
@@ -55,7 +62,7 @@ const flow = [
   <section class="on-dark section bg-espresso text-linen/85">
     <div class="wrap">
       <p class="eyebrow">{site.guarantee.name}</p>
-      <h2>Fixed, then backed for 30 days</h2>
+      <h2>AI repairs backed for 30 days</h2>
       <p class="lede">{site.guarantee.fix} {site.guarantee.scope} {site.guarantee.session}</p>
       <ol class="mt-8 grid gap-4 md:grid-cols-3">
         {flow.map(([t, d], i) => (
@@ -71,11 +78,6 @@ const flow = [
     </div>
   </section>
 
-  <Faq items={[
-    { q: 'What should I bring?', a: 'The computer where it breaks, your own logins, and the phone that gets your two-factor codes. A screenshot of the error helps.' },
-    { q: 'What if it can’t be fixed?', a: 'We tell you plainly and show you the closest option that works. If we agreed to tackle it and couldn’t, we make the billing fair, with a refund where appropriate.' },
-    { q: 'It’s urgent. Do I have to come in?', a: 'Not always. Sign-in and settings problems can often be handled virtually.' },
-    { q: 'Will it break again?', a: `${site.guarantee.fix} After that, book a repair, or let ongoing care watch critical workflows.` },
-  ]} />
-  <CTASection title="Need something fixed?" href={book} secondary={{ href: '/book?service=fix&location=virtual', label: 'Try a virtual quick-fix' }} />
+  <Faq title="AI repair questions" items={faqs} />
+  <CTASection title="Need your AI fixed in San Diego?" href={book} secondary={{ href: '/book?service=fix&location=virtual', label: 'Try a virtual quick-fix' }} />
 </Layout>

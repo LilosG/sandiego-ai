@@ -33,8 +33,8 @@ const stack = [
   ['Shopify & custom APIs', ['Order lookups', 'Webhooks', 'Connect in-house tools']],
 ] as const;
 ---
-<Layout title="AI Business Automation in San Diego | San Diego AI" description="Workflow automation for San Diego trades, offices, and commerce: missed-call capture, QuickBooks drafts, inbox triage, CRM and dispatch, with human approval." service="AI business automation">
-  <PageHero eyebrow="Automate · Workflows" title="Automate daily work with AI." lede="Stop losing hours to retyping and missed follow-ups. We wire your tools together and keep you in control of anything that matters." bookHref={book} bookLabel="Map my first workflow" detailsLabel="See blueprints">
+<Layout title="AI Business Automation in San Diego | San Diego AI" crumbs={[{ label: 'AI automation', href: '/automate' }]} description="Workflow automation for San Diego trades, offices, and commerce: missed-call capture, QuickBooks drafts, inbox triage, CRM and dispatch, with human approval." service="AI business automation">
+  <PageHero eyebrow="Automate · Workflows" title="AI automation for San Diego businesses." lede="Stop losing hours to retyping and missed follow-ups. We wire your tools together and keep you in control of anything that matters." bookHref={book} bookLabel="Map my first workflow" detailsLabel="See blueprints">
     <Artifact title="Automation trace" context="Example · plumbing company" heading="Missed call → draft invoice">
       <ol class="mt-1 px-4 pb-1">
         {trace.map((t) => (
@@ -54,7 +54,7 @@ const stack = [
   <section id="details" class="section bg-stone">
     <div class="wrap">
       <p class="eyebrow">Blueprints</p>
-      <h2>Real workflows we build</h2>
+      <h2>AI workflows we build for San Diego businesses</h2>
       <ul class="mt-8 grid gap-4 lg:grid-cols-3">
         {blueprints.map((b) => (
           <li class="card flex flex-col">
@@ -78,8 +78,8 @@ const stack = [
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">Integration stack</p>
-      <h2>Tools we connect</h2>
-      <p class="lede">What’s possible depends on your plan and each vendor’s access. We check before building.</p>
+      <h2>Business tools we connect to AI</h2>
+      <p class="lede">What’s possible depends on your plan and each vendor’s access. We check before building. Need something that makes decisions along the way? See <a class="font-semibold text-denim-dark underline underline-offset-4" href="/ai-agents">AI agent setup</a>. Run a trade business? See <a class="font-semibold text-denim-dark underline underline-offset-4" href="/ai-for-contractors">AI for contractors</a>.</p>
       <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {stack.map(([name, can]) => (
           <li class="card">
@@ -98,7 +98,7 @@ const stack = [
   <section class="on-dark section bg-espresso text-linen/85">
     <div class="wrap">
       <p class="eyebrow">After launch</p>
-      <h2>APIs, tokens, and models drift</h2>
+      <h2>Who looks after your automations?</h2>
       <p class="lede">A workflow that ran last month can stop quietly. Choose who notices first.</p>
       <div class="mt-8 grid gap-4 lg:grid-cols-2">
         <div class="rounded-xl border border-linen/15 p-6">

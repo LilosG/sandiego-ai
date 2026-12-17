@@ -16,8 +16,13 @@ const rows = [
   ['Where it happens', 'Slides and calls', 'Your workplace or our office'],
   ['When it breaks', 'A new statement of work', '30-day fix guarantee, then care if wanted'],
 ];
+const faqs = [
+  { q: 'Is there a retainer to get started?', a: 'No upfront retainer and no long-term lock-in just to get started. You can buy a single hour.' },
+  { q: 'How is the care plan priced?', a: 'It’s custom monthly, based on what we’ve built, how critical it is, and how much you want added.' },
+  { q: 'We’re a medical or legal office. Can you help?', a: 'Yes, with care. Your confidentiality and compliance duties decide which tools and data are in bounds, so raise them first. We don’t replace your compliance advisor or attorney.' },
+];
 ---
-<Layout title="AI Consulting San Diego | Hands-On Implementation" description="AI consulting in San Diego that ships working systems: a free first visit, hourly builds paid after, and an optional monthly AI operations plan." service="AI consulting and managed AI operations">
+<Layout title="AI Consulting San Diego | Hands-On Implementation" faqs={faqs} crumbs={[{ label: 'AI consulting', href: '/ai-consulting' }]} description="AI consulting in San Diego for small businesses that want working systems: free first visit, hourly builds paid after, and optional monthly care." service="AI consulting and managed AI operations">
   <PageHero eyebrow="Business & Care · AI consulting San Diego" title="AI consulting in San Diego, with the setup included." lede="Start with one working win. Build from there. Keep us on only if your business now depends on it." bookHref={book} bookLabel="Start with a free audit" detailsLabel="Compare approaches">
     <Artifact title="Business progression" tag="3 stages">
       <ul class="px-4 pb-1">
@@ -32,7 +37,7 @@ const rows = [
   <section id="details" class="section">
     <div class="wrap">
       <p class="eyebrow">Two approaches</p>
-      <h2>Slide decks vs. working systems</h2>
+      <h2>AI consulting: slide decks vs. working systems</h2>
       <div class="mt-8 overflow-hidden rounded-xl border border-espresso">
         <table class="w-full table-fixed border-collapse text-left text-sm sm:text-base">
           <thead>
@@ -51,6 +56,7 @@ const rows = [
           </tbody>
         </table>
       </div>
+      <p class="mt-6">See what local firms publish in our guide to <a class="font-semibold text-denim-dark underline underline-offset-4" href="/guides/ai-consulting-cost-san-diego">AI consulting costs in San Diego</a>.</p>
       <div class="mt-10"><Rates sideNote="Your people learn by building it with us." doneNote="We build and roll it out for your team." /></div>
     </div>
   </section>
@@ -76,10 +82,6 @@ const rows = [
     </div>
   </section>
 
-  <Faq items={[
-    { q: 'Is there a retainer to get started?', a: 'No upfront retainer and no long-term lock-in just to get started. You can buy a single hour.' },
-    { q: 'How is the care plan priced?', a: 'It’s custom monthly, based on what we’ve built, how critical it is, and how much you want added.' },
-    { q: 'We’re a medical or legal office. Can you help?', a: 'Yes, with care. Your confidentiality and compliance duties decide which tools and data are in bounds, so raise them first. We don’t replace your compliance advisor or attorney.' },
-  ]} />
-  <CTASection title="Want to talk through a bottleneck?" href={book} />
+  <Faq title="AI consulting questions" items={faqs} />
+  <CTASection title="Talk to an AI consultant in San Diego" href={book} />
 </Layout>

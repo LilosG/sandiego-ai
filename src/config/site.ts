@@ -1,12 +1,17 @@
 /**
  * Single source of truth for business details. Edit here.
  * Blank strings are hidden on the site, so nothing fake ever renders.
- * NOTE: public/llms.txt is plain text and repeats rates and areas; update it too.
+ * llms.txt, the sitemap, the footer, and structured data are all generated from this file.
  */
 export const site = {
   name: 'San Diego AI',
   url: 'https://sandiego-ai.com',
   tagline: 'Hands-on AI setup, repair, and automation in San Diego County.',
+
+  analytics: {
+    /** GA4 web stream. Blank disables tracking. Loaded by components/Analytics.astro in production builds only. */
+    measurementId: 'G-WHPWS7Y83T',
+  },
 
   contact: {
     phone: '858-356-2986', // Google Voice
@@ -68,8 +73,10 @@ export const site = {
     { label: 'Fix', href: '/fix' },
     { label: 'Improve', href: '/improve' },
     { label: 'Automate', href: '/automate' },
+    { label: 'Training', href: '/ai-training' },
     { label: 'Onsite', href: '/onsite' },
-    { label: 'Business & Care', href: '/ai-consulting' },
+    { label: 'Consulting', href: '/ai-consulting' },
+    { label: 'Guides', href: '/guides' },
   ],
 
   booking: {

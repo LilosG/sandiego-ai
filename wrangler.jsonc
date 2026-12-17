@@ -3,6 +3,8 @@
   "name": "sandiego-ai",
   "compatibility_date": "2026-12-16",
   "main": "./worker/index.js",
+  // sandiego-ai.com is the only public address, so no duplicate copy on workers.dev.
+  "workers_dev": false,
   // Keep variables set in the Cloudflare dashboard when deploying.
   "keep_vars": true,
   "assets": {

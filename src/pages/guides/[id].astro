@@ -1,0 +1,46 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import LinkCards from '../../components/LinkCards.astro';
+import CTASection from '../../components/CTASection.astro';
+import { site } from '../../config/site';
+import { landingBySlug } from '../../data/landing';
+
+export const getStaticPaths = (async () =>
+  (await getCollection('guides')).map((guide) => ({ params: { id: guide.id }, props: { guide } }))) satisfies GetStaticPaths;
+
+interface Props { guide: CollectionEntry<'guides'> }
+const { guide } = Astro.props;
+const { title, metaTitle, description, published, updated, answer, faqs } = guide.data;
+const { Content } = await render(guide);
+const date = new Intl.DateTimeFormat('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+const related = guide.data.related.map((slug) => {
+  const page = landingBySlug(slug);
+  if (!page) throw new Error(`Unknown related page "${slug}" in guide ${guide.id}`);
+  return { href: `/${page.slug}`, title: page.label, text: page.blurb };
+});
+---
+<Layout title={metaTitle} description={description} faqs={faqs} article={{ headline: title, published, updated }}
+  crumbs={[{ label: 'Guides', href: '/guides' }, { label: title, href: `/guides/${guide.id}` }]}>
+  <article class="wrap py-10 md:py-14">
+    <header class="max-w-3xl">
+      <p class="eyebrow">Guide</p>
+      <h1>{title}</h1>
+      <p class="mt-4 text-sm">By <a class="font-semibold text-espresso underline underline-offset-4" href="/">{site.name}</a> · Updated <time datetime={updated.toISOString().slice(0, 10)}>{date.format(updated)}</time></p>
+      <div class="mt-6 rounded-xl border border-ochre/50 bg-ochre-tint p-5 sm:p-6">
+        <p class="meta text-ochre-ink">Short answer</p>
+        <p class="mt-2 text-base leading-relaxed text-espresso sm:text-lg">{answer}</p>
+      </div>
+    </header>
+    <div class="prose-guide mt-8"><Content /></div>
+  </article>
+  {faqs.length > 0 && <Faq items={faqs} />}
+  {related.length > 0 && (
+    <section class="section border-t border-espresso/12">
+      <div class="wrap"><h2>Related AI help in San Diego</h2><div class="mt-8"><LinkCards items={related} /></div></div>
+    </section>
+  )}
+  <CTASection title="Want help with this in San Diego?" />
+</Layout>

@@ -1,0 +1,90 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { getEntry } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
+import Artifact from '../components/Artifact.astro';
+import Status from '../components/Status.astro';
+import Rates from '../components/Rates.astro';
+import Faq from '../components/Faq.astro';
+import LinkCards from '../components/LinkCards.astro';
+import CTASection from '../components/CTASection.astro';
+import { landingPages, landingBySlug, type LandingPage } from '../data/landing';
+
+export const getStaticPaths = (() =>
+  landingPages.map((page) => ({ params: { slug: page.slug }, props: { page } }))) satisfies GetStaticPaths;
+
+interface Props { page: LandingPage }
+const { page } = Astro.props;
+const related = page.related.map((slug) => {
+  const match = landingBySlug(slug);
+  if (!match) throw new Error(`Unknown related page "${slug}" on /${page.slug}`);
+  return { href: `/${match.slug}`, title: match.label, text: match.blurb };
+});
+const guide = await getEntry('guides', page.guide);
+if (!guide) throw new Error(`Unknown guide "${page.guide}" on /${page.slug}`);
+const cards = [...related, { href: `/guides/${guide.id}`, title: guide.data.title, text: guide.data.description, meta: 'Guide' }];
+---
+<Layout title={page.title} description={page.description} service={page.service} faqs={page.faqs} crumbs={[{ label: page.label, href: `/${page.slug}` }]}>
+  <PageHero eyebrow={page.eyebrow} title={page.h1} lede={page.lede} bookHref={page.bookHref} bookLabel={page.bookLabel} detailsLabel="See what we help with">
+    <Artifact title={page.panel.title} context={page.panel.context} heading={page.panel.heading}>
+      <ul class="mt-1 px-4 pb-1">{page.panel.rows.map((r) => <Status {...r} />)}</ul>
+    </Artifact>
+  </PageHero>
+
+  <section id="details" class="section bg-stone">
+    <div class="wrap">
+      <h2>{page.problems.heading}</h2>
+      <p class="lede">{page.problems.intro}</p>
+      <ul class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {page.problems.items.map((p) => (
+          <li class="card"><h3>{p.title}</h3><p class="mt-2 text-sm leading-relaxed">{p.text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{page.steps.heading}</h2>
+      <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {page.steps.items.map(([title, text], i) => (
+          <li class="border-t-2 border-espresso pt-4">
+            <span class="meta text-ochre-ink">Step 0{i + 1}</span>
+            <h3 class="mt-2">{title}</h3>
+            <p class="mt-2 text-sm leading-relaxed">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="on-dark section bg-espresso text-linen/85">
+    <div class="wrap grid gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-14">
+      <div>
+        <p class="eyebrow">{page.depth.eyebrow}</p>
+        <h2>{page.depth.heading}</h2>
+        {page.depth.paragraphs.map((p) => <p class="mt-4 max-w-2xl leading-relaxed">{p}</p>)}
+        {page.depth.source && (
+          <p class="mt-5 text-sm">Read more: {page.depth.source.map((s, i) => <Fragment>{i > 0 && ', '}<a class="font-semibold text-linen underline underline-offset-4" href={s.href} rel="noopener">{s.label}</a></Fragment>)}</p>
+        )}
+      </div>
+      <ul class="self-center text-sm">
+        {page.depth.points.map((p) => <li class="border-t border-linen/15 py-3 font-semibold text-linen">{p}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <h2>{page.rates.heading}</h2>
+      <div class="mt-8"><Rates sideNote={page.rates.side} doneNote={page.rates.done} /></div>
+    </div>
+  </section>
+
+  <Faq title={page.faqHeading} items={page.faqs} />
+  <section class="section border-t border-espresso/12">
+    <div class="wrap"><h2>Related AI help in San Diego</h2><div class="mt-8"><LinkCards items={cards} /></div></div>
+  </section>
+  <CTASection title={page.cta} href={page.bookHref} />
+</Layout>

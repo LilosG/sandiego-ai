@@ -1,6 +1,10 @@
 ---
 import '../styles/global.css';
+import { Font } from 'astro:assets';
 import { site } from '../config/site';
+import { pageGraph, type ArticleMeta, type FaqItem } from '../lib/schema';
+import Analytics from '../components/Analytics.astro';
+import Breadcrumbs, { type Crumb } from '../components/Breadcrumbs.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
@@ -9,93 +13,53 @@ interface Props {
   description: string;
   /** Set on service pages to emit Service schema. */
   service?: string;
+  /** Same questions shown on the page, for FAQPage schema. */
+  faqs?: readonly FaqItem[];
+  /** Trail after Home. The last item is the current page. */
+  crumbs?: readonly Crumb[];
+  article?: ArticleMeta;
   noindex?: boolean;
 }
-const { title, description, service, noindex = false } = Astro.props;
+const { title, description, service, faqs, crumbs, article, noindex = false } = Astro.props;
 const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/';
 const canonical = new URL(path, site.url).href;
 const image = new URL('/og.png', site.url).href;
-const { contact, offer } = site;
-const businessId = `${site.url}/#business`;
-
-const graph: Record<string, unknown>[] = [
-  {
-    '@type': 'LocalBusiness',
-    '@id': businessId,
-    name: site.name,
-    url: site.url,
-    description: site.tagline,
-    image,
-    ...(contact.email && { email: contact.email }),
-    ...(contact.phone && { telephone: contact.phone }),
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: contact.locality,
-      addressRegion: contact.region,
-      addressCountry: 'US',
-      ...(contact.streetAddress && { streetAddress: contact.streetAddress }),
-      ...(contact.postalCode && { postalCode: contact.postalCode }),
-    },
-    areaServed: [
-      { '@type': 'AdministrativeArea', name: 'San Diego County' },
-      ...site.areas.map((a) => ({ '@type': 'Place', name: a.name })),
-    ],
-    priceRange: `$${offer.sideBySide}–$${offer.doneForYou} per hour`,
-  },
-];
-if (service) {
-  graph.push({
-    '@type': 'Service',
-    name: service,
-    description,
-    url: canonical,
-    provider: { '@id': businessId },
-    areaServed: 'San Diego County, CA',
-    offers: [
-      ['Side-by-side help', offer.sideBySide],
-      ['Done-for-you implementation', offer.doneForYou],
-    ].map(([name, price]) => ({
-      '@type': 'Offer',
-      name,
-      priceSpecification: { '@type': 'UnitPriceSpecification', price, priceCurrency: 'USD', unitCode: 'HUR' },
-    })).concat({
-      '@type': 'Offer',
-      name: `Side-by-side help, ${offer.sideBySideBundle.hours} hours`,
-      priceSpecification: { '@type': 'PriceSpecification', price: offer.sideBySideBundle.price, priceCurrency: 'USD' },
-    } as never),
-  });
-}
-const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+const trail = crumbs && [{ label: 'Home', href: '/' }, ...crumbs];
+const jsonLd = pageGraph({ title, description, canonical, image, service, faqs, crumbs: trail, article });
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <Analytics />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={image} />
+    <meta property="og:image:alt" content="San Diego AI: in-person AI setup, repair, and automation" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#221714" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&family=Plus+Jakarta+Sans:wght@400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Font cssVariable="--font-newsreader" preload />
+    <Font cssVariable="--font-jakarta" preload />
+    <Font cssVariable="--font-plex-mono" />
     <script is:inline type="application/ld+json" set:html={jsonLd} />
   </head>
   <body>
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-card focus:px-4 focus:py-2">Skip to content</a>
     <Header />
-    <main id="main"><slot /></main>
+    <main id="main">{trail && <Breadcrumbs items={trail} />}<slot /></main>
     <Footer />
   </body>
 </html>

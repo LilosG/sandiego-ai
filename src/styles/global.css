@@ -15,9 +15,9 @@
   --color-ochre-ink: #754C12;
   --color-moss: #9DB07A;
 
-  --font-serif: "Newsreader", ui-serif, Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-serif: var(--font-newsreader);
+  --font-sans: var(--font-jakarta);
+  --font-mono: var(--font-plex-mono);
 }
 
 @layer base {
@@ -72,4 +72,17 @@
   .btn-on-dark:hover { @apply bg-linen text-espresso; }
 
   .field { @apply mt-2 w-full rounded-xl border border-espresso/45 bg-card px-4 py-3.5 font-sans text-base font-normal normal-case tracking-normal text-espresso; }
+
+  /* Markdown guides */
+  .prose-guide { @apply max-w-3xl text-base leading-relaxed sm:text-[1.0625rem]; }
+  .prose-guide h2 { @apply mt-12 mb-4; }
+  .prose-guide h3 { @apply mt-8 mb-2; }
+  .prose-guide p, .prose-guide ul, .prose-guide ol { @apply mb-4; }
+  .prose-guide ul { @apply list-disc space-y-2 pl-5; }
+  .prose-guide ol { @apply list-decimal space-y-2 pl-5; }
+  .prose-guide strong { @apply text-espresso; }
+  .prose-guide a { @apply font-semibold text-denim-dark underline underline-offset-4; }
+  .prose-guide table { @apply mb-6 block w-full overflow-x-auto border-collapse text-left text-sm; }
+  .prose-guide th { @apply border-b border-espresso bg-stone px-3 py-2.5 align-bottom font-bold text-espresso; }
+  .prose-guide td { @apply min-w-32 border-b border-espresso/12 px-3 py-2.5 align-top; }
 }

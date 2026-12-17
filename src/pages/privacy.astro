@@ -1,0 +1,28 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+const { contact } = site;
+---
+<Layout title="Privacy Policy | San Diego AI" description="What sandiego-ai.com collects, why, and how to reach us about it: booking details you send and Google Analytics usage data." crumbs={[{ label: 'Privacy', href: '/privacy' }]}>
+  <article class="wrap section">
+    <p class="eyebrow">Privacy</p>
+    <h1>Privacy policy</h1>
+    <p class="mt-4 text-sm">Effective <time datetime="2026-12-17">December 17, 2026</time></p>
+    <div class="prose-guide mt-6">
+      <p>This policy covers sandiego-ai.com, run by {site.name} in San Diego, California.</p>
+      <h2>What you send us</h2>
+      <p>When you request a visit we receive your name, email, what you need, and where you want to meet. If you add them, we also receive your phone number, business or neighborhood, and notes. We use these details to reply, schedule, and provide the service. Please don’t send passwords or confidential records through the form.</p>
+      <h2>Analytics</h2>
+      <p>We use Google Analytics 4 to see how people find and use this site. It sets cookies and collects information such as pages viewed, device and browser type, approximate location, and how you arrived. We also count booking requests and taps on our phone and email links. We don’t send your name, contact details, or form notes to Google Analytics.</p>
+      <p>You can block cookies in your browser or use <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">Google’s opt-out browser add-on</a>. Google explains <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how it uses information from sites that use its services</a>.</p>
+      <h2>Who else handles information</h2>
+      <p>Cloudflare hosts this site and routes our email, and it processes technical data such as IP addresses to deliver and protect pages. We share details with service providers only so they can help us run the site and respond to you. We don’t sell your personal information.</p>
+      <h2>Do Not Track</h2>
+      <p>This site doesn’t change its behavior in response to browser Do Not Track signals.</p>
+      <h2>Your choices</h2>
+      <p>To see, correct, or delete what you’ve sent us, email <a href={`mailto:${contact.email}`}>{contact.email}</a> or write to {contact.streetAddress}, {contact.locality}, {contact.region} {contact.postalCode}.</p>
+      <h2>Changes</h2>
+      <p>If this policy changes, we’ll update this page and its effective date.</p>
+    </div>
+  </article>
+</Layout>

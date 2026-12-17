@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+import LinkCards from '../../components/LinkCards.astro';
+import CTASection from '../../components/CTASection.astro';
+const guides = (await getCollection('guides')).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+const items = guides.map((g) => ({ href: `/guides/${g.id}`, title: g.data.title, text: g.data.description }));
+---
+<Layout title="AI Guides for San Diego Businesses | San Diego AI" description="Plain-English AI guides for San Diego businesses: what AI help costs, which assistant to choose, free local training, and how to fix broken connections." crumbs={[{ label: 'Guides', href: '/guides' }]}>
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Guides</p>
+      <h1>AI guides for San Diego businesses</h1>
+      <p class="lede">Straight answers to what owners ask before they spend money on AI.</p>
+      <h2 class="sr-only">All AI guides</h2>
+      <div class="mt-8"><LinkCards items={items} /></div>
+    </div>
+  </section>
+  <CTASection title="Rather ask in person in San Diego?" />
+</Layout>

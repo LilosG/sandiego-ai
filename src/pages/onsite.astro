@@ -26,9 +26,15 @@ const privacy = [
   ['You approve every connection', 'We say what a tool can see before you click allow.'],
   ['Regulated data comes first', 'Tell us about patient or client data before we touch anything.'],
 ];
+const faqs = [
+  { q: 'Where is the office?', a: `${site.contact.streetAddress}, ${site.contact.locality}, ${site.contact.region} ${site.contact.postalCode}. Visits are ${site.hours.toLowerCase()}.` },
+  { q: 'Can you train several people at once?', a: 'Yes. Onsite is usually the best fit. Tell us roughly how many when you book.' },
+  { q: 'Is onsite work guaranteed?', a: `${site.guarantee.fix} ${site.guarantee.scope} ${site.guarantee.session}` },
+  { q: 'Do you need admin rights on our computers?', a: 'Sometimes, to install an app or approve a connection. Have whoever manages your computers reachable.' },
+];
 ---
-<Layout title="Onsite AI Help in San Diego | San Diego AI" description="Onsite AI setup at your San Diego workplace, sessions at our office, or a virtual quick fix. You type your own passwords and pay after." service="Onsite AI setup and support">
-  <PageHero eyebrow="Onsite · In person" title="In-person AI help in San Diego." lede="We set things up where the work happens, on the computers your team already uses." bookHref={book} bookLabel="Book an onsite visit" detailsLabel="Compare formats">
+<Layout title="Onsite AI Help in San Diego County | San Diego AI" faqs={faqs} crumbs={[{ label: 'Onsite AI help', href: '/onsite' }]} description="Onsite AI setup at your San Diego workplace, sessions at our office, or a virtual quick fix. You type your own passwords and pay after." service="Onsite AI setup and support">
+  <PageHero eyebrow="Onsite · In person" title="Onsite AI help across San Diego County." lede="We set things up where the work happens, on the computers your team already uses." bookHref={book} bookLabel="Book an onsite visit" detailsLabel="Compare formats">
     <Artifact title="Session formats & security" tag="Checklist">
       <ul class="px-4">
         <Status src="San Diego Office" what="Bring your laptop" state="In person" />
@@ -46,7 +52,7 @@ const privacy = [
   <section id="details" class="section bg-stone">
     <div class="wrap">
       <p class="eyebrow">Formats</p>
-      <h2>Choose where we meet</h2>
+      <h2>In-person AI help: your place, ours, or virtual</h2>
       <ul class="mt-8 grid gap-4 lg:grid-cols-3">
         {formats.map((f) => (
           <li class:list={['card flex flex-col', f.key === 'onsite' && 'border-espresso!']}>
@@ -68,7 +74,7 @@ const privacy = [
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">The visit</p>
-      <h2>How an onsite visit works</h2>
+      <h2>How an onsite AI visit works</h2>
       <ol class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         {visit.map(([t, d], i) => (
           <li class="border-t-2 border-espresso pt-4">
@@ -84,7 +90,7 @@ const privacy = [
   <section class="on-dark section bg-espresso text-linen/85">
     <div class="wrap">
       <p class="eyebrow">Privacy commitments</p>
-      <h2>Your hardware, your credentials</h2>
+      <h2>Private AI setup on your own computers</h2>
       <ul class="mt-8 grid gap-4 sm:grid-cols-2">
         {privacy.map(([t, d]) => (
           <li class="rounded-xl border border-linen/15 bg-roast p-5">
@@ -98,7 +104,7 @@ const privacy = [
 
   <section class="section bg-stone">
     <div class="wrap grid gap-8 lg:grid-cols-[1fr_1.7fr]">
-      <div><p class="eyebrow">Service area</p><h2>Where we go</h2><p class="mt-4">Elsewhere in San Diego County? Just ask.</p></div>
+      <div><p class="eyebrow">Service area</p><h2>San Diego areas we visit</h2><p class="mt-4">Elsewhere in San Diego County? Just ask.</p></div>
       <ul class="grid gap-3 sm:grid-cols-2">
         {site.areas.map((a) => (
           <li class="rounded-xl border border-espresso/12 bg-card p-4">
@@ -110,11 +116,6 @@ const privacy = [
     </div>
   </section>
 
-  <Faq items={[
-    { q: 'Where is the office?', a: `${site.contact.streetAddress}, ${site.contact.locality}, ${site.contact.region} ${site.contact.postalCode}. Visits are ${site.hours.toLowerCase()}.` },
-    { q: 'Can you train several people at once?', a: 'Yes. Onsite is usually the best fit. Tell us roughly how many when you book.' },
-    { q: 'Is onsite work guaranteed?', a: `${site.guarantee.fix} ${site.guarantee.scope} ${site.guarantee.session}` },
-    { q: 'Do you need admin rights on our computers?', a: 'Sometimes, to install an app or approve a connection. Have whoever manages your computers reachable.' },
-  ]} />
-  <CTASection title="Ready to book a visit?" href={book} secondary={{ href: '/book?location=office', label: 'Come to the office' }} />
+  <Faq title="Onsite AI help questions" items={faqs} />
+  <CTASection title="Ready for onsite AI help?" href={book} secondary={{ href: '/book?location=office', label: 'Come to the office' }} />
 </Layout>

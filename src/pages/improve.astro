@@ -18,8 +18,8 @@ const deliverables = [
   { title: 'Seat-by-seat team training', text: 'Hands on keyboards, at your office or ours.', own: ['A role-specific cheat sheet', 'Practice on live examples', 'What never to paste in'] },
 ];
 ---
-<Layout title="Improve Your AI Setup & Train Your Team | San Diego AI" description="Turn scattered AI use into company systems: custom instructions, SOP grounding, reusable templates, and hands-on team training in San Diego." service="AI workflow improvement and team training">
-  <PageHero eyebrow="Improve · Capability" title="Get more out of the AI you already use." lede="We turn one person’s good prompts into a system your whole team can run, built on your own documents." bookHref={book} detailsLabel="See what changes">
+<Layout title="Improve Your AI Setup in San Diego | San Diego AI" crumbs={[{ label: 'Improve your AI', href: '/improve' }]} description="Turn scattered AI use into a company system in San Diego: custom instructions, answers based on your documents, reusable templates, and staff training." service="AI setup improvement">
+  <PageHero eyebrow="Improve · Capability" title="Improve the AI setup your San Diego team already uses." lede="We turn one person’s good prompts into a system your whole team can run, built on your own documents." bookHref={book} detailsLabel="See what changes">
     <Artifact title="Prompt calibration">
       <div class="border-b border-linen/10 px-4 py-3">
         <p class="meta text-linen/60">Generic prompt</p>
@@ -40,7 +40,7 @@ const deliverables = [
   <section id="details" class="section">
     <div class="wrap">
       <p class="eyebrow">Before and after</p>
-      <h2>What changes for your team</h2>
+      <h2>What a better AI setup changes for your team</h2>
       <ul class="mt-8 grid gap-4 lg:grid-cols-2">
         {shifts.map((s) => (
           <li class="grid overflow-hidden rounded-xl border border-espresso/12 sm:grid-cols-2">
@@ -63,7 +63,7 @@ const deliverables = [
   <section class="section bg-stone">
     <div class="wrap">
       <p class="eyebrow">Deliverables</p>
-      <h2>What you walk away owning</h2>
+      <h2>The AI tools and templates you keep</h2>
       <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {deliverables.map((d, i) => (
           <li class="card flex flex-col">
@@ -82,8 +82,8 @@ const deliverables = [
   <section class="section">
     <div class="wrap">
       <p class="eyebrow">Session and pricing</p>
-      <h2>Start with one task, then the team</h2>
-      <p class="lede">The free visit picks the task worth fixing first. Team sessions work best onsite, at your own desks.</p>
+      <h2>AI improvement sessions and pricing</h2>
+      <p class="lede">The free visit picks the task worth fixing first. Team sessions work best onsite, at your own desks. See <a class="font-semibold text-denim-dark underline underline-offset-4" href="/ai-training">AI training for San Diego teams</a>, or help for <a class="font-semibold text-denim-dark underline underline-offset-4" href="/chatgpt-help">ChatGPT</a>, <a class="font-semibold text-denim-dark underline underline-offset-4" href="/claude-help">Claude</a>, <a class="font-semibold text-denim-dark underline underline-offset-4" href="/gemini-help">Gemini</a>, and <a class="font-semibold text-denim-dark underline underline-offset-4" href="/copilot-help">Copilot</a>.</p>
       <div class="mt-8"><Rates sideNote="Your staff build the templates with coaching. Best for training." doneNote="We write and organize the system, then walk you through it." /></div>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href={book} class="btn btn-primary">Book an improvement visit</a>
@@ -91,5 +91,5 @@ const deliverables = [
       </div>
     </div>
   </section>
-  <CTASection title="Ready to improve your setup?" href={book} />
+  <CTASection title="Ready to improve your AI setup?" href={book} />
 </Layout>

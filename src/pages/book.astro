@@ -15,10 +15,10 @@ const next = [
   ['Pay after any paid session', 'No retainer to start. A split 2-hour block is the one pre-paid item.'],
 ];
 ---
-<Layout title="Book a Visit | San Diego AI" description="Book a free first visit with San Diego AI: at our office, onsite at your workplace, or a virtual quick fix. No payment up front.">
+<Layout title="Book In-Person AI Help in San Diego | San Diego AI" crumbs={[{ label: 'Book a visit', href: '/book' }]} description="Book a free first visit with San Diego AI: at our office, onsite at your workplace, or a virtual quick fix. No payment up front.">
   <div class="wrap py-14 md:py-20">
     <p class="eyebrow">{offer.firstVisit}</p>
-    <h1>Book your visit</h1>
+    <h1>Book AI help in San Diego</h1>
     <p class="lede">Three quick steps. No payment now.</p>
 
     <div class="mt-8 grid items-start gap-6 lg:grid-cols-12">
@@ -148,6 +148,8 @@ const next = [
       sent.querySelector('[data-name]')!.textContent = data.name;
       sent.querySelector('[data-to]')!.textContent = data.email;
       sent.querySelector('[data-summary]')!.textContent = `${data.need} · ${data.where}`;
+      const picked = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`)?.dataset.key;
+      window.gtag?.('event', 'generate_lead', { service_requested: picked('need'), visit_location: picked('where') });
       form.hidden = true;
       sent.hidden = false;
       sent.focus();

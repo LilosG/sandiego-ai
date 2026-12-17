@@ -1,0 +1,27 @@
+---
+/**
+ * Google tag (GA4). Rendered in production builds only, so local dev never sends hits.
+ * Events: phone_click and email_click here, generate_lead on a delivered booking (book.astro).
+ * No names, emails, phone numbers, or form text are ever sent.
+ */
+import { site } from '../config/site';
+const id = site.analytics.measurementId;
+const enabled = import.meta.env.PROD && Boolean(id);
+---
+{enabled && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>}
+{enabled && (
+  <script is:inline define:vars={{ id }}>
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', id);
+  </script>
+)}
+<script>
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest?.('a[href^="tel:"], a[href^="mailto:"]');
+    if (!link) return;
+    const name = link.getAttribute('href')!.startsWith('tel:') ? 'phone_click' : 'email_click';
+    window.gtag?.('event', name, { page_path: location.pathname });
+  });
+</script>
