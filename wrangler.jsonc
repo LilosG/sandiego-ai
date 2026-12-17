@@ -2,8 +2,13 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "sandiego-ai",
   "compatibility_date": "2026-12-16",
+  "main": "./worker/index.js",
+  // Keep variables set in the Cloudflare dashboard when deploying.
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     // Serves dist/fix.html at /fix.
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"

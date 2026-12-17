@@ -1,7 +1,7 @@
 /**
- * Cloudflare Pages Function: POST /api/book
+ * Booking handler for POST /api/book, called by worker/index.js.
  * Forwards booking requests as JSON to BOOKING_WEBHOOK_URL (set it in
- * Pages > Settings > Variables and Secrets). Until then it answers 503 and
+ * the Worker's Settings > Variables and Secrets). Until then it answers 503 and
  * the page offers an email fallback, so no request is silently lost.
  */
 const FIELDS = ['need', 'where', 'name', 'email', 'phone', 'business', 'notes'];

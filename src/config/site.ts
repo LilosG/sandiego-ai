@@ -74,7 +74,7 @@ export const site = {
 
   booking: {
     href: '/book',
-    /** Cloudflare Pages Function (functions/api/book.js). Set '' to use email only. */
+    /** Handled by worker/index.js using functions/api/book.js. Set '' to use email only. */
     endpoint: '/api/book',
   },
 } as const;
