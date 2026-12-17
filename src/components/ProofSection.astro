@@ -1,0 +1,52 @@
+---
+import Icon from './Icon.astro';
+
+// Systems Mike built and runs himself. Client work belongs in a separate,
+// permission-based case study section. Never list these as clients.
+const proof = [
+  {
+    name: 'MyElectricalPermit',
+    label: 'Built and operated by Mike',
+    text: 'Automated residential electrical permit packets from an address lookup, with city checklists across 53 jurisdictions and a free watermarked preview before payment.',
+    proof: 'Property lookup, checklist, packet generation, preview, and checkout run as one automated flow.',
+    href: 'https://myelectricalpermit.com',
+    domain: 'myelectricalpermit.com',
+  },
+  {
+    name: 'Commercial Permit Packets',
+    label: 'Built and operated by Mike',
+    text: 'Commercial sign and electrical permit packets for RTU HVAC, illuminated signs, 3-phase subpanels, and Level 2 EV work, with city guides across 53 jurisdictions.',
+    proof: 'Intake, calculations, drawings, and packet delivery are automated, with human review where the job needs it.',
+    href: 'https://commercialelectricpermits.com',
+    domain: 'commercialelectricpermits.com',
+  },
+  {
+    name: 'Lilos Growth',
+    label: "Mike's agency",
+    text: 'Websites, local search, lead follow-up, and back-office automations for service businesses, built in client-owned accounts with a person approving anything customer-facing.',
+    proof: 'The same rule applies at San Diego AI. Your accounts, your passwords, drafts until you approve.',
+    href: 'https://lilosgrowth.com',
+    domain: 'lilosgrowth.com',
+  },
+] as const;
+---
+<section class="section border-t border-espresso/12">
+  <div class="wrap">
+    <p class="eyebrow">Proof you can click</p>
+    <h2>Built and running, not slideware.</h2>
+    <p class="lede">San Diego AI is new. The work behind it is not. Mike Prickett builds and runs these systems through Lilos Growth, and brings the same hands-on setup work to local businesses in person.</p>
+    <ul class="mt-8 grid gap-4 md:grid-cols-3">
+      {proof.map((item) => (
+        <li class="card flex flex-col">
+          <p class="meta text-ochre-ink">{item.label}</p>
+          <h3 class="mt-2">{item.name}</h3>
+          <p class="mt-2 text-sm leading-relaxed">{item.text}</p>
+          <p class="mt-4 border-t border-espresso/12 pt-3 text-sm font-semibold text-espresso">{item.proof}</p>
+          <a href={item.href} target="_blank" rel="noopener" class="mt-auto inline-flex items-center gap-2 pt-4 text-sm font-bold text-denim-dark underline underline-offset-4">
+            {item.domain} <Icon name="arrow" class="size-4" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

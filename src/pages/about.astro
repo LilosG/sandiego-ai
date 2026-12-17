@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 import RelatedHelp from '../components/RelatedHelp.astro';
 import CTASection from '../components/CTASection.astro';
+import ProofSection from '../components/ProofSection.astro';
 import { site } from '../config/site';
 const { owner, contact, guarantee } = site;
 const principles = [
@@ -34,6 +35,8 @@ const principles = [
       <p class="mt-8 max-w-3xl leading-relaxed"><strong class="text-espresso">{guarantee.name}.</strong> {guarantee.fix}</p>
     </div>
   </section>
+
+  <ProofSection />
 
   <section class="section">
     <div class="wrap grid gap-10 lg:grid-cols-2">

@@ -6,6 +6,7 @@ import Rates from '../components/Rates.astro';
 import Icon from '../components/Icon.astro';
 import CTASection from '../components/CTASection.astro';
 import RelatedHelp from '../components/RelatedHelp.astro';
+import ProofSection from '../components/ProofSection.astro';
 import Faq from '../components/Faq.astro';
 import { site } from '../config/site';
 const book = '/book?service=automate';
@@ -130,6 +131,7 @@ const faqs = [
       </div>
     </div>
   </section>
+  <ProofSection />
   <Faq title="AI automation questions" items={faqs} />
   <RelatedHelp title="Popular AI automation projects" refs={['missed-call-text-back', 'quickbooks-automation', 'zapier-make-n8n-help', 'ai-agents', 'ai-for-contractors', 'ai-for-property-managers']} />
   <CTASection title="Which task should we automate first?" href={book} />
