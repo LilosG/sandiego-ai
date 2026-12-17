@@ -185,7 +185,7 @@ const radio = 'absolute inset-0 cursor-pointer appearance-none rounded-full focu
     cardSection.hidden = !needsCard;
     consent.required = needsCard;
     postalCode.required = needsCard;
-    cardOffline.hidden = !(needsCard && paymentConfig && !paymentConfig.enabled);
+    cardOffline.hidden = !(needsCard && !paymentConfig?.enabled);
     form.querySelector('[data-consent-amount]')!.textContent = `$${amountCents() / 100}`;
     form.querySelector('[data-consent-cutoff]')!.textContent = onsite ? '6 PM Pacific the day before' : '4 hours before the visit';
     button.disabled = picker.value === null || (needsCard && (!paymentConfig?.enabled || !squareReady));

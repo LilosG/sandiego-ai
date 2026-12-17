@@ -33,7 +33,7 @@ export default {
     const scheduler = env.SCHEDULER.getByName('main');
     try {
       if (url.pathname === '/api/availability' && request.method === 'GET') return reply(await scheduler.availability());
-      if (url.pathname === '/api/payment-config' && request.method === 'GET') return reply(scheduler.paymentConfig());
+      if (url.pathname === '/api/payment-config' && request.method === 'GET') return reply(await scheduler.paymentConfig());
       if (!['/api/book', '/api/visit', '/api/admin-booking'].includes(url.pathname)) return reply(bad('Not found.', 404));
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
       const origin = request.headers.get('Origin');
