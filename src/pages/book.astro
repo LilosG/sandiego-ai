@@ -15,19 +15,19 @@ const groups = [
   { legend: 'How long do you need?', name: 'minutes', options: lengths, first: true, note: `Side-by-side rates. Done-for-you work is $${offer.doneForYou} an hour.` },
 ];
 const next = [
-  ['Pick a time', 'These are live openings on our calendar. No payment now.'],
+  ['Pick a time', 'These are live openings on our calendar. Nothing is charged today.'],
   ['Confirm by email', `We hold your time for ${booking.holdMinutes} minutes and send you a link to confirm it.`],
   ['We meet', 'We look at the real problem and tell you the next step.'],
-  ['Pay after any paid session', 'No retainer to start. A split 2-hour block is the one pre-paid item.'],
+  ['Pay after the session', 'Office visits pay after. Onsite and virtual visits put a card on file and are charged manually after the session.'],
 ];
 const pill = 'relative flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-espresso/30 px-4 py-2 text-sm font-semibold text-espresso transition-colors hover:border-espresso has-checked:border-espresso has-checked:bg-espresso has-checked:text-linen has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-denim';
 const radio = 'absolute inset-0 cursor-pointer appearance-none rounded-full focus-visible:outline-none';
 ---
-<Layout title="Book In-Person AI Help in San Diego | San Diego AI" crumbs={[{ label: 'Book a visit', href: '/book' }]} description="Book a visit with San Diego AI: at our office, onsite at your workplace, or a virtual quick fix. No payment up front.">
+<Layout title="Book In-Person AI Help in San Diego | San Diego AI" crumbs={[{ label: 'Book a visit', href: '/book' }]} description="Book a visit with San Diego AI: at our office, onsite at your workplace, or virtual. Nothing charged today. Onsite and virtual visits use a card hold charged after the session.">
   <div class="wrap py-14 md:py-20">
     <p class="eyebrow">Book a visit</p>
     <h1>Book AI help in San Diego</h1>
-    <p class="lede">Choose a time, then confirm it from your inbox. No payment now.</p>
+    <p class="lede">Choose a time, then confirm it from your inbox. Nothing is charged today.</p>
 
     <div class="mt-8 grid items-start gap-6 lg:grid-cols-12">
       <div class="min-w-0 lg:col-span-7">
@@ -59,10 +59,24 @@ const radio = 'absolute inset-0 cursor-pointer appearance-none rounded-full focu
               <label>Name<input class="field" name="name" autocomplete="name" required maxlength="120" /></label>
               <label>Email<input class="field" type="email" name="email" autocomplete="email" required maxlength="160" /></label>
               <label class="sm:col-span-2" data-address hidden>Address we should come to<input class="field" name="address" autocomplete="street-address" maxlength="240" /></label>
-              <label class="sm:col-span-2">Phone <span class="font-normal">(optional)</span><input class="field" type="tel" name="phone" autocomplete="tel" maxlength="40" /></label>
+              <label class="sm:col-span-2">Phone<input class="field" type="tel" name="phone" autocomplete="tel" required maxlength="40" /></label>
               <label class="sm:col-span-2">What’s going on? <span class="font-normal">(optional, no passwords)</span><textarea class="field" name="notes" rows="4" maxlength="2000"></textarea></label>
             </div>
             <div class="hidden" aria-hidden="true"><label>Leave empty<input name="website" tabindex="-1" autocomplete="off" /></label></div>
+          </fieldset>
+
+          <fieldset data-card-section hidden>
+            <legend class="text-base font-semibold text-espresso">Card hold for onsite and virtual visits</legend>
+            <p class="mt-2 text-sm">Nothing is charged today. Square saves your card securely for this booking. We charge it manually after the session at the booked side-by-side rate, unless the guarantee means no charge.</p>
+            <div id="square-card" class="field mt-4 min-h-14"></div>
+            <label class="mt-4 block text-sm font-bold text-espresso">Billing ZIP<input class="field" name="postalCode" autocomplete="postal-code" inputmode="numeric" maxlength="12" /></label>
+            <label class="mt-4 flex items-start gap-3 text-sm">
+              <input type="checkbox" name="cardConsent" class="mt-1 size-5 shrink-0" />
+              <span data-consent-text>I agree to save this card with Square for this booking. Nothing is charged today. After the session, San Diego AI may charge <strong data-consent-amount>$50</strong> to this card, or an adjusted amount I approve. If I cancel late or do not show, San Diego AI may charge a $25 fee. Free move or cancel until <span data-consent-cutoff>4 hours before the visit</span>. If the session guarantee applies, I will not be charged for that session.</span>
+            </label>
+            <p data-card-offline class="mt-3 rounded-lg border border-ochre bg-ochre-tint px-4 py-3 text-sm font-semibold text-espresso" hidden>
+              Card hold is not connected yet for onsite and virtual booking. Please call or text {contact.phone} to book, or choose the San Diego office.
+            </p>
           </fieldset>
 
           <div>
@@ -106,7 +120,8 @@ const radio = 'absolute inset-0 cursor-pointer appearance-none rounded-full focu
         <div class="mt-4 border-t border-linen/15 pt-4 text-sm">
           <p class="font-semibold text-linen">Good to know</p>
           <ul class="mt-2 list-disc space-y-1.5 pl-5">
-            <li>No payment to book. You pay after the session.</li>
+            <li>Nothing charged today. Office visits pay after the session. Onsite and virtual visits save a card with Square and are charged manually after the session.</li>
+            <li>Free move or cancel until 4 hours before office or virtual visits, and until 6 PM Pacific the day before onsite visits. Late cancel or no-show fee is $25 where a card is on file.</li>
             <li>Need to move or cancel? Use the link in your confirmation email, or call or text us.</li>
             <li>You will meet Mike Prickett, at our office, your workplace, or by screen share.</li>
           </ul>
@@ -126,12 +141,26 @@ const radio = 'absolute inset-0 cursor-pointer appearance-none rounded-full focu
 <script>
   import { dayText, lengthText, post, slotPicker, timeText } from '../scripts/slots';
   import { site } from '../config/site';
+  import { booking } from '../config/booking';
 
   const form = document.getElementById('booking') as HTMLFormElement;
   const sent = document.getElementById('sent')!;
   const error = document.getElementById('error')!;
   const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
   const address = form.querySelector<HTMLElement>('[data-address]')!;
+  const cardSection = form.querySelector<HTMLElement>('[data-card-section]')!;
+  const cardOffline = form.querySelector<HTMLElement>('[data-card-offline]')!;
+  const consent = form.querySelector<HTMLInputElement>('input[name="cardConsent"]')!;
+  const postalCode = form.querySelector<HTMLInputElement>('input[name="postalCode"]')!;
+  type PaymentConfig = { enabled: boolean; environment: string; applicationId: string; locationId: string; sdkUrl: string };
+  let paymentConfig: PaymentConfig | null = null;
+  let policyVersion = booking.payment.policyVersion;
+  let squareCard: any = null;
+  let squareReady = false;
+  let squareInitStarted = false;
+  let cardHoldStarted = false;
+  const cardRequired = () => booking.payment.cardPlaces.includes(picked('place')!.value as never);
+  const amountCents = () => booking.payment.amountsCents[picker.minutes as 60 | 120];
   const offline = `Online booking isn’t available right now. Please call or text ${site.contact.phone}, or email ${site.contact.email}, and we’ll set a time.`;
   const picked = (name: string) => form.querySelector<HTMLInputElement>(`input[name="${name}"]:checked`);
   const placeText = () => picked('place')!.parentElement!.textContent!.trim();
@@ -152,11 +181,54 @@ const radio = 'absolute inset-0 cursor-pointer appearance-none rounded-full focu
     address.hidden = !onsite;
     address.querySelector('input')!.required = onsite;
     picker.setMinutes(Number(picked('minutes')!.value));
-    button.disabled = picker.value === null;
+    const needsCard = cardRequired();
+    cardSection.hidden = !needsCard;
+    consent.required = needsCard;
+    postalCode.required = needsCard;
+    cardOffline.hidden = !(needsCard && paymentConfig && !paymentConfig.enabled);
+    form.querySelector('[data-consent-amount]')!.textContent = `$${amountCents() / 100}`;
+    form.querySelector('[data-consent-cutoff]')!.textContent = onsite ? '6 PM Pacific the day before' : '4 hours before the visit';
+    button.disabled = picker.value === null || (needsCard && (!paymentConfig?.enabled || !squareReady));
+    if (needsCard && paymentConfig?.enabled && !cardHoldStarted) {
+      cardHoldStarted = true;
+      window.gtag?.('event', 'card_hold_started', { visit_location: picked('place')!.value, visit_minutes: picker.minutes });
+    }
+    if (needsCard) void initSquare();
+  }
+
+  async function initSquare() {
+    if (squareCard || squareInitStarted || !paymentConfig?.enabled) return;
+    squareInitStarted = true;
+    try {
+      if (!window.Square) {
+        await new Promise<void>((resolve, reject) => {
+          const script = document.createElement('script');
+          script.src = paymentConfig!.sdkUrl;
+          script.onload = () => resolve();
+          script.onerror = () => reject(new Error('Square failed to load'));
+          document.head.append(script);
+        });
+      }
+      const payments = window.Square!.payments(paymentConfig.applicationId, paymentConfig.locationId);
+      squareCard = await payments.card();
+      await squareCard.attach('#square-card');
+      squareReady = true;
+    } catch {
+      squareCard = null;
+      squareReady = false;
+      cardOffline.hidden = false;
+      cardOffline.textContent = `Square card hold could not load. Please call or text ${site.contact.phone} to book, or choose the San Diego office.`;
+    }
+    update();
   }
   form.addEventListener('change', update);
 
   async function load() {
+    try {
+      const configResponse = await fetch('/api/payment-config', { signal: AbortSignal.timeout(10000) });
+      const configData = await configResponse.json();
+      if (configData.ok) { paymentConfig = configData.payment; policyVersion = configData.policyVersion; }
+    } catch { paymentConfig = null; }
     try {
       const response = await fetch('/api/availability', { signal: AbortSignal.timeout(20000) });
       const data = await response.json();
@@ -179,9 +251,43 @@ const radio = 'absolute inset-0 cursor-pointer appearance-none rounded-full focu
     const start = picker.value;
     button.disabled = true;
     button.textContent = 'Holding your time…';
-    const result = await post('/api/book', { ...data, minutes: picker.minutes, start });
+    let squareToken = '';
+    if (cardRequired()) {
+      if (!paymentConfig?.enabled || !squareCard) {
+        button.textContent = 'Hold my visit';
+        update();
+        return show(`Card hold is not connected yet. Please call or text ${site.contact.phone} to book, or choose the San Diego office.`);
+      }
+      if (!consent.checked) {
+        button.textContent = 'Hold my visit';
+        update();
+        return show('Please agree to the card-hold terms.');
+      }
+      const [givenName, ...family] = data.name.trim().split(/\s+/);
+      const tokenResult = await squareCard.tokenize({
+        intent: 'STORE',
+        customerInitiated: true,
+        sellerKeyedIn: false,
+        billingContact: {
+          givenName, familyName: family.join(' ') || givenName,
+          email: data.email, phone: data.phone.replace(/\D/g, ''),
+          postalCode: data.postalCode, countryCode: 'US',
+        },
+      });
+      if (tokenResult.status !== 'OK' || !tokenResult.token) {
+        button.textContent = 'Hold my visit';
+        update();
+        return show(tokenResult.errors?.[0]?.message ?? 'Square could not read that card. Please check it and try again.');
+      }
+      squareToken = tokenResult.token;
+      window.gtag?.('event', 'card_hold_completed', { visit_location: data.place, visit_minutes: picker.minutes });
+    }
+    const result = await post('/api/book', {
+      ...data, minutes: picker.minutes, start,
+      squareToken, cardConsent: consent.checked, policyVersion,
+    });
     button.textContent = 'Hold my visit';
-    button.disabled = false;
+    update();
     if (result.ok) {
       window.gtag?.('event', 'generate_lead', { service_requested: data.need, visit_location: data.place, visit_minutes: picker.minutes });
       sent.querySelector('[data-when]')!.textContent = `${dayText(start)} at ${timeText(start)}`;

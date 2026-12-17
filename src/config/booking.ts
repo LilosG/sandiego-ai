@@ -27,4 +27,32 @@ export const booking = {
     { key: 'onsite', label: 'Onsite at my workplace' },
     { key: 'virtual', label: 'Virtual' },
   ],
+  /**
+   * Card hold policy. The Worker is authoritative and can override the Square
+   * environment, application ID, and location ID with environment variables.
+   * Application and location IDs are public identifiers, not secrets.
+   */
+  payment: {
+    policyVersion: '2026-12-17-v1',
+    cardPlaces: ['onsite', 'virtual'],
+    amountsCents: { 60: 5000, 120: 9000 },
+    noShowFeeCents: 2500,
+    freeCancelHours: 4,
+    /** Onsite visits can be moved or cancelled free until this Pacific hour the day before. */
+    onsiteCancelHour: 18,
+    square: {
+      environment: 'production',
+      production: {
+        applicationId: 'sq0idp-98G-BklNvN_rz3gAcmmCww',
+        locationId: 'LJZJ0RM479VNK',
+        sdkUrl: 'https://web.squarecdn.com/v1/square.js',
+      },
+      sandbox: {
+        applicationId: 'sandbox-sq0idb-2WVJO1iJpfAaShBfKjjtUA',
+        /** Set SQUARE_LOCATION_ID in the Worker environment for sandbox testing. */
+        locationId: '',
+        sdkUrl: 'https://sandbox.web.squarecdn.com/v1/square.js',
+      },
+    },
+  },
 };

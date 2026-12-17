@@ -31,7 +31,7 @@ const image = new URL('/og.png', site.url).href;
 const trail = crumbs && [{ label: 'Home', href: '/' }, ...crumbs];
 const jsonLd = pageGraph({ title, description, canonical, image, service, faqs, crumbs: trail, article, about });
 const tel = site.contact.phone.replace(/[^\d+]/g, '');
-const showContactBar = !['/book', '/booking'].includes(path);
+const showContactBar = !['/book', '/booking', '/admin-booking'].includes(path);
 ---
 <!doctype html>
 <html lang="en">

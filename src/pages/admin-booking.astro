@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site } from '../config/site';
+---
+<Layout title="Booking payment admin | San Diego AI" description="Private San Diego AI booking payment admin." noindex tracking={false}>
+  <div class="wrap py-14 md:py-20">
+    <div id="admin" class="mx-auto max-w-2xl">
+      <p class="eyebrow">Private</p>
+      <h1>Booking payment admin</h1>
+      <p data-status class="lede" role="status">Loading booking…</p>
+      <div data-card class="card mt-8" hidden>
+        <dl data-rows class="grid gap-3 text-sm"></dl>
+        <div class="mt-6 grid gap-3">
+          <button type="button" data-action="charge_session" class="btn btn-primary">Charge booked amount</button>
+          <label class="text-sm font-bold text-espresso">Adjusted amount in dollars
+            <input data-adjusted class="field" type="number" min="1" max="1000" step="0.01" inputmode="decimal" placeholder="75.00" />
+          </label>
+          <button type="button" data-action="charge_adjusted" class="btn btn-secondary">Charge adjusted amount</button>
+          <button type="button" data-action="charge_no_show" class="btn btn-secondary">Charge $25 no-show / late-cancel fee</button>
+          <button type="button" data-action="no_charge" class="btn btn-secondary">Mark no charge under guarantee</button>
+        </div>
+        <p class="mt-4 text-sm">Session charges unlock at the visit start time. Adjusted charges should only be used for an amount the customer approved. Each action asks for confirmation and cannot double-charge a resolved session or fee.</p>
+      </div>
+      <p data-error class="mt-5 rounded-lg border border-ochre bg-ochre-tint px-4 py-3 text-sm font-semibold text-espresso" role="alert" hidden></p>
+      <p class="mt-8 text-sm">Questions? Call or text {site.contact.phone}.</p>
+    </div>
+  </div>
+</Layout>
+
+<script>
+  import { dayText, lengthText, post, timeText } from '../scripts/slots';
+
+  type Booking = {
+    status: string; start: number; minutes: number; need: string; where: string; place: string;
+    name: string; email: string; phone: string; notes: string;
+    card: { brand: string; last4: string; disabled: boolean } | null;
+    bookedAmountCents: number; paymentStatus: string; paymentId: string; paymentAmountCents: number;
+    noShowStatus: string; noShowPaymentId: string; noShowAmountCents: number; lateFeeCents: number;
+    cutoff: number; policyVersion: string; consentAt: number; note: string;
+  };
+  const root = document.getElementById('admin')!;
+  const $ = (name: string) => root.querySelector<HTMLElement>(`[data-${name}]`)!;
+  const token = location.hash.slice(1);
+  const money = (cents: number) => `$${(cents / 100).toFixed(2)}`;
+  let booking: Booking | null = null;
+
+  function draw(next: Booking, message?: string) {
+    booking = next;
+    $('status').textContent = message ?? `${next.name} · ${dayText(next.start)} at ${timeText(next.start)}`;
+    $('card').hidden = false;
+    const rows: [string, string][] = [
+      ['Status', next.status],
+      ['When', `${dayText(next.start)} at ${timeText(next.start)} Pacific · ${lengthText(next.minutes)}`],
+      ['Where', `${next.where} · ${next.place}`],
+      ['For', next.need],
+      ['Customer', `${next.name} · ${next.email} · ${next.phone}`],
+      ...(next.notes ? [['Notes', next.notes] as [string, string]] : []),
+      ['Card', next.card ? `${next.card.brand || 'Card'} ending ${next.card.last4}${next.card.disabled ? ' · disabled' : ''}` : 'No card on file'],
+      ['Booked amount', money(next.bookedAmountCents)],
+      ['Session payment', `${next.paymentStatus}${next.paymentId ? ` · ${next.paymentId}` : ''}${next.paymentAmountCents ? ` · ${money(next.paymentAmountCents)}` : ''}`],
+      ['No-show fee', `${next.noShowStatus}${next.noShowPaymentId ? ` · ${next.noShowPaymentId}` : ''}`],
+      ['Free-cancel cutoff', `${dayText(next.cutoff)} at ${timeText(next.cutoff)} Pacific`],
+      ['Policy', `${next.policyVersion} · consent ${next.consentAt ? new Date(next.consentAt).toLocaleString() : 'none'}`],
+      ...(next.note ? [['Payment note', next.note] as [string, string]] : []),
+    ];
+    $('rows').replaceChildren(...rows.map(([k, v]) => {
+      const wrap = document.createElement('div');
+      wrap.className = 'grid grid-cols-[9rem_1fr] gap-3 border-t border-espresso/10 pt-3';
+      const dt = document.createElement('dt'); dt.className = 'font-bold text-espresso'; dt.textContent = k;
+      const dd = document.createElement('dd'); dd.className = 'break-words'; dd.textContent = v;
+      wrap.append(dt, dd);
+      return wrap;
+    }));
+    root.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((button) => {
+      const action = button.dataset.action;
+      button.disabled =
+        (action === 'charge_session' || action === 'charge_adjusted') && ['charged', 'no_charge', 'charging'].includes(next.paymentStatus) ||
+        action === 'charge_no_show' && (next.noShowStatus === 'charged' || next.paymentStatus === 'charged') ||
+        action === 'no_charge' && ['charged', 'no_charge', 'charging'].includes(next.paymentStatus);
+    });
+  }
+
+  async function act(action: string, amountCents?: number) {
+    $('error').hidden = true;
+    root.querySelectorAll('button').forEach((b) => { b.disabled = true; });
+    const result = await post('/api/admin-booking', { token, action, amountCents });
+    if (result.ok) draw(result.booking, result.message);
+    else {
+      $('error').textContent = result.message ?? 'That admin action failed.';
+      $('error').hidden = false;
+      if (booking) draw(booking);
+    }
+    return result;
+  }
+
+  root.querySelectorAll<HTMLButtonElement>('[data-action]').forEach((button) => {
+    button.addEventListener('click', async () => {
+      const action = button.dataset.action!;
+      let amountCents: number | undefined;
+      let label = button.textContent!.trim();
+      if (action === 'charge_session') label = `Charge ${money(booking!.bookedAmountCents)}`;
+      if (action === 'charge_adjusted') {
+        const value = Number(root.querySelector<HTMLInputElement>('[data-adjusted]')!.value);
+        if (!Number.isFinite(value) || value < 1 || value > 1000) {
+          $('error').textContent = 'Enter an adjusted amount between $1 and $1,000.';
+          $('error').hidden = false;
+          return;
+        }
+        amountCents = Math.round(value * 100);
+        label = `Charge adjusted ${money(amountCents)}`;
+      }
+      if (!confirm(`${label} for ${booking!.name}?`)) return;
+      await act(action, amountCents);
+    });
+  });
+
+  (async () => {
+    if (!token) { $('status').textContent = 'Use the private admin link from the owner booking email.'; return; }
+    const result = await post('/api/admin-booking', { token, action: 'view' });
+    if (result.ok) draw(result.booking);
+    else $('status').textContent = result.message ?? 'We could not open that booking.';
+  })();
+</script>

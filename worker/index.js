@@ -14,12 +14,15 @@ function parseHold(data) {
     need: clean(data.need, 20), place: clean(data.place, 20), minutes: Number(data.minutes), start: Number(data.start),
     name: clean(data.name, 120).replace(/\s+/g, ' '), email: clean(data.email, 160).toLowerCase(), phone: clean(data.phone, 40),
     address: clean(data.address, 240), notes: clean(data.notes, 2000),
+    squareToken: clean(data.squareToken, 16384), postalCode: clean(data.postalCode, 12),
+    cardConsent: data.cardConsent === true, policyVersion: clean(data.policyVersion, 40),
   };
   if (!hasKey(rules.needs, input.need)) return 'Please choose what you need.';
   if (!hasKey(rules.locations, input.place)) return 'Please choose where to meet.';
   if (!rules.durations.includes(input.minutes) || !Number.isInteger(input.start)) return 'Please choose a time.';
   if (!input.name) return 'Please add your name.';
   if (!/^[^\s@<>,;:"()[\]\\]+@[^\s@<>,;:"()[\]\\]+\.[^\s@<>,;:"()[\]\\]{2,}$/.test(input.email)) return 'Please add a valid email address.';
+  if (input.phone.replace(/\D/g, '').length < 7) return 'Please add a phone number we can call or text.';
   if (input.place === 'onsite' && !input.address) return 'Please add the address we should come to.';
   return input;
 }
@@ -30,7 +33,8 @@ export default {
     const scheduler = env.SCHEDULER.getByName('main');
     try {
       if (url.pathname === '/api/availability' && request.method === 'GET') return reply(await scheduler.availability());
-      if (!['/api/book', '/api/visit'].includes(url.pathname)) return reply(bad('Not found.', 404));
+      if (url.pathname === '/api/payment-config' && request.method === 'GET') return reply(scheduler.paymentConfig());
+      if (!['/api/book', '/api/visit', '/api/admin-booking'].includes(url.pathname)) return reply(bad('Not found.', 404));
       if (request.method !== 'POST') return new Response('Method not allowed', { status: 405, headers: { Allow: 'POST' } });
       const origin = request.headers.get('Origin');
       if (origin && origin !== url.origin) return reply(bad('Request rejected.', 403));
@@ -45,6 +49,10 @@ export default {
       }
 
       if (!isToken(data.token)) return reply(bad('That link is incomplete. Please open it from your email again.', 404));
+      if (url.pathname === '/api/admin-booking') {
+        if (data.action === 'view') return reply(await scheduler.adminView(data.token));
+        return reply(await scheduler.adminAction(data.token, clean(data.action, 40), Number(data.amountCents)));
+      }
       switch (data.action) {
         case 'view': return reply(await scheduler.view(data.token));
         case 'confirm': return reply(await scheduler.confirm(data.token));
@@ -55,7 +63,7 @@ export default {
       }
     } catch (error) {
       console.error('Booking error:', error.message);
-      return reply({ status: 502, body: { ok: false, code: 'offline', message: `We couldn’t reach the calendar. Please call or text ${site.contact.phone}.` } });
+      return reply({ status: 502, body: { ok: false, code: 'offline', message: `We couldn’t complete that booking step. Please call or text ${site.contact.phone}.` } });
     }
   },
 };
