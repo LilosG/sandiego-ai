@@ -1,0 +1,57 @@
+---
+import Layout from '../layouts/Layout.astro';
+import RelatedHelp from '../components/RelatedHelp.astro';
+import CTASection from '../components/CTASection.astro';
+import { site } from '../config/site';
+const { owner, contact, guarantee } = site;
+const principles = [
+  ['In person when it helps', 'We’d rather look at your screen with you than trade support tickets about it.'],
+  ['Your accounts, your keys', 'You type your own passwords, and everything is built in accounts you own.'],
+  ['A person approves', 'Estimates, invoices, and replies stay as drafts until someone says yes.'],
+  ['Start with what you have', 'We work with the AI tools you already use before suggesting anything new.'],
+];
+---
+<Layout about title="About Mike Prickett & San Diego AI" description="San Diego AI is run by Mike Prickett in San Diego. See who’s behind it, how we work with local businesses, and how our AI guides are researched." crumbs={[{ label: 'About', href: '/about' }]}>
+  <section class="section">
+    <div class:list={['wrap grid items-center gap-10', owner.photo && 'lg:grid-cols-[1.5fr_1fr]']}>
+      <div>
+        <p class="eyebrow">About</p>
+        <h1 class="max-w-3xl">{owner.name} runs San Diego AI.</h1>
+        <p class="lede">San Diego AI is a local service for people who want AI to do something useful this week, with someone beside them while it gets set up.</p>
+        {owner.bio && <p class="mt-4 max-w-2xl leading-relaxed">{owner.bio}</p>}
+        <p class="mt-4 max-w-2xl leading-relaxed">We <a class="link" href="/fix">repair AI tools</a> that stopped working, <a class="link" href="/improve">improve setups</a> that give generic answers, and build <a class="link" href="/automate">automations</a> for work you’re tired of retyping. If you need a plan first, start with <a class="link" href="/ai-consulting">AI consulting</a>.</p>
+      </div>
+      {owner.photo && <img src={owner.photo} alt={`${owner.name}, San Diego AI`} class="w-full rounded-2xl object-cover" />}
+    </div>
+  </section>
+
+  <section class="section border-y border-espresso/12 bg-stone">
+    <div class="wrap">
+      <h2>How we work with San Diego businesses</h2>
+      <ul class="mt-8 grid gap-4 sm:grid-cols-2">
+        {principles.map(([title, text]) => <li class="card"><h3>{title}</h3><p class="mt-2 text-sm leading-relaxed">{text}</p></li>)}
+      </ul>
+      <p class="mt-8 max-w-3xl leading-relaxed"><strong class="text-espresso">{guarantee.name}.</strong> {guarantee.fix}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid gap-10 lg:grid-cols-2">
+      <div>
+        <h2>How our AI guides are made</h2>
+        <p class="mt-4 leading-relaxed">Our <a class="link" href="/guides">guides</a> answer questions owners ask before they spend money. Prices, laws, and product details are checked against the source and linked where we can. Each guide shows the date it was last updated.</p>
+        <p class="mt-4 leading-relaxed">When a guide mentions our own service or a competitor, we say so. If you spot a mistake, email <a class="link break-words" href={`mailto:${contact.email}`}>{contact.email}</a> and we’ll fix it.</p>
+      </div>
+      <div>
+        <h2>Where to find us</h2>
+        <address class="mt-4 leading-relaxed not-italic">
+          {site.name}<br />{contact.streetAddress}<br />{contact.locality}, {contact.region} {contact.postalCode}<br />
+          <a class="link" href={`tel:${contact.phone.replace(/[^\d+]/g, '')}`}>{contact.phone}</a>
+        </address>
+        <p class="mt-4 leading-relaxed">{site.hours}. We also offer <a class="link" href="/onsite">onsite AI help</a> anywhere in San Diego County.</p>
+      </div>
+    </div>
+  </section>
+  <RelatedHelp title="Where most people start" refs={['ai-consulting', 'ai-lessons', 'fix']} />
+  <CTASection title="Want to meet first? The first visit is free." />
+</Layout>

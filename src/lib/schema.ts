@@ -14,11 +14,13 @@ interface PageInput {
   faqs?: readonly FaqItem[];
   crumbs?: readonly Crumb[];
   article?: ArticleMeta;
+  about?: boolean;
 }
 
 const businessId = `${site.url}/#business`;
+const ownerId = `${site.url}/about#owner`;
 const websiteId = `${site.url}/#website`;
-const { contact, offer } = site;
+const { contact, offer, owner } = site;
 
 const business = (image: string) => ({
   '@type': 'ProfessionalService',
@@ -44,7 +46,18 @@ const business = (image: string) => ({
     ...site.areas.map((a) => ({ '@type': 'Place', name: `${a.name}, San Diego County, CA` })),
   ],
   priceRange: `$${offer.sideBySide}–$${offer.doneForYou} per hour`,
+  employee: { '@id': ownerId },
+  ...(site.profiles.length > 0 && { sameAs: site.profiles }),
 });
+
+const person = {
+  '@type': 'Person',
+  '@id': ownerId,
+  name: owner.name,
+  url: `${site.url}/about`,
+  worksFor: { '@id': businessId },
+  ...(owner.photo ? { image: new URL(owner.photo, site.url).href } : {}),
+};
 
 const offers = [
   ...([['Side-by-side help', offer.sideBySide], ['Done-for-you implementation', offer.doneForYou]] as const).map(
@@ -62,13 +75,14 @@ const offers = [
 ];
 
 export function pageGraph(page: PageInput): string {
-  const { canonical, title, description, image, service, faqs, crumbs, article } = page;
+  const { canonical, title, description, image, service, faqs, crumbs, article, about } = page;
   const pageId = `${canonical}#webpage`;
   const graph: Record<string, unknown>[] = [
     business(image),
+    person,
     { '@type': 'WebSite', '@id': websiteId, url: `${site.url}/`, name: site.name, inLanguage: 'en-US', publisher: { '@id': businessId } },
     {
-      '@type': 'WebPage',
+      '@type': about ? 'AboutPage' : 'WebPage',
       '@id': pageId,
       url: canonical,
       name: title,
@@ -76,6 +90,7 @@ export function pageGraph(page: PageInput): string {
       inLanguage: 'en-US',
       isPartOf: { '@id': websiteId },
       about: { '@id': businessId },
+      ...(about && { mainEntity: { '@id': ownerId } }),
       ...(crumbs && { breadcrumb: { '@id': `${canonical}#breadcrumb` } }),
     },
   ];
@@ -110,7 +125,7 @@ export function pageGraph(page: PageInput): string {
       image,
       datePublished: article.published.toISOString(),
       dateModified: article.updated.toISOString(),
-      author: { '@id': businessId },
+      author: { '@id': ownerId },
       publisher: { '@id': businessId },
       mainEntityOfPage: { '@id': pageId },
     });

@@ -24,6 +24,18 @@ export const site = {
 
   hours: 'By appointment',
 
+  /** The person behind the business. Blank fields are hidden. */
+  owner: {
+    name: 'Mike Prickett',
+    /** Path to a photo in public/, such as '/mike-prickett.jpg'. */
+    photo: '',
+    /** Two or three sentences of background, in Mike's words. */
+    bio: '',
+  },
+
+  /** Public profile links (Google Business Profile, LinkedIn). Added to schema as sameAs. */
+  profiles: [] as string[],
+
   offer: {
     firstVisit: 'First visit free',
     sideBySide: 50,

@@ -18,14 +18,16 @@ interface Props {
   /** Trail after Home. The last item is the current page. */
   crumbs?: readonly Crumb[];
   article?: ArticleMeta;
+  /** Marks the About page in schema. */
+  about?: boolean;
   noindex?: boolean;
 }
-const { title, description, service, faqs, crumbs, article, noindex = false } = Astro.props;
+const { title, description, service, faqs, crumbs, article, about, noindex = false } = Astro.props;
 const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '') || '/';
 const canonical = new URL(path, site.url).href;
 const image = new URL('/og.png', site.url).href;
 const trail = crumbs && [{ label: 'Home', href: '/' }, ...crumbs];
-const jsonLd = pageGraph({ title, description, canonical, image, service, faqs, crumbs: trail, article });
+const jsonLd = pageGraph({ title, description, canonical, image, service, faqs, crumbs: trail, article, about });
 ---
 <!doctype html>
 <html lang="en">

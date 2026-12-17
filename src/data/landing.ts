@@ -222,7 +222,7 @@ export const landingPages: LandingPage[] = [
         'If two or more people use ChatGPT for company work, the shared workspace is usually the right home for it. We check your settings before moving anything.',
       ],
       points: [
-        'We don’t sell ChatGPT or earn a commission on your plan',
+        'Works with the account you already have',
         'You type your own passwords and approve each connection',
         'We are independent and not affiliated with OpenAI',
       ],
@@ -885,7 +885,7 @@ export const landingPages: LandingPage[] = [
         'Zapier is the easiest to hand to staff and connects to a very wide range of apps. Make shows the whole flow on one canvas, which helps when a process branches. n8n gives the most control and can run on your own server, and it expects more technical comfort.',
         'If what you have works, we’ll usually leave it there. Moving platforms costs hours and only pays off when price or limits are really hurting.',
       ],
-      points: ['No commission from any platform', 'Built in your account, never ours', 'Independent of Zapier, Make, and n8n'],
+      points: ['We work with the platform you already use', 'Built in your account, never ours', 'Independent of Zapier, Make, and n8n'],
     },
     fit: 'Need something new built? Start with [AI automation for San Diego businesses](/automate). If the problem is inside ChatGPT or Claude instead, see [MCP and AI connector help](/mcp-connector-help). Trying it yourself first? Read [why your Zap isn’t working](/guides/zapier-not-working).',
     rates: { heading: 'Zapier, Make, and n8n help pricing', side: 'We find and fix it together, so you can do the next one.', done: 'We repair or build it for you.' },

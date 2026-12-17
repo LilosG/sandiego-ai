@@ -6,7 +6,7 @@ import { landingPages } from '../data/landing';
 export const GET: APIRoute = async () => {
   const guides = await getCollection('guides');
   const pages: { path: string; lastmod?: Date }[] = [
-    ...new Set(['/', ...site.nav.map((l) => l.href), ...landingPages.map((p) => `/${p.slug}`), site.booking.href, '/privacy']),
+    ...new Set(['/', ...site.nav.map((l) => l.href), ...landingPages.map((p) => `/${p.slug}`), site.booking.href, '/about', '/privacy']),
   ].map((path) => ({ path }));
   // Only guides carry a real revision date, so only guides report lastmod.
   pages.push(...guides.map((g) => ({ path: `/guides/${g.id}`, lastmod: g.data.updated })));

@@ -30,6 +30,7 @@ ${link('Improve an AI setup', '/improve')}
 ${link('Automate daily work', '/automate')}
 ${link('Onsite, office, and virtual visits', '/onsite')}
 ${link('AI consulting and ongoing care', '/ai-consulting', care.summary)}
+${link(`About ${site.owner.name} and ${site.name}`, '/about')}
 ${link('Book a visit', site.booking.href)}
 
 ## Services, tools, and industries
