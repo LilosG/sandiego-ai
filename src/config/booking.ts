@@ -5,13 +5,15 @@ export const booking = {
   days: [1, 2, 3, 4, 5, 6],
   /** Local hours. A visit must end by closeHour. */
   openHour: 9,
-  closeHour: 17,
+  closeHour: 18,
+  /** Closed every year, as month-day. One-off days off go on Google Calendar as all-day Busy events. */
+  closedDates: ['12-25'],
   /** Visit lengths in minutes. Visits start on the hour. */
   durations: [60, 120],
   /** Clear time kept before and after every booked visit. */
   gapMinutes: 60,
   noticeHours: 4,
-  daysAhead: 14,
+  daysAhead: 60,
   /** How long a time is held while we wait for the emailed confirmation. */
   holdMinutes: 60,
   needs: [

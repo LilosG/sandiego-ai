@@ -4,8 +4,16 @@ type Slots = Record<string, number[]>;
 const timeZone = booking.timeZone;
 const format = (options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone, ...options });
 const longDay = format({ weekday: 'long', month: 'long', day: 'numeric' });
-const shortDay = format({ weekday: 'short', month: 'short', day: 'numeric' });
+const weekday = format({ weekday: 'short' });
+const monthDay = format({ month: 'short', day: 'numeric' });
 const clock = format({ hour: 'numeric', minute: '2-digit' });
+
+/** Monday of the week a time falls in, as a day number. Used only to group days into weeks. */
+const weekOf = (ms: number) => {
+  const [month, day, year] = format({ year: 'numeric', month: 'numeric', day: 'numeric' }).format(ms).split('/').map(Number);
+  const dayNumber = Date.UTC(year, month - 1, day) / 86_400_000;
+  return dayNumber - ((dayNumber + 3) % 7);
+};
 
 export const dayText = (ms: number) => longDay.format(ms);
 export const timeText = (ms: number) => clock.format(ms);
@@ -26,12 +34,14 @@ export function slotPicker(root: HTMLElement, detail: (minutes: number) => strin
   let slots: Slots = {};
   let minutes: number = booking.durations[0];
   let chosen: number | null = null;
+  /** The week on show. Null follows the chosen time. */
+  let week: number | null = null;
   const list = () => slots[minutes] ?? [];
 
-  const choice = (text: string, on: boolean, pick: () => void) => {
+  const choice = (lines: string[], on: boolean, pick: () => void) => {
     const button = document.createElement('button');
     button.type = 'button';
-    button.textContent = text;
+    button.append(...lines.map((line) => Object.assign(document.createElement('span'), { textContent: line, className: 'block' })));
     button.className = 'min-h-11 cursor-pointer rounded-lg border border-espresso/30 bg-card px-3 py-2 text-sm font-semibold text-espresso transition-colors hover:border-espresso aria-pressed:border-espresso aria-pressed:bg-espresso aria-pressed:text-linen';
     button.setAttribute('aria-pressed', String(on));
     button.addEventListener('click', pick);
@@ -59,8 +69,20 @@ export function slotPicker(root: HTMLElement, detail: (minutes: number) => strin
       // Buttons are redrawn, so return focus to the one that was pressed.
       ($(group).children[index] as HTMLElement | undefined)?.focus();
     };
-    $('days').replaceChildren(...[...days.values()].map((starts) => choice(shortDay.format(starts[0]), starts.includes(current), () => select(starts[0], 'days'))));
-    $('times').replaceChildren(...(days.get(dayText(current)) ?? []).map((start) => choice(timeText(start), start === current, () => select(start, 'times'))));
+    const weeks = [...new Set(open.map(weekOf))];
+    if (week === null || !weeks.includes(week)) week = weekOf(current);
+    const index = weeks.indexOf(week);
+    const shown = [...days.values()].filter((starts) => weekOf(starts[0]) === week);
+    $('week').textContent = shown.length > 1 ? `${monthDay.format(shown[0][0])} – ${monthDay.format(shown.at(-1)![0])}` : monthDay.format(shown[0][0]);
+    const step = (name: string, target: number | undefined) => {
+      const button = $(name) as HTMLButtonElement;
+      button.disabled = target === undefined;
+      button.onclick = () => { week = target!; draw(); };
+    };
+    step('earlier', weeks[index - 1]);
+    step('later', weeks[index + 1]);
+    $('days').replaceChildren(...shown.map((starts) => choice([weekday.format(starts[0]), monthDay.format(starts[0])], starts.includes(current), () => select(starts[0], 'days'))));
+    $('times').replaceChildren(...(days.get(dayText(current)) ?? []).map((start) => choice([timeText(start)], start === current, () => select(start, 'times'))));
   }
 
   $('toggle').addEventListener('click', () => {
@@ -74,7 +96,7 @@ export function slotPicker(root: HTMLElement, detail: (minutes: number) => strin
     get value() { return chosen; },
     get minutes() { return minutes; },
     setSlots(next: Slots) { slots = next; draw(); },
-    setMinutes(next: number) { minutes = next; if (Object.keys(slots).length) draw(); },
+    setMinutes(next: number) { if (next !== minutes) week = null; minutes = next; if (Object.keys(slots).length) draw(); },
     /** Shown instead of the picker when there is nothing to offer. */
     setEmptyText(text: string) { $('none').textContent = text; },
     unavailable(text: string) { slots = {}; chosen = null; $('none').textContent = text; $('loading').hidden = true; $('ready').hidden = true; $('none').hidden = false; },

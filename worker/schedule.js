@@ -21,13 +21,13 @@ export function localToUtc(year, month, day, hour, timeZone) {
 
 /** Every start time the rules allow, before looking at the calendar. */
 export function candidateStarts(now, minutes, rules) {
-  const { timeZone, days, openHour, closeHour, noticeHours, daysAhead } = rules;
+  const { timeZone, days, closedDates, openHour, closeHour, noticeHours, daysAhead } = rules;
   const earliest = now + noticeHours * 60 * MINUTE;
   const today = parts(now, timeZone);
   const starts = [];
   for (let i = 0; i <= daysAhead; i++) {
     const date = new Date(Date.UTC(today.year, today.month - 1, today.day + i));
-    if (!days.includes(date.getUTCDay())) continue;
+    if (!days.includes(date.getUTCDay()) || closedDates.includes(date.toISOString().slice(5, 10))) continue;
     for (let hour = openHour; hour + minutes / 60 <= closeHour; hour++) {
       const start = localToUtc(date.getUTCFullYear(), date.getUTCMonth() + 1, date.getUTCDate(), hour, timeZone);
       if (start >= earliest) starts.push(start);

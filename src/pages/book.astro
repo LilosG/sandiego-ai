@@ -127,7 +127,7 @@ const radio = 'absolute inset-0 cursor-pointer appearance-none rounded-full focu
   const placeText = () => picked('place')!.parentElement!.textContent!.trim();
 
   const picker = slotPicker(form.querySelector('[data-picker]')!, (minutes) => `${lengthText(minutes)} · ${placeText()}`);
-  picker.setEmptyText(`Nothing is open for that length in the next two weeks. Try 1 hour, or call or text ${site.contact.phone}.`);
+  picker.setEmptyText(`Nothing is open for that length right now. Try 1 hour, or call or text ${site.contact.phone}.`);
 
   // Preselect from links such as /book?service=fix&location=onsite
   const params = new URLSearchParams(location.search);

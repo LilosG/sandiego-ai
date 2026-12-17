@@ -47,7 +47,7 @@ const tel = contact.phone.replace(/[^\d+]/g, '');
   let visit: Visit | null = null;
   let cancelling = false;
   const picker = slotPicker(root.querySelector('[data-picker]')!, () => (visit ? `${lengthText(visit.minutes)} · ${visit.where}` : ''));
-  picker.setEmptyText(`Nothing else is open in the next two weeks. Call or text ${site.contact.phone}.`);
+  picker.setEmptyText(`Nothing else is open right now. Call or text ${site.contact.phone}.`);
 
   const words = {
     held: ['Confirm your visit', 'One click and you’re on the calendar.'],
