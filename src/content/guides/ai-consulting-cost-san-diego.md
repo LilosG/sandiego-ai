@@ -68,4 +68,4 @@ Training usually costs less than building, and it leaves your own people able to
 
 Pick the one task that annoys you every week. Spend an hour or two getting AI to do a decent first draft of it, on your own computer, with someone who knows the tool. If it helps, do the next task. If it doesn't, you have learned that cheaply.
 
-That is how our [AI consulting in San Diego](/ai-consulting) works: a free first visit, then hourly, paid after the session.
+That is how our [AI consulting in San Diego](/ai-consulting) works: hourly, paid after the session.

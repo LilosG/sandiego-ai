@@ -33,7 +33,7 @@ Search for AI companies in San Diego and you'll find defense contractors, resear
 
 ## 1. San Diego AI (that's us)
 
-We sit beside you, at our Columbia Street office or your workplace, and fix, set up, or automate the AI tools you use. The first visit is free. After that it's $50 an hour when you do the work with us, or $150 an hour when we do it.
+We sit beside you, at our Columbia Street office or your workplace, and fix, set up, or automate the AI tools you use. It's $50 an hour when you do the work with us, or $150 an hour when we do it.
 
 **Good fit:** owners and small teams who want something working by the end of the visit.
 **Not a fit:** large software builds or enterprise programs.
@@ -81,6 +81,6 @@ Cadre AI is a strategy and implementation firm [founded in San Diego](https://co
 3. **Ask what you keep.** Accounts, workflows, and documents should belong to you.
 4. **Start small.** One paid session or one workflow tells you more than three sales calls.
 
-For typical figures, read [what AI consulting costs in San Diego](/guides/ai-consulting-cost-san-diego). If hourly, hands-on help sounds right, see our [AI consulting page](/ai-consulting) or [book a free first visit](/book).
+For typical figures, read [what AI consulting costs in San Diego](/guides/ai-consulting-cost-san-diego). If hourly, hands-on help sounds right, see our [AI consulting page](/ai-consulting) or [book a visit](/book).
 
 Run one of these companies and see something out of date? Email hello@sandiego-ai.com and we'll correct it.

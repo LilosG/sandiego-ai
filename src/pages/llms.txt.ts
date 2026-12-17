@@ -13,7 +13,6 @@ export const GET: APIRoute = async () => {
 
 ## Rates
 
-- First visit: free
 - Side-by-side help: $${offer.sideBySide} an hour, or ${offer.sideBySideBundle.hours} hours for $${offer.sideBySideBundle.price}
 - Done-for-you setup and builds: $${offer.doneForYou} an hour
 - ${offer.blockTerms} ${offer.payTerms}. ${offer.splitRule}

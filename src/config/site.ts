@@ -39,7 +39,6 @@ export const site = {
   profiles: [] as string[],
 
   offer: {
-    firstVisit: 'First visit free',
     sideBySide: 50,
     /** Side-by-side only. */
     sideBySideBundle: { hours: 2, price: 90 },
@@ -50,7 +49,7 @@ export const site = {
     splitRule: 'Splitting a 2-hour block across two sessions? The block is pre-paid.',
   },
 
-  utilityStrip: ['First visit free', 'In-person across San Diego', 'Pay after the session'],
+  utilityStrip: ['In-person across San Diego', 'Pay after the session', '30-Day Fix Guarantee'],
 
   guarantee: {
     name: '30-Day Fix Guarantee',

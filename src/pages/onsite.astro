@@ -9,7 +9,7 @@ import RelatedHelp from '../components/RelatedHelp.astro';
 import { site } from '../config/site';
 const { offer } = site;
 const book = '/book?location=onsite';
-const billing = `$${offer.sideBySide}/hr side-by-side (${offer.sideBySideBundle.hours} hours for $${offer.sideBySideBundle.price}) or $${offer.doneForYou}/hr done-for-you, in one-hour blocks. Paid after, except a split 2-hour block, which is pre-paid. First visit free.`;
+const billing = `$${offer.sideBySide}/hr side-by-side (${offer.sideBySideBundle.hours} hours for $${offer.sideBySideBundle.price}) or $${offer.doneForYou}/hr done-for-you, in one-hour blocks. Paid after, except a split 2-hour block, which is pre-paid.`;
 const formats = [
   { key: 'office', name: 'San Diego Office', fit: 'Individuals, owners, and small teams with a laptop.', covers: ['Setup on your own computer', 'Focused one-on-one repairs', 'Personal training'] },
   { key: 'onsite', name: 'Onsite across San Diego', fit: 'Shops, front desks, dispatch, and whole teams.', covers: ['Team machines and shared computers', 'Phones, printers, and real workflows', 'Seat-by-seat staff training'] },

@@ -12,7 +12,7 @@ const rates = [
   <div class="wrap">
     <p class="eyebrow">Pricing</p>
     <h2>AI help in San Diego, priced by the hour</h2>
-    <p class="lede">{offer.firstVisit}. {offer.payTerms}.</p>
+    <p class="lede">{offer.payTerms}.</p>
     <div class="mt-8 grid gap-4 md:grid-cols-2">
       {rates.map((r) => (
         <article class="rounded-xl border border-linen/15 bg-roast p-5 sm:p-6">
@@ -35,6 +35,6 @@ const rates = [
       <a href="/ai-consulting#care" class="btn btn-on-dark shrink-0">How care works</a>
     </div>
     <p class="mt-6 max-w-2xl text-sm"><strong class="text-linen">{guarantee.name}.</strong> {guarantee.fix} {guarantee.scope} {guarantee.session}</p>
-    <a href={site.booking.href} class="btn btn-primary mt-6">Book your free first visit <Icon name="arrow" class="size-4" /></a>
+    <a href={site.booking.href} class="btn btn-primary mt-6">Book a visit <Icon name="arrow" class="size-4" /></a>
   </div>
 </section>

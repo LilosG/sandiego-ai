@@ -2,7 +2,7 @@
 import { site } from '../config/site';
 import Icon from './Icon.astro';
 interface Props { eyebrow: string; title: string; lede: string; bookHref: string; bookLabel?: string; detailsLabel: string }
-const { eyebrow, title, lede, bookHref, bookLabel = 'Book free first visit', detailsLabel } = Astro.props;
+const { eyebrow, title, lede, bookHref, bookLabel = 'Book a visit', detailsLabel } = Astro.props;
 const { offer } = site;
 ---
 <section class="border-b border-espresso/12">
@@ -16,7 +16,7 @@ const { offer } = site;
         <a href="#details" class="btn btn-secondary">{detailsLabel}</a>
       </div>
       <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-espresso/12 pt-4 text-sm">
-        {[['Free', '1st visit'], [`$${offer.sideBySide}/hr`, 'side-by-side'], [`$${offer.sideBySideBundle.price}`, `for ${offer.sideBySideBundle.hours} hours side-by-side`], [`$${offer.doneForYou}/hr`, 'done-for-you']].map(([big, small]) => (
+        {[['Pay after', 'the session'], [`$${offer.sideBySide}/hr`, 'side-by-side'], [`$${offer.sideBySideBundle.price}`, `for ${offer.sideBySideBundle.hours} hours side-by-side`], [`$${offer.doneForYou}/hr`, 'done-for-you']].map(([big, small]) => (
           <li><strong class="font-bold tabular-nums text-espresso">{big}</strong> {small}</li>
         ))}
       </ul>

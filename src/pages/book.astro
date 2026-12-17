@@ -23,9 +23,9 @@ const next = [
 const pill = 'relative flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-espresso/30 px-4 py-2 text-sm font-semibold text-espresso transition-colors hover:border-espresso has-checked:border-espresso has-checked:bg-espresso has-checked:text-linen has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-denim';
 const radio = 'absolute inset-0 cursor-pointer appearance-none rounded-full focus-visible:outline-none';
 ---
-<Layout title="Book In-Person AI Help in San Diego | San Diego AI" crumbs={[{ label: 'Book a visit', href: '/book' }]} description="Book a free first visit with San Diego AI: at our office, onsite at your workplace, or a virtual quick fix. No payment up front.">
+<Layout title="Book In-Person AI Help in San Diego | San Diego AI" crumbs={[{ label: 'Book a visit', href: '/book' }]} description="Book a visit with San Diego AI: at our office, onsite at your workplace, or a virtual quick fix. No payment up front.">
   <div class="wrap py-14 md:py-20">
-    <p class="eyebrow">{offer.firstVisit}</p>
+    <p class="eyebrow">Book a visit</p>
     <h1>Book AI help in San Diego</h1>
     <p class="lede">Choose a time, then confirm it from your inbox. No payment now.</p>
 
@@ -90,8 +90,8 @@ const radio = 'absolute inset-0 cursor-pointer appearance-none rounded-full focu
             </li>
           ))}
         </ol>
-        <dl class="mt-2 grid grid-cols-3 overflow-hidden rounded-lg border border-linen/15 bg-roast text-center">
-          {[['First visit', 'Free'], ['Side by side', `$${offer.sideBySide}/hr`], ['Done for you', `$${offer.doneForYou}/hr`]].map(([k, v]) => (
+        <dl class="mt-2 grid grid-cols-2 overflow-hidden rounded-lg border border-linen/15 bg-roast text-center">
+          {[['Side by side', `$${offer.sideBySide}/hr`], ['Done for you', `$${offer.doneForYou}/hr`]].map(([k, v]) => (
             <div class="border-r border-linen/15 px-2 py-3 last:border-r-0"><dt class="text-xs">{k}</dt><dd class="mt-1 font-semibold tabular-nums text-linen">{v}</dd></div>
           ))}
         </dl>

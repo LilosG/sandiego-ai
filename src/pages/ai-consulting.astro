@@ -11,7 +11,7 @@ import { site } from '../config/site';
 const book = '/book?service=care';
 const rows = [
   ['First deliverable', 'A strategy deck', 'A working fix or workflow'],
-  ['How it starts', 'Proposal and deposit', 'A free first visit'],
+  ['How it starts', 'Proposal and deposit', 'Book a time online'],
   ['Cost to find out', 'Can run $15k or more', 'Hourly, paid after each session'],
   ['Who builds it', 'Your team, later', 'Us, beside your team'],
   ['Where it happens', 'Slides and calls', 'Your workplace or our office'],
@@ -37,11 +37,11 @@ const faqs = [
   { q: 'We’re a medical or legal office. Can you help?', a: 'Yes, with care. See our pages for [medical and dental offices](/ai-for-medical-dental-offices) and [law firms](/ai-for-law-firms). Your confidentiality and compliance duties decide which tools and data are in bounds, so raise them first. We don’t replace your compliance advisor or attorney.' },
 ];
 ---
-<Layout title="AI Consultant San Diego for Small Business | San Diego AI" faqs={faqs} crumbs={[{ label: 'AI consulting', href: '/ai-consulting' }]} description="San Diego AI consultant for small businesses. We find the right first project, then build it with you. Free first visit, hourly after, no retainer." service="AI consulting and managed AI operations">
-  <PageHero eyebrow="Business & Care · AI consulting San Diego" title="AI consulting in San Diego for small businesses, with the setup included." lede="Start with one working win. Build from there. Keep us on only if your business now depends on it." bookHref={book} bookLabel="Start with a free audit" detailsLabel="Compare approaches">
+<Layout title="AI Consultant San Diego for Small Business | San Diego AI" faqs={faqs} crumbs={[{ label: 'AI consulting', href: '/ai-consulting' }]} description="San Diego AI consultant for small businesses. We find the right first project, then build it with you. Hourly, no retainer, pay after the session." service="AI consulting and managed AI operations">
+  <PageHero eyebrow="Business & Care · AI consulting San Diego" title="AI consulting in San Diego for small businesses, with the setup included." lede="Start with one working win. Build from there. Keep us on only if your business now depends on it." bookHref={book} bookLabel="Start with a working session" detailsLabel="Compare approaches">
     <Artifact title="Business progression" tag="3 stages">
       <ul class="px-4 pb-1">
-        <Status src="01 · Working audit & quick win" what="Free first visit" state="Start" />
+        <Status src="01 · Working audit & quick win" what="First visit" state="Start" />
         <Status src="02 · Production build & team rollout" what={`Hourly: $${site.offer.sideBySide} or $${site.offer.doneForYou}`} state="Build" />
         <Status src="03 · Monthly fractional AI ops" what={`${site.care.price} · optional`} state="If needed" ok={false} />
       </ul>

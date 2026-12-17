@@ -79,4 +79,4 @@ If it isn't saving time by then, stop and pick the next task on your list.
 
 ## Who should build it?
 
-Plenty of owners can set up a first workflow with a free afternoon. Get help when several apps are involved, when customers will see the result, or when you've already lost the afternoon. Our [AI automation service in San Diego](/automate) starts with a free visit to choose the task. If you want something that makes decisions along the way, read about [AI agent setup](/ai-agents) first.
+Plenty of owners can set up a first workflow with a free afternoon. Get help when several apps are involved, when customers will see the result, or when you've already lost the afternoon. Our [AI automation service in San Diego](/automate) starts with a first visit to choose the task. If you want something that makes decisions along the way, read about [AI agent setup](/ai-agents) first.

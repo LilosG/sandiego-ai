@@ -24,7 +24,7 @@ const pillars = [
 ] as const;
 
 const steps = [
-  { tag: 'Start here', title: 'Free first visit or quick fix', text: 'Show us the problem on your own screen.' },
+  { tag: 'Start here', title: 'Start with a quick fix', text: 'Show us the problem on your own screen.' },
   { tag: 'When ready', title: 'Custom workflow setup', text: 'We connect tools around how you already work.' },
   { tag: 'Optional', title: 'Ongoing monthly care', text: 'We monitor, repair, and expand what we built.' },
 ];
@@ -47,9 +47,9 @@ const industries = [
 const faqs = [
   { q: 'Do I have to sign a monthly contract?', a: 'No. Start with a single session. Monthly care is only for businesses that want ongoing management once systems are built.' },
   { q: 'Who runs San Diego AI?', a: 'Mike Prickett, in San Diego. Read more [about Mike and how we work](/about).' },
-  { q: 'What’s in the free first visit?', a: 'We look, listen, and handle a quick fix where we can. You leave knowing the next step.' },
+  { q: 'What happens in the first visit?', a: 'We look, listen, and handle a quick fix where we can. You leave knowing the next step.' },
   { q: 'Do you come to us, or do we come to you?', a: 'Either. Visit our office at 1440 Columbia St, or book [onsite AI help](/onsite) anywhere in San Diego County.' },
-  { q: 'How much does AI help cost in San Diego?', a: 'The first visit is free. After that it’s $50 an hour side by side or $150 an hour done for you. Our [cost guide](/guides/ai-consulting-cost-san-diego) shows what other local firms publish.' },
+  { q: 'How much does AI help cost in San Diego?', a: 'It’s $50 an hour side by side or $150 an hour done for you, and you pay after the session. Our [cost guide](/guides/ai-consulting-cost-san-diego) shows what other local firms publish.' },
   { q: 'Is the work guaranteed?', a: `${site.guarantee.fix} ${site.guarantee.scope} ${site.guarantee.session}` },
   { q: 'Which AI tools do you work with?', a: '[ChatGPT](/chatgpt-help), [Claude](/claude-help), [Gemini](/gemini-help), [Copilot](/copilot-help), and the business apps around them.' },
   { q: 'What about passwords and private data?', a: 'You type your own passwords. Handling regulated data? Tell us first, so we set limits before touching anything.' },
@@ -57,7 +57,7 @@ const faqs = [
 ---
 <Layout
   title="San Diego AI | In-Person AI Services, Setup & Repair"
-  description={`In-person AI services in San Diego: setup, repair, and automation. First visit free, then $${offer.sideBySide}/hr side by side or $${offer.doneForYou}/hr done for you. Pay after.`}
+  description={`In-person AI services in San Diego: setup, repair, and automation. $${offer.sideBySide}/hr side by side or $${offer.doneForYou}/hr done for you. Pay after.`}
   service="AI setup, repair, and business automation"
   faqs={faqs}
 >
@@ -72,11 +72,11 @@ const faqs = [
         <h1 class="mt-4 max-w-2xl">In-person AI services in San Diego: setup, fixes, and automation.</h1>
         <p class="lede">Meet at our office or have us come to your workplace. We sit beside you to fix broken tools, connect your software, and automate real daily work.</p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a href={site.booking.href} class="btn btn-primary">Book free first visit <Icon name="arrow" class="size-4" /></a>
+          <a href={site.booking.href} class="btn btn-primary">Book a visit <Icon name="arrow" class="size-4" /></a>
           <a href="#pricing" class="btn btn-secondary">See pricing</a>
         </div>
         <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-espresso/12 pt-4 text-sm">
-          {[['Free', '1st visit'], [`$${offer.sideBySide}/hr`, 'side-by-side'], [`$${offer.sideBySideBundle.price}`, `for ${offer.sideBySideBundle.hours} hours side-by-side`], [`$${offer.doneForYou}/hr`, 'done-for-you']].map(([big, small]) => (
+          {[['Pay after', 'the session'], [`$${offer.sideBySide}/hr`, 'side-by-side'], [`$${offer.sideBySideBundle.price}`, `for ${offer.sideBySideBundle.hours} hours side-by-side`], [`$${offer.doneForYou}/hr`, 'done-for-you']].map(([big, small]) => (
             <li><strong class="font-bold tabular-nums text-espresso">{big}</strong> {small}</li>
           ))}
         </ul>
@@ -91,7 +91,7 @@ const faqs = [
     <div class="wrap">
       <p class="eyebrow">What we do</p>
       <h2>AI services for San Diego businesses</h2>
-      <p class="lede">Not sure where to begin? Talk it through with an <a class="link" href="/ai-consulting">AI consultant in San Diego</a>. The first visit is free.</p>
+      <p class="lede">Not sure where to begin? Talk it through with an <a class="link" href="/ai-consulting">AI consultant in San Diego</a>.</p>
       <div class="mt-8 grid gap-4 md:grid-cols-3">
         {pillars.map((p, i) => (
           <article class:list={['group relative flex flex-col overflow-hidden rounded-xl border bg-card transition-[translate,border-color] hover:-translate-y-1 hover:border-espresso', i === 0 ? 'border-espresso' : 'border-espresso/12']}>
