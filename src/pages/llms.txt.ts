@@ -19,7 +19,7 @@ export const GET: APIRoute = async () => {
 
 ## ${guarantee.name}
 
-${guarantee.fix} ${guarantee.scope} ${guarantee.session}
+${guarantee.session} ${guarantee.fix} ${guarantee.scope}
 
 ## Main pages
 

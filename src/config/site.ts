@@ -53,9 +53,10 @@ export const site = {
 
   guarantee: {
     name: '30-Day Fix Guarantee',
-    fix: 'If something we set up or repaired stops working properly within 30 days, including from a brief vendor or model hiccup, we fix it at no extra charge.',
-    scope: 'Ongoing monitoring, major new workflows, and extended maintenance are billed at standard hourly rates or covered by an Ongoing AI Care & Operations Plan.',
-    session: 'If we can’t resolve an issue we agreed to tackle, we make the billing fair, with a refund where appropriate.',
+    short: 'Pay after the session. If we cannot fix or clearly improve the problem we agreed to tackle, you do not pay for that session. If work we set up or repaired stops working properly within 30 days, we fix it at no extra charge.',
+    session: 'Before we start, we agree on the problem for that session. If we cannot fix it, improve it, or leave you with a clear working next step, you do not pay for that session. If you already paid, we refund that session.',
+    fix: 'If something we set up or repaired stops working properly within 30 days, including from a brief vendor or model change, tell us within that window and we fix it at no extra charge.',
+    scope: 'New workflows, major changes, ongoing monitoring, and problems caused by changed passwords, removed access, or tools you replaced after the session are new work. We will say so before billing anything.',
   },
 
   care: {

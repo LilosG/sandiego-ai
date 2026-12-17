@@ -34,7 +34,12 @@ const rates = [
       </div>
       <a href="/ai-consulting#care" class="btn btn-on-dark shrink-0">How care works</a>
     </div>
-    <p class="mt-6 max-w-2xl text-sm"><strong class="text-linen">{guarantee.name}.</strong> {guarantee.fix} {guarantee.scope} {guarantee.session}</p>
+    <div class="mt-6 max-w-3xl rounded-xl border border-ochre/60 p-5">
+      <p class="meta text-ochre">{guarantee.name}</p>
+      <p class="mt-3 text-sm"><strong class="text-linen">Session promise.</strong> {guarantee.session}</p>
+      <p class="mt-2 text-sm"><strong class="text-linen">30-day fix promise.</strong> {guarantee.fix}</p>
+      <p class="mt-2 text-sm">{guarantee.scope}</p>
+    </div>
     <a href={site.booking.href} class="btn btn-primary mt-6">Book a visit <Icon name="arrow" class="size-4" /></a>
   </div>
 </section>

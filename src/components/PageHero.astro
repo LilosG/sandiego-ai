@@ -3,7 +3,7 @@ import { site } from '../config/site';
 import Icon from './Icon.astro';
 interface Props { eyebrow: string; title: string; lede: string; bookHref: string; bookLabel?: string; detailsLabel: string }
 const { eyebrow, title, lede, bookHref, bookLabel = 'Book a visit', detailsLabel } = Astro.props;
-const { offer, contact } = site;
+const { offer, contact, guarantee } = site;
 const tel = contact.phone.replace(/[^\d+]/g, '');
 ---
 <section class="border-b border-espresso/12">
@@ -17,6 +17,7 @@ const tel = contact.phone.replace(/[^\d+]/g, '');
         <a href={`tel:${tel}`} class="btn btn-secondary">Call or text {contact.phone}</a>
         <a href="#details" class="inline-flex min-h-12 items-center px-2 font-bold text-denim-dark underline underline-offset-4">{detailsLabel}</a>
       </div>
+      <p class="mt-3 max-w-xl text-sm font-semibold text-espresso">{guarantee.short}</p>
       <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-espresso/12 pt-4 text-sm">
         {[['Pay after', 'the session'], [`$${offer.sideBySide}/hr`, 'side-by-side'], [`$${offer.sideBySideBundle.price}`, `for ${offer.sideBySideBundle.hours} hours side-by-side`], [`$${offer.doneForYou}/hr`, 'done-for-you']].map(([big, small]) => (
           <li><strong class="font-bold tabular-nums text-espresso">{big}</strong> {small}</li>
