@@ -8,11 +8,13 @@ Astro site plus a Cloudflare Worker and Durable Object for booking at
 ```sh
 npm install
 npm test
-npm run build
-npx wrangler@4 deploy
+npm run deploy
 ```
 
-Deploy is manual. Pull, build, then run Wrangler from the repo root.
+Deploy is manual, with no Git auto-build. `npm run deploy` builds the site
+first, then deploys with the pinned Wrangler devDependency. Run it from the
+repo root after pulling. The production custom domain, sandiego-ai.com, is
+declared in `wrangler.jsonc` and matches Cloudflare.
 
 ## Booking payment policy
 
@@ -48,7 +50,7 @@ secret. Never put it in git, chat, screenshots, or client-side code.
 Mike sets the production token himself from the repo root:
 
 ```sh
-npx wrangler@4 secret put SQUARE_ACCESS_TOKEN
+npx wrangler secret put SQUARE_ACCESS_TOKEN
 ```
 
 Paste the production access token for **San Diego AI Booking** when Wrangler
@@ -68,8 +70,8 @@ Use a separate Worker environment or temporary dashboard variables. Do not
 point production traffic at sandbox credentials.
 
 ```sh
-npx wrangler@4 secret put SQUARE_ACCESS_TOKEN
-npx wrangler@4 secret put SQUARE_LOCATION_ID
+npx wrangler secret put SQUARE_ACCESS_TOKEN
+npx wrangler secret put SQUARE_LOCATION_ID
 ```
 
 Set these Worker variables for the sandbox deployment:
