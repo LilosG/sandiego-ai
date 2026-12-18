@@ -53,7 +53,7 @@ export const site = {
 
   guarantee: {
     name: '30-Day Fix Guarantee',
-    short: 'Pay after the session. If we cannot fix or clearly improve the problem we agreed to tackle, you do not pay for that session. If work we set up or repaired stops working properly within 30 days, we fix it at no extra charge.',
+    short: 'Pay after the session. If I cannot fix or clearly improve the agreed problem, you do not pay.',
     session: 'Before we start, we agree on the problem for that session. If we cannot fix it, improve it, or leave you with a clear plan, you do not pay for that session. Diagnosis and a clear plan count as a result; guesswork does not. If you already paid, we refund that session.',
     fix: 'If something we set up or repaired stops working properly within 30 days, including from a brief vendor or model change, tell us within that window and we fix it at no extra charge. If we cannot fix it, we remove or refund the charge for that work.',
     scope: 'New workflows, major changes, ongoing monitoring, and problems caused by changed passwords, removed access, or tools you replaced after the session are new work. We will say so before billing anything.',

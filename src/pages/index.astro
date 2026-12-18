@@ -67,24 +67,26 @@ const faqs = [
   <section class="border-b border-espresso/12">
     <div class="wrap grid items-center gap-8 py-10 md:py-14 lg:grid-cols-[1.25fr_1fr] lg:gap-10">
       <div>
-        <p class="pill">
-          <span class="size-2 rounded-full bg-denim"></span>
-          San Diego • Office & Onsite
-        </p>
-        <h1 class="mt-4 max-w-2xl">In-person AI services in San Diego: setup, fixes, and automation.</h1>
-        <p class="lede">Meet Mike Prickett at our office or have him come to your workplace. He sits beside you to fix broken tools, connect your software, and automate real daily work.</p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href={site.booking.href} class="btn btn-primary">Book a visit <Icon name="arrow" class="size-4" /></a>
-          <a href={`tel:${tel}`} class="btn btn-secondary">Call or text {contact.phone}</a>
-          <a href="#pricing" class="inline-flex min-h-12 items-center px-2 font-bold text-denim-dark underline underline-offset-4">See pricing</a>
-        </div>
-        <p class="mt-3 max-w-xl text-sm font-semibold text-espresso">{site.guarantee.short}</p>
-        <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-espresso/12 pt-4 text-sm">
-          {[['Pay after', 'the session'], [`$${offer.sideBySide}/hr`, 'side-by-side'], [`$${offer.sideBySideBundle.price}`, `for ${offer.sideBySideBundle.hours} hours side-by-side`], [`$${offer.doneForYou}/hr`, 'done-for-you']].map(([big, small]) => (
-            <li><strong class="font-bold tabular-nums text-espresso">{big}</strong> {small}</li>
+        <div class="flex flex-wrap gap-2">
+          {['Downtown', 'Little Italy', 'La Jolla', 'Kearny Mesa', 'North County'].map((area) => (
+            <span class="pill">{area}</span>
           ))}
-        </ul>
-        <p class="mt-2 text-xs">{offer.blockTerms} {offer.splitRule}</p>
+        </div>
+        <h1 class="mt-5 max-w-2xl">Fix. Improve. Automate.</h1>
+        <p class="lede">You already have AI. Bring it in, or I come to you. I&rsquo;m Mike Prickett, and I sit beside you to fix it, improve it, or automate the work around it. The hard part is the connectors, the automations, and getting it to actually run your day. That is what I do.</p>
+        <div class="mt-6 grid gap-3 sm:grid-cols-3">
+          {[['Fix', 'It stopped working, or never did.'], ['Improve', 'It works, but it could do far more.'], ['Automate', 'The busywork should run itself.']].map(([name, line]) => (
+            <div class="rounded-xl border border-espresso/12 bg-card p-4">
+              <p class="font-bold text-espresso">{name}</p>
+              <p class="mt-1 text-sm">{line}</p>
+            </div>
+          ))}
+        </div>
+        <p class="mt-6 max-w-xl"><strong class="text-espresso">${offer.sideBySide} an hour</strong> side by side, <strong class="text-espresso">${offer.sideBySideBundle.price} for {offer.sideBySideBundle.hours} hours</strong>. <strong class="text-espresso">${offer.doneForYou} an hour</strong> done for you. Pay after the session, never before. If I cannot fix or clearly improve the agreed problem, you do not pay.</p>
+        <div class="mt-6 flex flex-wrap items-center gap-4">
+          <a href={site.booking.href} class="btn btn-primary">Book a visit <Icon name="arrow" class="size-4" /></a>
+          <a href={`tel:${tel}`} class="font-bold text-denim-dark underline underline-offset-4">Call or text {contact.phone}</a>
+        </div>
       </div>
       <SystemPanel />
     </div>
