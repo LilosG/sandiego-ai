@@ -36,7 +36,7 @@ export const site = {
   },
 
   /** Public profile links (Google Business Profile, LinkedIn). Added to schema as sameAs. */
-  profiles: [] as string[],
+  profiles: ['https://www.facebook.com/profile.php?id=61597460352065'] as string[],
 
   offer: {
     sideBySide: 50,
